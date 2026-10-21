@@ -431,7 +431,7 @@ const topWishesByCategory = useMemo(() => {
     <div className="p-6 max-w-7xl mx-auto space-y-6">
       
       <div className="flex items-center justify-between">
-        <div className="fixed top-4 left-4 z-50 flex gap-3">
+        <div className="flex gap-3">
           <button
             onClick={() => window.location.href = '/panel/CatalogMatchPage'}
             className="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg shadow-md"

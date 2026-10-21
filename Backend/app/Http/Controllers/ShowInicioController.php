@@ -6,7 +6,7 @@ class ShowInicioController extends Controller
 {
     public function showWelcome()
     {
-        return $this->showPortal('main');
+        return view('panel');
     }
 
     public function showPortal($type = 'main')

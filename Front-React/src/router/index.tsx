@@ -1,8 +1,9 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import type { ReactNode } from "react";
 import MainLayout from "../layout/MainLayout";
-import HomePage from "../pages/HomePage";
+import PortalShellLayout from "../layout/PortalShellLayout";
 import WelcomePage from "../pages/WelcomePage";
+import PortalHomePage from "../modules/portal/pages/PortalHomePage";
 import DavibankConverterPage from "../pages/DavibankConverterPage";
 
 /* TUS MÓDULOS */
@@ -61,26 +62,32 @@ export default function AppRouter() {
   // Pass userId as a prop - replace with actual user ID from context or auth
   
   return (
-    <BrowserRouter basename="/panel">
+    <BrowserRouter basename={window.location.pathname.startsWith('/panel') ? '/panel' : '/'}>
 
             
 
       <Routes>
-          <Route path="/davibank-converter" element={<PermissionGate permission={["accounting.bank-imports.create", "imports.create"]}><DavibankConverterPage /></PermissionGate>} />
+          <Route path="/welcome" element={<PortalHomePage />} />
+          <Route path="/" element={<PortalHomePage />} />
           <Route path="/WelcomePage" element={
             
                     <WelcomePage />
 
         } />
-          <Route path="/CommisionsUser"  element={<CommisionsUser />} />
-          <Route path="/CashierAwardsUsers" element={<CommisionCashierUsers />} />
-          <Route path="/CatalogMatchPage" element={<CatalogMatchPage />} />
-          <Route path="/AdminWishList" element={<AdminWishList />} />
-        {/* Todas las rutas usan el layout (navbar visible en todas) */}
-          <Route path="/commissions/SpecialistCommissionsPanel" element={<PermissionGate permission="commissions.asesorSpecialist.view"><SpecialistCommissionsPanel /></PermissionGate>} />
-          <Route path="/commissions/my-profiles" element={<PermissionGate permission="commission_profiles.my.view"><div className="min-h-screen bg-slate-50 p-4 sm:p-6"><MyProfileCommissionsPage /></div></PermissionGate>} />
+          <Route path="/inicio" element={<PortalHomePage />} />
+        {/* Módulos con diseño propio: solo la barra del portal */}
+        <Route element={<PortalShellLayout />}>
+            <Route path="/davibank-converter" element={<PermissionGate permission={["accounting.bank-imports.create", "imports.create"]}><DavibankConverterPage /></PermissionGate>} />
+
+            <Route path="/CommisionsUser"  element={<CommisionsUser />} />
+            <Route path="/CashierAwardsUsers" element={<CommisionCashierUsers />} />
+            <Route path="/CatalogMatchPage" element={<CatalogMatchPage />} />
+            <Route path="/AdminWishList" element={<AdminWishList />} />
+            <Route path="/commissions/SpecialistCommissionsPanel" element={<PermissionGate permission="commissions.asesorSpecialist.view"><SpecialistCommissionsPanel /></PermissionGate>} />
+            <Route path="/commissions/my-profiles" element={<PermissionGate permission="commission_profiles.my.view"><div className="min-h-screen bg-slate-50 p-4 sm:p-6"><MyProfileCommissionsPage /></div></PermissionGate>} />
+        </Route>
+        {/* Módulos con la barra del portal y márgenes estándar */}
         <Route element={<MainLayout />}>
-          <Route path="/" element={<HomePage />} />
 
           <Route path="/users" element={<UsersManager />} />
           <Route path="/AdminPermissionsPanel" element={<AdminPermissionsPanel />} />

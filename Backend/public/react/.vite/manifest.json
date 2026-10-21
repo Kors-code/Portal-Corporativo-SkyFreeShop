@@ -1,18 +1,23 @@
 {
   "index.html": {
-    "file": "assets/index-hImrhcBv.js",
+    "file": "assets/index-Cu7mIsk0.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "css": [
-      "assets/index-DMjdCoyS.css"
+      "assets/index-CoV_7ltY.css"
     ],
     "assets": [
-      "assets/logo3-C3rztEjG.png"
+      "assets/logo5-C3rztEjG.png",
+      "assets/sky-puerto-de-manga-PivwtZqi.jpg"
     ]
   },
-  "src/assets/logo3.png": {
-    "file": "assets/logo3-C3rztEjG.png",
-    "src": "src/assets/logo3.png"
+  "src/assets/portal/logo5.png": {
+    "file": "assets/logo5-C3rztEjG.png",
+    "src": "src/assets/portal/logo5.png"
+  },
+  "src/assets/portal/sky-puerto-de-manga.jpg": {
+    "file": "assets/sky-puerto-de-manga-PivwtZqi.jpg",
+    "src": "src/assets/portal/sky-puerto-de-manga.jpg"
   }
 }

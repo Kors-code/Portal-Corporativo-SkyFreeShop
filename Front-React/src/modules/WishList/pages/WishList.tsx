@@ -267,7 +267,7 @@ async function loadSellers() {
   return (
     
     <div className="p-4 sm:p-6 max-w-4xl mx-auto">
-      <div className="fixed top-4 left-4 z-50 flex gap-3">
+      <div className="mb-4 flex gap-3">
   <button
     onClick={() => window.location.href = '/welcome'}
     className="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg shadow-md"

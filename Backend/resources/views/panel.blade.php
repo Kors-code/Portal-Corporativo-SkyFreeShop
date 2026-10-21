@@ -2,14 +2,17 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sky Free Shop | Portal Corporativo</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
         $authUser = auth()->user();
         $authEmpleado = null;
         $authPermissions = [];
         if ($authUser) {
-            $authEmpleado = \App\Http\Controllers\EntregaController::resolverEmpleadoParaUsuario($authUser);
+            if (! request()->is('welcome')) {
+                $authEmpleado = \App\Http\Controllers\EntregaController::resolverEmpleadoParaUsuario($authUser);
+            }
             $authPermissions = $authUser->getAllPermissions()->pluck('name')->values();
         }
     @endphp
