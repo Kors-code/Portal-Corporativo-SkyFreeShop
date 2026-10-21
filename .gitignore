@@ -14,3 +14,7 @@ gmail-import-service/data/
 # Local framework/runtime noise
 Backend/storage/logs/*.log
 Backend/bootstrap/cache/*.php
+
+# Entrega privada con llave SSH: nunca versionar
+/entrega-privada-vacaciones/
+/entrega-privada-vacaciones.zip

@@ -75,6 +75,7 @@ export type CommissionProfileSummary = {
     user_id: number;
     user_name?: string | null;
     seller_code?: string | null;
+    profile_note?: string | null;
     sales_count: number;
     units: number;
     assigned_turns?: number;
@@ -99,7 +100,6 @@ export type CommissionProfileSummary = {
       base_target_usd?: number;
       target_usd?: number;
       target_turns?: number | null;
-      assigned_turns?: number;
       sales_count: number;
       units?: number;
       sales_usd: number;

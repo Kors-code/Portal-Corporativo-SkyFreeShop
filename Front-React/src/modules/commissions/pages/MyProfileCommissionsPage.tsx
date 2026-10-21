@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, BadgeDollarSign, CalendarDays, CheckCircle2, Clock3, RefreshCw, Ticket, TrendingUp } from "lucide-react";
+import { ArrowLeft, BadgeDollarSign, CalendarDays, CheckCircle2, Clock3, List, RefreshCw, Table2, Ticket, TrendingUp } from "lucide-react";
 import {
   getMyProfileCommissions,
   type MyProfileCommissions,
@@ -49,21 +49,59 @@ function RuleBreakdown({ rule, index }: { rule: RuleRow; index: number }) {
         <div><p className="text-xs text-slate-500">Comision</p><p className="text-lg font-bold text-primary">{usd(rule.commission_usd)}</p></div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-sm">
+      <div className="mt-4 flex items-center justify-between gap-3 text-sm">
         <span className="font-semibold text-slate-600">Cumplimiento</span>
-        <strong className="text-slate-900">{fulfillment == null ? "Sin meta" : `${number(fulfillment)}%`}</strong>
+        <strong className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-slate-900">{fulfillment == null ? "Sin meta" : `${number(fulfillment)}%`}</strong>
       </div>
       <div className="relative mt-2 h-3 overflow-hidden rounded-sm bg-slate-100" role="img" aria-label={`Cumplimiento ${number(fulfillment)} por ciento`}>
         <div className={`h-full ${color}`} style={{ width: `${progress}%` }} />
         <span className="absolute inset-y-0 left-2/3 w-px bg-white" />
         <span className="absolute inset-y-0 left-5/6 w-px bg-white" />
       </div>
-      <div className="mt-1 flex justify-between text-xs text-slate-400"><span>0%</span><span>80%</span><span>100%</span><span>120%</span></div>
+      <div className="mt-2 flex justify-between gap-1 text-xs text-slate-500">
+        {["0%", "80%", "100%", "120%"].map((mark) => (
+          <span key={mark} className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-semibold">{mark}</span>
+        ))}
+      </div>
 
-      <p className="mt-3 text-xs text-slate-500">
-        {number(rule.sales_count)} tickets · {number(rule.units)} unidades · {number(rule.assigned_turns)} turnos
-        {rule.target_turns ? ` / ${number(rule.target_turns)} base` : ""} · {number(rule.applied_commission_pct)}% aplicado
-      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <span>{number(rule.sales_count)} tickets · {number(rule.units)} unidades</span>
+        {rule.target_turns ? <span>{number(rule.target_turns)} turnos</span> : null}
+        <span className="rounded-md border border-slate-300 bg-white px-2 py-1 font-semibold text-slate-700">
+          {number(rule.applied_commission_pct)}% aplicado
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function RulesTable({ rules }: { rules: RuleRow[] }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[850px] border-collapse text-left text-sm">
+        <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+          <tr>
+            {['Regla', 'Ventas', 'Meta', 'Cumplimiento', '% aplicado', 'Tickets', 'Unidades', 'Turnos', 'Comision'].map((heading) => (
+              <th key={heading} className="px-3 py-3 font-bold">{heading}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-200">
+          {rules.map((rule, index) => (
+            <tr key={`${rule.rule_id ?? index}-${index}`}>
+              <td className="max-w-56 px-3 py-3 font-semibold text-slate-900">{ruleTitle(rule)}</td>
+              <td className="px-3 py-3">{usd(rule.sales_usd)}</td>
+              <td className="px-3 py-3">{usd(rule.target_usd)}</td>
+              <td className="px-3 py-3"><span className="inline-block rounded border border-slate-300 px-2 py-1 font-semibold">{rule.fulfillment_pct == null ? 'Sin meta' : `${number(rule.fulfillment_pct)}%`}</span></td>
+              <td className="px-3 py-3"><span className="inline-block rounded border border-slate-300 px-2 py-1">{number(rule.applied_commission_pct)}%</span></td>
+              <td className="px-3 py-3">{number(rule.sales_count)}</td>
+              <td className="px-3 py-3">{number(rule.units)}</td>
+              <td className="px-3 py-3">{rule.target_turns ? number(rule.target_turns) : '-'}</td>
+              <td className="px-3 py-3 font-bold text-primary">{usd(rule.commission_usd)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -71,6 +109,7 @@ function RuleBreakdown({ rule, index }: { rule: RuleRow; index: number }) {
 export default function MyProfileCommissionsPage() {
   const [data, setData] = useState<MyProfileCommissions | null>(null);
   const [selectedProfileIndex, setSelectedProfileIndex] = useState(0);
+  const [viewMode, setViewMode] = useState<'detalle' | 'tabla'>('detalle');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -170,9 +209,17 @@ export default function MyProfileCommissionsPage() {
                 <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-y border-slate-200 py-3 text-sm text-slate-700">
                   <span><strong>Ventas:</strong> {usd(profile.sales_usd)}</span>
                   <span><strong>Meta:</strong> {usd(profile.target_usd)}</span>
-                  <span className="inline-flex items-center gap-1"><TrendingUp className="h-4 w-4" /><strong>Cumplimiento:</strong> {profile.fulfillment_pct == null ? "Sin meta" : `${number(profile.fulfillment_pct)}%`}</span>
+                  <span className="inline-flex items-center gap-1"><TrendingUp className="h-4 w-4" /><strong>Cumplimiento:</strong> <span className="rounded-md border border-slate-300 px-2 py-1 font-semibold">{profile.fulfillment_pct == null ? "Sin meta" : `${number(profile.fulfillment_pct)}%`}</span></span>
                 </div>
-                <div className="mt-2">{profile.rules?.map((rule, index) => <RuleBreakdown key={`${rule.rule_id ?? index}-${index}`} rule={rule} index={index} />)}</div>
+                {!!profile.rules?.length && (
+                  <>
+                    <div className="mt-5 inline-flex rounded-md border border-slate-300 bg-slate-50 p-1" role="group" aria-label="Vista de reglas">
+                      <button type="button" onClick={() => setViewMode('detalle')} aria-pressed={viewMode === 'detalle'} className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-sm font-semibold ${viewMode === 'detalle' ? 'bg-white text-primary shadow-sm' : 'text-slate-600'}`}><List className="h-4 w-4" />Detalle</button>
+                      <button type="button" onClick={() => setViewMode('tabla')} aria-pressed={viewMode === 'tabla'} className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-sm font-semibold ${viewMode === 'tabla' ? 'bg-white text-primary shadow-sm' : 'text-slate-600'}`}><Table2 className="h-4 w-4" />Tabla</button>
+                    </div>
+                    <div className="mt-3">{viewMode === 'tabla' ? <RulesTable rules={profile.rules} /> : profile.rules.map((rule, index) => <RuleBreakdown key={`${rule.rule_id ?? index}-${index}`} rule={rule} index={index} />)}</div>
+                  </>
+                )}
               </div>}
             </section>
           )}

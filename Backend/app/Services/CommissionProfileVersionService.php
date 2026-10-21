@@ -150,7 +150,14 @@ class CommissionProfileVersionService
             }
 
             $future = $family->versions()->whereNotNull('budget_id');
-            if ($sourceBudget) {
+            if ($status === 'deleted') {
+                $future->whereIn('budget_id', Budget::query()
+                    ->where(function ($query) {
+                        $query->whereNull('is_closed')->orWhere('is_closed', false);
+                    })
+                    ->whereDate('end_date', '>', now('America/Bogota')->subDays(4)->toDateString())
+                    ->select('id'));
+            } elseif ($sourceBudget) {
                 $future->whereIn('budget_id', Budget::query()
                     ->where('start_date', $status === 'active' ? '>=' : '>', $sourceBudget->start_date)
                     ->where(function ($query) {

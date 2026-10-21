@@ -1,0 +1,15 @@
+# Copiar como /etc/skyfree-operacion.conf y ajustar con los datos del VPS.
+# Archivo de shell de confianza: propietario root, permisos 600.
+APP_DIR=/var/www/skyfree
+# Carpeta que contiene docker-compose.gmail-import.yml (puede ser otra).
+COMPOSE_DIR=/var/www/skyfree
+COMPOSE_FILE=docker-compose.gmail-import.yml
+APP_USER=www-data
+PHP_BIN=/usr/bin/php
+# Confirmar con systemctl list-unit-files antes de completar.
+PHP_FPM_SERVICE=COMPLETAR
+WEB_SERVICE=nginx
+DB_SERVICE=mysql
+CRON_SERVICE=cron
+# URL real con certificado valido. /up no comprueba Gmail ni todas las BD.
+HEALTH_URL=https://COMPLETAR/up

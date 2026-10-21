@@ -417,6 +417,15 @@ function PeopleCards({
               <ChevronRight size={18} className="shrink-0 text-slate-300 transition group-hover:text-primary" />
             </div>
 
+            {row.profile_note?.trim() && (
+              <div className="mt-3 min-w-0 border-l-2 border-primary/50 pl-2" title={row.profile_note}>
+                <p className="text-[11px] font-black uppercase text-slate-500">Nota</p>
+                <p className="line-clamp-2 whitespace-pre-line break-words text-xs font-semibold text-slate-700">
+                  {row.profile_note}
+                </p>
+              </div>
+            )}
+
             <div className="mt-3 flex flex-wrap gap-1.5">
               {rules.slice(0, 3).map((rule, ruleIndex) => (
                 <span
@@ -622,6 +631,7 @@ function OverviewPanel({
 
 function PersonDetail({ row, onClose }: { row: EarnerRow; onClose: () => void }) {
   const rules = row.rules ?? [];
+  const [ruleView, setRuleView] = useState<"detalle" | "tabla">("detalle");
 
   return (
     <div className="space-y-4">
@@ -653,6 +663,13 @@ function PersonDetail({ row, onClose }: { row: EarnerRow; onClose: () => void })
         </div>
       </section>
 
+      {row.profile_note && (
+        <section className="border-l-4 border-primary bg-white px-4 py-3">
+          <h3 className="text-xs font-black uppercase text-slate-500">Notas del perfil</h3>
+          <p className="mt-1 whitespace-pre-wrap text-sm text-slate-700">{row.profile_note}</p>
+        </section>
+      )}
+
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi icon={<Wallet size={18} />} label="Ventas USD" value={moneyUsd(row.sales_usd)} />
         <Kpi icon={<Wallet size={18} />} label="Ventas COP" value={moneyCop(row.sales_cop)} />
@@ -666,17 +683,62 @@ function PersonDetail({ row, onClose }: { row: EarnerRow; onClose: () => void })
             <BadgeDollarSign size={16} className="text-primary" />
             Reglas individuales ({rules.length})
           </h3>
-          <div className="rounded-lg bg-slate-50 px-3 py-2 text-right">
-            <p className="text-[11px] font-black uppercase text-slate-400">Comision total</p>
-            <p className="text-lg font-black text-primary">{moneyUsd(row.commission_usd)}</p>
-            <p className="text-[11px] font-bold text-slate-500">
-              {moneyCop(row.commission_cop ?? 0)} COP{row.avg_trm ? ` · TRM ${trmNum.format(row.avg_trm)}` : ""}
-            </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex rounded-md border border-slate-200 bg-slate-50 p-1" aria-label="Vista de reglas">
+              {(["detalle", "tabla"] as const).map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  onClick={() => setRuleView(view)}
+                  className={`rounded px-3 py-1.5 text-xs font-bold capitalize ${ruleView === view ? "bg-primary text-white" : "text-slate-600"}`}
+                >
+                  {view === "detalle" ? "Detalle" : "Tabla"}
+                </button>
+              ))}
+            </div>
+            <div className="rounded-lg bg-slate-50 px-3 py-2 text-right">
+              <p className="text-[11px] font-black uppercase text-slate-400">Comision total</p>
+              <p className="text-lg font-black text-primary">{moneyUsd(row.commission_usd)}</p>
+              <p className="text-[11px] font-bold text-slate-500">
+                {moneyCop(row.commission_cop ?? 0)} COP{row.avg_trm ? ` · TRM ${trmNum.format(row.avg_trm)}` : ""}
+              </p>
+            </div>
           </div>
         </div>
 
         {rules.length === 0 ? (
           <p className="text-sm font-semibold text-slate-500">No hay desglose por regla disponible.</p>
+        ) : ruleView === "tabla" ? (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[900px] text-left text-xs">
+              <thead className="border-b border-slate-200 bg-slate-50 text-slate-500">
+                <tr>
+                  {["Regla", "Turnos", "Meta", "Meta/turno", "Ventas", "Tickets", "Unidades", "Cumplimiento", "% aplicado", "Comision"].map((heading) => (
+                    <th key={heading} className="px-3 py-2 font-black">{heading}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {rules.map((rule, index) => {
+                  const turns = Number(rule.target_turns || 0);
+                  return (
+                    <tr key={rule.rule_id ?? index}>
+                      <td className="max-w-[220px] px-3 py-2 font-bold text-slate-900">{ruleLabel(rule)}</td>
+                      <td className="px-3 py-2">{turns > 0 ? num.format(turns) : "-"}</td>
+                      <td className="px-3 py-2">{moneyUsd(rule.target_usd || 0)}</td>
+                      <td className="px-3 py-2">{turns > 0 ? moneyUsd(Number(rule.target_usd || 0) / turns) : "-"}</td>
+                      <td className="px-3 py-2">{moneyUsd(rule.sales_usd)}</td>
+                      <td className="px-3 py-2">{num.format(rule.sales_count)}</td>
+                      <td className="px-3 py-2">{num.format(Number(rule.units || 0))}</td>
+                      <td className="px-3 py-2">{rule.fulfillment_pct == null ? "Sin meta" : `${num.format(rule.fulfillment_pct)}%`}</td>
+                      <td className="px-3 py-2">{num.format(rule.applied_commission_pct)}%</td>
+                      <td className="px-3 py-2 font-black text-primary">{moneyUsd(rule.commission_usd)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         ) : (
           <div className="space-y-3">
             {rules.map((rule, index) => (
@@ -725,7 +787,7 @@ function RuleDetailCard({ rule, index }: { rule: EarnerRule; index: number }) {
               <h4 className="text-base font-black text-slate-950">{ruleLabel(rule)}</h4>
               {!!rule.target_turns && (
                 <p className="mt-1 text-xs font-bold text-slate-500">
-                  {num.format(Number(rule.assigned_turns || 0))} turnos asignados / {num.format(Number(rule.target_turns || 0))} turnos base
+                  Turnos: {num.format(Number(rule.target_turns || 0))} · Meta por turno: {moneyUsd(target / Number(rule.target_turns))}
                 </p>
               )}
             </div>

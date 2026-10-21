@@ -219,7 +219,8 @@ class CommissionProfileController extends Controller
             $rows = DB::connection('budget')->table('commission_profile_snapshots')
                 ->where('budget_id', $budgetId)
                 ->where('commission_profile_id', $profile->id)
-                ->get()->map(fn ($snapshot) => $this->snapshotRow($snapshot))->all();
+                ->get();
+            $rows = $this->snapshotRows($rows);
 
             return response()->json([
                 'profile' => $this->serializeProfile($profile),
@@ -267,7 +268,8 @@ class CommissionProfileController extends Controller
             $rows = DB::connection('budget')->table('commission_profile_snapshots')
                 ->where('budget_id', $budgetId)
                 ->when($profileId, fn ($query) => $query->where('commission_profile_id', $profileId))
-                ->get()->map(fn ($snapshot) => $this->snapshotRow($snapshot))->all();
+                ->get();
+            $rows = $this->snapshotRows($rows);
 
             return response()->json(['rows' => $rows, 'totals' => $this->totalsForRows($rows)]);
         }
@@ -295,6 +297,8 @@ class CommissionProfileController extends Controller
                     'profile_id' => $profile->id,
                     'profile_name' => $profile->name,
                     'profile_type' => $profile->profile_type,
+                    'profile_note' => $profile->note,
+                    'budget_id' => $profile->budget_id,
                 ]);
             }
         }
@@ -382,9 +386,7 @@ class CommissionProfileController extends Controller
                     ->orderBy('profile_name_snapshot')
                     ->get();
 
-                foreach ($snapshots as $snapshot) {
-                    $rows[] = $this->snapshotRow($snapshot);
-                }
+                $rows = $this->snapshotRows($snapshots);
             } else {
                 $source = 'live';
                 $profiles = CommissionProfile::with(['rules', 'assignments'])
@@ -406,11 +408,17 @@ class CommissionProfileController extends Controller
                             'profile_id' => $profile->id,
                             'profile_name' => $profile->name,
                             'profile_type' => $profile->profile_type,
+                            'budget_id' => $profile->budget_id,
                         ]);
                     }
                 }
             }
         }
+
+        $rows = array_map(function ($row) {
+            unset($row['profile_note']);
+            return $row;
+        }, $rows);
 
         return response()->json([
             'budgets' => $budgets,
@@ -426,21 +434,40 @@ class CommissionProfileController extends Controller
         $response = $this->earners($request);
         $payload = $response->getData(true);
 
-        $rows = array_map(fn ($row) => [
-            $row['profile_name'] ?? '',
-            str_replace('_', ' ', $row['profile_type'] ?? ''),
-            $row['user_name'] ?? '',
-            $row['seller_code'] ?? '',
-            $row['sales_count'] ?? 0,
-            $row['units'] ?? 0,
-            $row['target_usd'] ?? '',
-            $row['sales_usd'] ?? 0,
-            $row['sales_cop'] ?? 0,
-            $row['fulfillment_pct'] ?? '',
-            $row['applied_commission_pct'] ?? 0,
-            $row['commission_usd'] ?? 0,
-            ($row['eligible'] ?? false) ? 'Comisiona' : 'No aplica',
-        ], $payload['rows'] ?? []);
+        $budgetNames = DB::connection('budget')->table('budgets')->pluck('name', 'id');
+        $rows = [];
+        foreach ($payload['rows'] ?? [] as $person) {
+            foreach ($person['rules'] ?? [] as $index => $rule) {
+                $target = (float) ($rule['target_usd'] ?? 0);
+                $turns = (float) ($rule['target_turns'] ?? 0);
+                $rows[] = [
+                    $budgetNames[$person['budget_id'] ?? 0] ?? '',
+                    $person['profile_name'] ?? '',
+                    str_replace('_', ' ', $person['profile_type'] ?? ''),
+                    $person['user_name'] ?? '',
+                    $person['seller_code'] ?? '',
+                    $index + 1,
+                    $rule['provider_name'] ?? '',
+                    $rule['brand'] ?? '',
+                    $rule['category_name'] ?? '',
+                    $rule['category_code'] ?? '',
+                    $rule['product_code'] ?? '',
+                    $target,
+                    $turns > 0 ? $turns : '',
+                    $turns > 0 ? round($target / $turns, 2) : '',
+                    $rule['sales_count'] ?? 0,
+                    $rule['units'] ?? 0,
+                    $rule['sales_usd'] ?? 0,
+                    $rule['sales_cop'] ?? 0,
+                    $rule['fulfillment_pct'] ?? '',
+                    $rule['applied_commission_pct'] ?? 0,
+                    $rule['commission_usd'] ?? 0,
+                    $rule['commission_cop'] ?? 0,
+                    ($rule['eligible'] ?? false) ? 'Comisiona' : 'No aplica',
+                    $person['profile_note'] ?? '',
+                ];
+            }
+        }
 
         return Excel::download(new CommissionProfileEarnersExport($rows), 'perfiles-comisionables.xlsx');
     }
@@ -470,7 +497,9 @@ class CommissionProfileController extends Controller
             }
             // Primera pasada: solo traemos las ventas de cada regla, sin decidir tramo todavia.
             $ruleSales = [];
-            $assignedTurns = $this->assignedTurnsForUser($assignment->user_id, $budgetId);
+            $ticketCountSql = $profile->profile_type === 'degustadora'
+                ? "COUNT(DISTINCT CASE WHEN COALESCE(TRIM(CAST(products.classification AS CHAR)), '') <> '19' THEN sales.folio END)"
+                : 'COUNT(DISTINCT sales.folio)';
             foreach ($profile->rules as $rule) {
                 $query = DB::connection('budget')
                     ->table('sales')
@@ -482,7 +511,7 @@ class CommissionProfileController extends Controller
                 $this->applySingleRule($query, $rule);
 
                 $sales = $query
-                    ->selectRaw('COUNT(DISTINCT sales.folio) as rows_count')
+                    ->selectRaw("{$ticketCountSql} as rows_count")
                     ->selectRaw('COALESCE(SUM(sales.value_usd), 0) as sales_usd')
                     ->selectRaw('COALESCE(SUM(sales.amount_cop), 0) as sales_cop')
                     ->selectRaw('COALESCE(SUM(sales.quantity), 0) as units')
@@ -502,12 +531,15 @@ class CommissionProfileController extends Controller
                     ->where('sales.seller_id', $assignment->user_id);
                 $this->applyBudgetFilter($ticketsQuery, $budgetId, $budget);
                 $this->applyProfileRules($ticketsQuery, $profile->rules);
+                if ($profile->profile_type === 'degustadora') {
+                    $ticketsQuery->whereRaw("COALESCE(TRIM(CAST(products.classification AS CHAR)), '') <> '19'");
+                }
                 $personTickets = (int) $ticketsQuery->distinct()->count('sales.folio');
             }
 
             $personSalesUsd = array_sum(array_map(fn ($rs) => (float) ($rs['sales']->sales_usd ?? 0), $ruleSales));
             $personTargetUsd = array_sum(array_map(
-                fn ($rs) => $this->effectiveRuleTargetUsd($rs['rule'], $assignedTurns),
+                fn ($rs) => (float) ($rs['rule']->target_amount_usd ?? 0),
                 $ruleSales
             ));
             $personFulfillment = $personTargetUsd > 0 ? round(($personSalesUsd / $personTargetUsd) * 100, 2) : null;
@@ -522,7 +554,7 @@ class CommissionProfileController extends Controller
                 $ruleParticipationPct = (float) ($rule->participation_pct ?? 0);
                 $ruleBaseTargetUsd = (float) ($rule->target_amount_usd ?? 0);
                 $ruleTargetTurns = (float) ($rule->target_turns ?? 0);
-                $ruleTargetUsd = $this->effectiveRuleTargetUsd($rule, $assignedTurns);
+                $ruleTargetUsd = round($ruleBaseTargetUsd, 2);
                 $ruleFulfillment = $ruleTargetUsd > 0 ? round(($salesUsd / $ruleTargetUsd) * 100, 2) : null;
                 $appliedPct = $this->resolveRuleCommissionPct($rule, $ruleFulfillment);
                 $eligible = $salesUsd > 0 && $appliedPct > 0;
@@ -549,7 +581,6 @@ class CommissionProfileController extends Controller
                     'base_target_usd' => round($ruleBaseTargetUsd, 2),
                     'target_usd' => $ruleTargetUsd,
                     'target_turns' => $ruleTargetTurns > 0 ? $ruleTargetTurns : null,
-                    'assigned_turns' => $assignedTurns,
                     'sales_count' => (int) ($sales->rows_count ?? 0),
                     'units' => (float) ($sales->units ?? 0),
                     'sales_usd' => round($salesUsd, 2),
@@ -587,7 +618,8 @@ class CommissionProfileController extends Controller
                 'seller_code' => $user->codigo_vendedor ?? null,
                 'sales_count' => $personTickets,
                 'units' => (float) array_sum(array_column($ruleRows, 'units')),
-                'assigned_turns' => $assignedTurns,
+                'assigned_turns' => 0,
+                'target_turns' => array_sum(array_column($ruleRows, 'target_turns')),
                 'target_usd' => round($ruleTargetUsd, 2),
                 'sales_usd' => round($salesUsd, 2),
                 'sales_cop' => round($salesCop, 2),
@@ -620,12 +652,26 @@ class CommissionProfileController extends Controller
         ];
     }
 
-    private function snapshotRow(object $snapshot): array
+    private function snapshotRows($snapshots): array
+    {
+        $notes = CommissionProfile::query()
+            ->whereIn('id', $snapshots->pluck('commission_profile_id')->filter()->unique())
+            ->pluck('note', 'id');
+
+        return $snapshots->map(fn ($snapshot) => $this->snapshotRow(
+            $snapshot,
+            $notes[$snapshot->commission_profile_id] ?? null
+        ))->all();
+    }
+
+    private function snapshotRow(object $snapshot, ?string $profileNote = null): array
     {
         return [
+            'budget_id' => $snapshot->budget_id,
             'profile_id' => $snapshot->commission_profile_id,
             'profile_name' => $snapshot->profile_name_snapshot,
             'profile_type' => $snapshot->profile_type_snapshot,
+            'profile_note' => $profileNote,
             'user_id' => $snapshot->user_id,
             'user_name' => $snapshot->user_name_snapshot,
             'seller_code' => $snapshot->seller_code_snapshot,
@@ -938,35 +984,6 @@ class CommissionProfileController extends Controller
                 $inner->orWhereRaw("UPPER(TRIM(products.{$column})) = ?", [$normalized]);
             }
         });
-    }
-
-    private function assignedTurnsForUser(int $userId, ?int $budgetId): float
-    {
-        if (! $budgetId || ! Schema::connection('budget')->hasTable('budget_user_turns')) {
-            return 0.0;
-        }
-
-        return (float) DB::connection('budget')
-            ->table('budget_user_turns')
-            ->where('budget_id', $budgetId)
-            ->where('user_id', $userId)
-            ->sum('assigned_turns');
-    }
-
-    private function effectiveRuleTargetUsd($rule, float $assignedTurns): float
-    {
-        $baseTargetUsd = (float) ($rule->target_amount_usd ?? 0);
-        $targetTurns = (float) ($rule->target_turns ?? 0);
-
-        if ($baseTargetUsd <= 0) {
-            return 0.0;
-        }
-
-        if ($targetTurns <= 0) {
-            return round($baseTargetUsd, 2);
-        }
-
-        return round($baseTargetUsd * ($assignedTurns / $targetTurns), 2);
     }
 
     private function categoryCodesForRule($rule): array

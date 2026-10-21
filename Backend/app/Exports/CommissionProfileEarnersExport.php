@@ -21,19 +21,30 @@ class CommissionProfileEarnersExport implements FromArray, WithHeadings, ShouldA
     public function headings(): array
     {
         return [
+            'Presupuesto',
             'Perfil',
             'Tipo',
             'Usuario',
             'Codigo vendedor',
-            'Ventas',
-            'Unidades',
+            'Regla',
+            'Proveedor',
+            'Marca',
+            'Categoria',
+            'Codigo categoria',
+            'SKU',
             'Meta USD',
+            'Turnos',
+            'Meta por turno USD',
+            'Tickets',
+            'Unidades',
             'Ventas USD',
             'Ventas COP',
             'Cumplimiento %',
             '% Aplicado',
             'Comision USD',
+            'Comision COP',
             'Estado',
+            'Notas del perfil',
         ];
     }
 

@@ -238,7 +238,8 @@ class CommissionProfileVersionTest extends TestCase
         $novemberCopy = CommissionProfile::where('budget_id', $november->id)->firstOrFail();
 
         app(CommissionProfileController::class)->destroy($copy->id);
-        $this->assertTrue($copy->fresh()->is_active);
+        $this->assertFalse($copy->fresh()->is_active);
+        $this->assertTrue($original->fresh()->is_active);
         $this->assertFalse($novemberCopy->fresh()->is_active);
         $this->assertSame(3, CommissionProfile::where('family_id', $original->family_id)->count());
 

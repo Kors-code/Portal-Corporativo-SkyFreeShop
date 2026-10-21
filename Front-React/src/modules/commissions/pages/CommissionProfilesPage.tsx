@@ -230,7 +230,6 @@ export default function CommissionProfilesPage() {
   const [search, setSearch] = useState("");
   const [userSearch, setUserSearch] = useState("");
   const [showUserPicker, setShowUserPicker] = useState(false);
-  const [showArchived, setShowArchived] = useState(false);
   const [tierModalIndex, setTierModalIndex] = useState<number | null>(null);
 
   const selectedProfile = useMemo(
@@ -289,7 +288,7 @@ export default function CommissionProfilesPage() {
   useEffect(() => {
     loadProfiles();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [budgetId, showArchived]);
+  }, [budgetId]);
 
   useEffect(() => {
     if (!selectedProfile) {
@@ -309,7 +308,7 @@ export default function CommissionProfilesPage() {
       return;
     }
     try {
-      const rows = await getCommissionProfiles({ budget_id: budgetId, search, include_archived: showArchived || budgetIsClosed });
+      const rows = await getCommissionProfiles({ budget_id: budgetId, search });
       setProfiles(rows);
       if (rows.length && !rows.some((profile) => profile.id === selectedId)) {
         setSelectedId(rows[0].id);
@@ -494,10 +493,6 @@ export default function CommissionProfilesPage() {
 
       <div className="grid min-w-0 gap-5 xl:grid-cols-[280px_minmax(0,1fr)]">
         <aside className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-          <label className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-600">
-            <input type="checkbox" checked={showArchived} onChange={(event) => setShowArchived(event.target.checked)} />
-            Mostrar retirados
-          </label>
           <div className="mb-3 flex items-center gap-2">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -866,7 +861,7 @@ export default function CommissionProfilesPage() {
                 </div>
               </label>
               <label className="block space-y-1">
-                <span className="text-sm font-bold text-slate-700">Turnos base</span>
+                <span className="text-sm font-bold text-slate-700">Turnos de esta regla</span>
                 <input
                   type="number"
                   min="0"
@@ -878,6 +873,12 @@ export default function CommissionProfilesPage() {
                 />
               </label>
             </div>
+
+            {Number(draft.rules[tierModalIndex].target_turns || 0) > 0 && (
+              <p className="mb-4 text-sm font-semibold text-slate-600">
+                Meta por turno: {moneyUsd(Number(draft.rules[tierModalIndex].target_amount_usd || 0) / Number(draft.rules[tierModalIndex].target_turns))}
+              </p>
+            )}
 
             <div className="grid gap-4 sm:grid-cols-3">
               <label className="space-y-1">
