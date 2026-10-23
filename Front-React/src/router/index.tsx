@@ -41,6 +41,7 @@ import CashClosureDashboard from "../modules/visualizaciones/pages/CashClosureDa
 import StoreSalesDashboard from "../modules/visualizaciones/pages/StoreSalesDashboard";
 import AdvisorSalesDashboard from "../modules/visualizaciones/pages/AdvisorSalesDashboard";
 import AdvisorAnalyticsDashboard from "../modules/visualizaciones/pages/AdvisorAnalyticsDashboard";
+import CategoryAnalyticsDashboard from "../modules/visualizaciones/pages/CategoryAnalyticsDashboard";
 import InventoryMonitoringDashboard from "../modules/visualizaciones/pages/InventoryMonitoringDashboard";
 import AdvisorInfoPage from "../modules/advisorInfo/pages/AdvisorInfoPage";
 import PassengerIntelligencePage from "../modules/passengerIntelligence/pages/PassengerIntelligencePage";
@@ -103,6 +104,7 @@ export default function AppRouter() {
           <Route path="/visualizaciones/ventas-tiendas" element={<VisualizacionesGuard><StoreSalesDashboard /></VisualizacionesGuard>} />
           <Route path="/visualizaciones/ventas-asesores" element={<VisualizacionesGuard><AdvisorSalesDashboard /></VisualizacionesGuard>} />
           <Route path="/visualizaciones/asesores-analytics" element={<VisualizacionesGuard><AdvisorAnalyticsDashboard /></VisualizacionesGuard>} />
+          <Route path="/visualizaciones/categorias-analytics" element={<VisualizacionesGuard><CategoryAnalyticsDashboard /></VisualizacionesGuard>} />
           <Route path="/visualizaciones/inventario" element={<VisualizacionesGuard><InventoryMonitoringDashboard /></VisualizacionesGuard>} />
           <Route path="/info-asesores" element={<PermissionGate permission="advisor-info.view"><AdvisorInfoPage /></PermissionGate>} />
           <Route path="/passenger-intelligence" element={<PermissionGate permission="passenger-intelligence.view"><PassengerIntelligencePage /></PermissionGate>} />

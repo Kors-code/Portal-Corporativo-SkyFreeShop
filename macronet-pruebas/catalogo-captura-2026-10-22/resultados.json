@@ -1,0 +1,47 @@
+[
+  {
+    "method": "POST",
+    "path": "/login",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 66,
+    "keys": [
+      "mensaje",
+      "estatus",
+      "ruta"
+    ],
+    "message": {
+      "mensaje": "Autenticado con éxito",
+      "estatus": 200
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/reportes/plantillas/accesos?modulo=VENTAS&usuario-id=123&activo=true",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 3744,
+    "count": 16
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/app/contenedores/consultas-disponibles",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 5926,
+    "count": 29
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/app/contenedores/reportes-disponibles",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 93,
+    "keys": [
+      "COMPRAS",
+      "VENTAS",
+      "INVENTARIO"
+    ],
+    "message": {}
+  }
+]

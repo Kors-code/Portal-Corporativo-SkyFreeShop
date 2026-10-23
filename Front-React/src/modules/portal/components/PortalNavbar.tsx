@@ -10,7 +10,7 @@ import { activeItem, resolveContext } from "../moduleNav";
 import { hasAnyPermission } from "../../../auth/auth";
 
 // Áreas de trabajo en el centro de la barra; el resto (Administración, Mi espacio) va a la derecha.
-const MAIN_AREAS = ["comercial", "inventario", "analitica", "finanzas", "talento"];
+const MAIN_AREAS = ["comercial", "inventario", "analitica", "talento"];
 
 /**
  * Barra de los módulos.
@@ -21,7 +21,7 @@ const MAIN_AREAS = ["comercial", "inventario", "analitica", "finanzas", "talento
 export default function PortalNavbar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const areas = useVisibleAreas(true);
+  const areas = useVisibleAreas(true).filter((item) => item.id !== "finanzas");
   const current = useMemo(() => findCurrent(pathname), [pathname]);
   const area = current ? areas.find((item) => item.id === current.area.id) : undefined;
   const module = current?.module;

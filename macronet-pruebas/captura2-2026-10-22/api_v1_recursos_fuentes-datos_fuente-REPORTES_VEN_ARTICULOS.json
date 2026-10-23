@@ -1,0 +1,5370 @@
+{
+  "entidad": "com.macnt.ven.domain.VenDetalle",
+  "ordenado": [
+    {
+      "clase": "String",
+      "nombre": "POSICION",
+      "tipo": "ASCENDENTE",
+      "campo": "com.macnt.ven.domain.VenDetalle.posicion"
+    }
+  ],
+  "agrupado": [
+    {
+      "campo": "com.macnt.ven.domain.VenDetalle.venEncabezado.id",
+      "agregarEnConsulta": false
+    }
+  ],
+  "grupos": [
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "ENCABEZADO_PIE",
+      "nombre": "EMPRESA",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RAZON SOCIAL",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.razonSocial",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE FISCAL",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.nombreFiscal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE COMERCIAL",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.nombreComercial",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RFC",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.rfc",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CURP",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.curp",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REGIMENFISCAL",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.regimenFiscal",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REGIMENFISCALSECUNDARIO",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.regimenFiscalSecundario",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO POSTAL",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.codigoPostal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CALLE",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.calle",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO EXTERIOR",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.numeroExterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO INTERIOR",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.numeroInterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO COLONIA",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.codigoColonia",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "COLONIA",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.colonia",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CIUDAD",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.ciudad",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO MUNICIPIO",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.codigoMunicipio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MUNICIPIO",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.municipio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ESTADO",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.codigoEstado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ESTADO",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.estado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO PAIS",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.codigoPais",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PAIS",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.pais",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "SITIO WEB",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.sitioWeb",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO GLN",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.codigoGln",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ID FISCAL",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.idFiscal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CAMPO EXTRA",
+          "ruta": "com.macnt.gen.domain.GenDatosEmpresa.campoExtra",
+          "mostrar": true
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REGIMEN FISCAL",
+          "funcion": "RegimenFiscalEmpresa([EMPRESA/REGIMENFISCAL])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REGIMEN FISCAL SECUNDARIO",
+          "funcion": "RegimenFiscalEmpresa([EMPRESA/REGIMENFISCALSECUNDARIO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "LEYENDA",
+          "funcion": "Leyenda()"
+        }
+      ],
+      "imagenes": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "nombre": "IMAGEN EMPRESA",
+          "expresion": "        ImagenEmpresa()    "
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "ENCABEZADO_PIE",
+      "nombre": "FILTROS",
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO DE OPERACION",
+          "funcion": "FiltroPorPropiedad(\"tipos-operaciones\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO DE DOCUMENTO",
+          "funcion": "FiltroPorPropiedad(\"tipos-documentos\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DE LA FECHA",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.fecha\", \">=\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "A LA FECHA",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.fecha\", \"<=\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ESTATUS",
+          "funcion": "FiltroPorPropiedad(\"estatus\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO DE CLIENTE",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venTipoCliente.id\", \"IN\", \"VenTipoCliente\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "GIRO DE CLIENTE",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venGiroCliente.id\", \"=\", \"VenGiroCliente\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DEL CLIENTE",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.clave\", \">=\", \"VenCliente\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "AL CLIENTE",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.clave\", \"<=\", \"VenCliente\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "AREA",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.idUsuario\", \"IN\", \"SysGrupo\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "VENDEDOR",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.id\", \"=\", \"VenVendedor\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DEL ARTICULO",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.invArticulo.clave\", \">=\", \"InvArticulo\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "AL ARTICULO",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.invArticulo.clave\", \"<=\", \"InvArticulo\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PROVEEDOR",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.invArticulo.lstInvCostoPorProveedor.comProveedor.id\", \"=\", \"ComProveedor\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ALMACEN",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.invAlmacen.id\", \"=\", \"InvAlmacen\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ZONA",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venZona.id\", \"=\", \"VenZona\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RUTA",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venRuta.id\", \"=\", \"VenRuta\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DEL FOLIO",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.folio\", \">=\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "AL FOLIO",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.venEncabezado.folio\", \"<=\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONEDA",
+          "funcion": "Filtro(\"com.macnt.ven.domain.VenDetalle.genMoneda\", \"IN\")"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "ENCABEZADO_PIE",
+      "nombre": "FILTRO ADIC. DOCUMENTO",
+      "adicionales": [
+        {
+          "clasificacion": "DOCVENTAS",
+          "campoLlave": "DOCUMENTO/FOLIO",
+          "filtro": true
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "ENCABEZADO_PIE",
+      "nombre": "FILTRO ADIC. CLIENTE",
+      "adicionales": [
+        {
+          "clasificacion": "CLIENTES",
+          "campoLlave": "CLIENTE/CODIGO",
+          "filtro": true
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "ENCABEZADO_PIE",
+      "nombre": "FILTRO ADIC. VENDEDOR",
+      "adicionales": [
+        {
+          "clasificacion": "VENDEDOR",
+          "campoLlave": "VENDEDOR/CODIGO",
+          "filtro": true
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "ENCABEZADO_PIE",
+      "nombre": "FILTRO ADIC. ARTICULO",
+      "adicionales": [
+        {
+          "clasificacion": "ARTICULOS",
+          "campoLlave": "ARTICULO/CODIGO",
+          "filtro": true
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "ENCABEZADO_PIE",
+      "nombre": "FILTRO ADIC. CLASIFICACIONES",
+      "adicionales": [
+        {
+          "clasificacion": "CLASIFICACION",
+          "campoLlave": "ARTICULO/CODIGOCLASIFICACION",
+          "filtro": true
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "ENCABEZADO_PIE",
+      "nombre": "FILTRO ADIC. ALMACEN",
+      "adicionales": [
+        {
+          "clasificacion": "ALMACEN",
+          "campoLlave": "DOCUMENTO/CODIGO ALMACEN",
+          "filtro": true
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "DOCUMENTO",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDUSUARIOAUTCREDITO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.idUsuarioAutorizoCredito",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDUSUARIOAUTDESCUENTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.idUsuarioAutorizoDescuento",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDALMACEN",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.invAlmacen.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDENCABEZADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDOPERACION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venTipoOperacion.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDUSUARIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.idUsuario",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FOLIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.folio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.fecha",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "FECHA (DIA)",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.fecha",
+          "mostrar": true,
+          "tipoFuncion": "day"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "FECHA (MES)",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.fecha",
+          "mostrar": true,
+          "tipoFuncion": "month"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "FECHA (ANIO)",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.fecha",
+          "mostrar": true,
+          "tipoFuncion": "year"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.total",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA PROMESA ENTREGA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.fechaPromesaEntrega",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA CANCELACION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.fechaCancelacion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "OPERACION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venTipoOperacion.descripcion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO DOCUMENTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venTipoDoc.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ESTATUS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.statusFiltrado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ESTATUS AUTORIZACION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.estatusPedido",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO DETENCION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.tipoDetencion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONEDA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.genMoneda.claveMonedaSat",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TIPO DE CAMBIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.tipoCambio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TIPO DE CAMBIO DOLAR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.tipoCambioDolar",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONEDA COBRO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.monedaCobro.moneda.claveMonedaSat",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TIPO DE CAMBIO COBRO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.monedaCobro.tipoCambio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ALMACEN",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.invAlmacen.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ALMACEN",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.invAlmacen.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ALMACEN CEDIS CODIGO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.cedisEntrega.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ALMACEN CEDIS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.cedisEntrega.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ALMACEN SOLICITADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.almacenApartado.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ALMACEN SOLICITADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.almacenApartado.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CAJA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.cajaVenta.turno.caja.codigo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CAJERO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.cajaVenta.turno.cajero.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "TURNO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.cajaVenta.turno.numero",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO SEGUNDO VENDEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedorDos.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "SEGUNDO VENDEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedorDos.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "COMENTARIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.comentarios",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO DE VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.tipoVenta",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REFERENCIA ORDEN DE COMPRA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.referenciaOrdenCompra",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FOLIOCONTABILIDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.conEncabezado.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "FET",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.cargoFet",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "FACTOR PRECIO VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.factorPrecioVenta",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PESO KG",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParPeso",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CENTRO DE COSTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.conCentroCosto.descripcion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "UNIDAD DE NEGOCIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.conUnidadNegocio.descripcion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO GESTOR DE COMPRA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.gestorDeCompra.codigo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "GESTOR DE COMPRA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.gestorDeCompra.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "PRECIO POR DEFECTO CLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.precioPorDefectoCliente",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REFERENCIA COBRO TERMINAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.vauchers.numeroAprobacion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO CICLO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCiclo.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CONCEPTO CANCELACION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venConcepto.nombre",
+          "mostrar": true
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "HORA",
+          "funcion": "FuncionHoraDocumentos([DOCUMENTO/IDENCABEZADO], \"VENTAS\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA VENCIMIENTO",
+          "funcion": "FechaVencimiento(\"VENTA\",[DOCUMENTO/FOLIO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FECHA LIBERACION PEDIDO",
+          "funcion": "LiberarPedidosFechaHora([DOCUMENTO/IDENCABEZADO],[DOCUMENTO/IDOPERACION], \"FECHA\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "HORA LIBERACION PEDIDO",
+          "funcion": "LiberarPedidosFechaHora([DOCUMENTO/IDENCABEZADO],[DOCUMENTO/IDOPERACION], \"HORA\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO REFERENCIA",
+          "funcion": "VenTipoReferencia([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REFERENCIA ANTERIOR",
+          "funcion": "VenReferenciaAnterior([DOCUMENTO/IDENCABEZADO], \"FOLIO\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REFERENCIA ANTERIOR POR DETALLE",
+          "funcion": "VenReferenciaAnteriorDetalle([DATOS/IDDETALLE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA REFERENCIA ANTERIOR",
+          "funcion": "VenReferenciaAnterior([DOCUMENTO/IDENCABEZADO], \"FECHA\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "IMPORTE REFERENCIA ANTERIOR",
+          "funcion": "VenReferenciaAnterior([DOCUMENTO/IDENCABEZADO], \"IMPORTE\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REFERENCIA POSTERIOR",
+          "funcion": "VenReferenciaPosterior([DOCUMENTO/IDENCABEZADO],[DOCUMENTO/IDOPERACION])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REFERENCIA POSTERIOR POR DETALLE",
+          "funcion": "VenReferenciaPosteriorDetalle([DATOS/IDDETALLE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FECHA REFERENCIA POSTERIOR",
+          "funcion": "VenFechaReferenciaPosterior([DOCUMENTO/IDENCABEZADO],[DOCUMENTO/IDOPERACION])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "AMORTIZACION POR NOTA DE CREDITO",
+          "funcion": "VenAmortizacionNotaCredito([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TIPO CAMBIO DIARIO",
+          "funcion": "TipoCambioDiario(\"?\", [DOCUMENTO/FECHA])",
+          "parametrosUsuario": [
+            {
+              "nombre": "Moneda",
+              "tipo": "MONEDA"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ASIENTO CONTABLE",
+          "funcion": "ContaAsientoContable(\"CONTABILIDAD\",[DOCUMENTO/FOLIOCONTABILIDAD])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO USUARIO",
+          "funcion": "UsuarioCodigoPorIdAndTipo([DOCUMENTO/IDUSUARIO],\"CREACION\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "USUARIO",
+          "funcion": "VentaUsuario([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "USUARIO AUTORIZA CREDITO",
+          "funcion": "UsuarioPorIdAndTipo([DOCUMENTO/IDUSUARIOAUTCREDITO], \"AUTORIZA_CREDITO\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "USUARIO AUTORIZA DESCUENTO",
+          "funcion": "UsuarioPorId([DOCUMENTO/IDUSUARIOAUTDESCUENTO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PORCENTAJE DESCUENTO AUTORIZADO",
+          "funcion": "UsuarioParametroPorId([DOCUMENTO/IDUSUARIOAUTDESCUENTO], \"PORCENTAJE_MAXIMO_DESCUENTOS_PARTIDA\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FOLIO CARTA PORTE",
+          "funcion": "VenFolioCartaPorte([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FOLIO PROGRAMACION ENTREGA",
+          "funcion": "VenFolioProgramacionEntrega([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "SALDO",
+          "funcion": "VentaSaldo([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FOLIO SERVICIOS",
+          "funcion": "FolioServicios([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": true,
+          "ajusteDeLinea": true,
+          "clase": "String",
+          "nombre": "FOLIO ORDEN DE PRODUCCION",
+          "funcion": "FolioOrdenProduccion([DOCUMENTO/IDENCABEZADO],[DOCUMENTO/IDOPERACION])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FORMA PAGO",
+          "funcion": "FormaPagoDescripcion([DOCUMENTO/IDENCABEZADO], \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "POSICION FORMA DE PAGO",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PROVEEDOR PEDIDOS RELACIONADOS",
+          "funcion": "VenProveedorPedidosRelacionados([DATOS/IDDETALLE], [DOCUMENTO/IDOPERACION])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FOLIO PEDIDO INVENTARIO",
+          "funcion": "FolioPedidoInvRelVenta([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PORCENTAJE DESCUENTO AJUSTADO",
+          "funcion": "VenPorcentajeDescuentoFacGlobal([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "NUMERO DE FORMAS DE PAGO",
+          "funcion": "VenNumeroFormasPago([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FOLIO TRASPASO",
+          "funcion": "EncTraspasoInfo([DOCUMENTO/IDENCABEZADO], \"folio\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL PEDIDO ANTICIPO",
+          "funcion": "VenTotalPedidoAnticipo([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL ANTICIPO APLICADO PEDIDO",
+          "funcion": "VenTotalAnticipoAplicadoPedido([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL ANTICIPOS PEDIDO",
+          "funcion": "TotalAnticiposPedido([DOCUMENTO/IDENCABEZADO], [DOCUMENTO/IDOPERACION])"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "IMPUESTOS",
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL IVA",
+          "funcion": "VENIVA([DOCUMENTO/FOLIO], \"?\", \"com.macnt.ven.domain.VenDetalle.venEncabezado\", \"total\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "IVA",
+              "tipo": "IVA_TOTAL"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "BASE IVA",
+          "funcion": "VENIVA([DOCUMENTO/FOLIO], \"?\", \"com.macnt.ven.domain.VenDetalle.venEncabezado\", \"base\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "IVA",
+              "tipo": "IVA_BASE"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL IEPS",
+          "funcion": "VENIEPS([DOCUMENTO/FOLIO], \"?\", \"com.macnt.ven.domain.VenDetalle.venEncabezado\", \"total\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "IEPS",
+              "tipo": "IEPS_TOTAL"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "BASE IEPS",
+          "funcion": "VENIEPS([DOCUMENTO/FOLIO], \"?\", \"com.macnt.ven.domain.VenDetalle.venEncabezado\", \"base\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "IEPS",
+              "tipo": "IEPS_BASE"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL RET IVA",
+          "funcion": "VENRETIVA([DOCUMENTO/FOLIO], \"?\", \"com.macnt.ven.domain.VenDetalle.venEncabezado\", \"total\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "RETENCION IVA",
+              "tipo": "RET_IVA"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "BASE RET IVA",
+          "funcion": "VENRETIVA([DOCUMENTO/FOLIO], \"?\", \"com.macnt.ven.domain.VenDetalle.venEncabezado\", \"base\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "RETENCION IVA",
+              "tipo": "RET_IVA"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL RET ISR",
+          "funcion": "VENRETISR([DOCUMENTO/FOLIO], \"?\", \"com.macnt.ven.domain.VenDetalle.venEncabezado\", \"total\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "RETENCION ISR",
+              "tipo": "RET_ISR"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "BASE RET ISR",
+          "funcion": "VENRETISR([DOCUMENTO/FOLIO], \"?\", \"com.macnt.ven.domain.VenDetalle.venEncabezado\", \"base\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "RETENCION ISR",
+              "tipo": "RET_ISR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "CLIENTE",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDCLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE CORTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.nombreCorto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RFC",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.rfc",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "ACTIVO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.activo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE FISCAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.nombreFiscal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ID FISCAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.idPropietario",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CURP",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.curp",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO VENDEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venVendedor.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "VENDEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venVendedor.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO TIPO CLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venTipoCliente.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO CLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venTipoCliente.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO GIRO CLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venGiroCliente.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "GIRO CLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venGiroCliente.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CONTROL SALDO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.controlSaldo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS CREDITO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.diasCredito",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MONTO VENTAS MINIMAS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.montoVentasMinimas",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA ALTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.fechaCreacion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 1",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.descuento1",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 2",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.descuento2",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 3",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.descuento3",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 4",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.descuento4",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 5",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.descuento5",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 6",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.descuento6",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 7",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.descuento7",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 1",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.diasDescuento1",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 2",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.diasDescuento2",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 3",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.diasDescuento3",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 4",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.diasDescuento4",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 5",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.diasDescuento5",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 6",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.diasDescuento6",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 7",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.diasDescuento7",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "PRECIO ASIGNADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.precioPorDefecto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CALLE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.calle",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO EXTERIOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.numeroExterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO INTERIOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.numeroInterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO COLONIA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.codigoColonia",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "COLONIA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.colonia",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO POSTAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.codigoPostal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO CIUDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.codigoCiudad",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CIUDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.ciudad",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO MUNICIPIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.codigoMunicipio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MUNICIPIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.municipio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ESTADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.codigoEstado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ESTADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.estado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO PAIS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.codigoPais",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PAIS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.pais",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ZONA DE VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venZona.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ZONA DE VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venZona.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO RUTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venRuta.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RUTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venRuta.descripcion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "LATITUD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.latitud",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "LONGITUD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.longitud",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "OMITIR PROMOCIONES",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venCliParametro.omitirPromociones",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "OMITIR EN TOP DE CLIENTES",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venCliParametro.omitirTopClientes",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "ENVIO AUTOMATICO DE CORREOS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venCliParametro.envioAutomaticoCorreo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIGITO VERIFICADOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venClienteDatosFiscales.digitoVerificador",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DIANNIT",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venClienteDatosFiscales.nit",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DIANTIPODOCUMENTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venClienteDatosFiscales.tipoDocumentoIdentificacion",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DIANTIPOORGANIZACION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venClienteDatosFiscales.tipoOrganizacion",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DIANTIPORESPONSABILIDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venClienteDatosFiscales.tipoResponsabilidad",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DIANTIPOREGIMEN",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venCliente.venClienteDatosFiscales.tipoRegimen",
+          "mostrar": false
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "USO CFDI",
+          "funcion": "UsoCfdi(\"CLIENTE\",[CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REGIMEN FISCAL",
+          "funcion": "RegimenFiscal(\"CLIENTE\",[CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PERSONA FISICA",
+          "funcion": "PersonaFisica([CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "VENTAS MINIMAS",
+          "funcion": "VentasMinimas([CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "OPERACIONES VENTAS MINIMAS",
+          "funcion": "OperacionesVentasMinimas([CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA ULTIMA VENTA",
+          "funcion": "FechaUltimaVenta([CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ACCESO A PORTAL WEB",
+          "funcion": "ClienteAccesoPortalWeb([CLIENTE/IDCLIENTE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "SALDO",
+          "funcion": "CxcSaldoClientePorMoneda([CLIENTE/CODIGO], \"?\")"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "CLIENTE A ENTREGAR",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDCLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE CORTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.nombreCorto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RFC",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.rfc",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "ACTIVO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.activo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE FISCAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.nombreFiscal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ID FISCAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.idPropietario",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CURP",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.curp",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO VENDEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venVendedor.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "VENDEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venVendedor.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO TIPO CLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venTipoCliente.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO CLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venTipoCliente.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO GIRO CLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venGiroCliente.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "GIRO CLIENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venGiroCliente.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CONTROL SALDO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.controlSaldo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS CREDITO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.diasCredito",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MONTO VENTAS MINIMAS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.montoVentasMinimas",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA ALTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.fechaCreacion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 1",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.descuento1",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 2",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.descuento2",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 3",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.descuento3",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 4",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.descuento4",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 5",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.descuento5",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 6",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.descuento6",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 7",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregare.descuento7",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 1",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.diasDescuento1",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 2",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.diasDescuento2",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 3",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.diasDescuento3",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 4",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.diasDescuento4",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 5",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.diasDescuento5",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 6",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.diasDescuento6",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 7",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.diasDescuento7",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "PRECIO ASIGNADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.precioPorDefecto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CALLE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.calle",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO EXTERIOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.numeroExterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO INTERIOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.numeroInterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO COLONIA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.codigoColonia",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "COLONIA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.colonia",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO POSTAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.codigoPostal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO CIUDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.codigoCiudad",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CIUDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.ciudad",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO MUNICIPIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.codigoMunicipio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MUNICIPIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.municipio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ESTADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.codigoEstado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ESTADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.estado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO PAIS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.codigoPais",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PAIS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.pais",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ZONA DE VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venZona.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ZONA DE VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venZona.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO RUTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venRuta.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RUTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.venRuta.descripcion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "LATITUD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.latitud",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "LONGITUD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.longitud",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "RESTRINGIR PRECIOS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.clienteEntregar.restringirPrecios",
+          "mostrar": true
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "USO CFDI",
+          "funcion": "UsoCfdi(\"CLIENTE\",[CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REGIMEN FISCAL",
+          "funcion": "RegimenFiscal(\"CLIENTE\",[CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PERSONA FISICA",
+          "funcion": "PersonaFisica([CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "VENTAS MINIMAS",
+          "funcion": "VentasMinimas([CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "OPERACIONES VENTAS MINIMAS",
+          "funcion": "OperacionesVentasMinimas([CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA ULTIMA VENTA",
+          "funcion": "FechaUltimaVenta([CLIENTE/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ACCESO A PORTAL WEB",
+          "funcion": "ClienteAccesoPortalWeb([CLIENTE/IDCLIENTE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "SALDO",
+          "funcion": "CxcSaldoClientePorMoneda([CLIENTE/CODIGO], \"?\")"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "LIMITE CREDITO",
+      "limitesCredito": [
+        {
+          "tipo": "CLIENTE",
+          "campoLlave": "CLIENTE/CODIGO"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "VENDEDOR",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDVENDEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RFC",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.rfc",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ZONA VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.venZona.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ZONA VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.venZona.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ALMACEN PRINCIPAL NOMBRE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.almacenPrincipal.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "% COMISION 1",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.comision1",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "% COMISION 2",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.comision2",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "% COMISION 3",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.comision3",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "% COMISION 4",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.comision4",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "% COMISION 5",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venVendedor.comision5",
+          "mostrar": true
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ALMACENES",
+          "funcion": "AlmacenesVendedor([VENDEDOR/IDVENDEDOR])"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "ARTICULO",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "IDARTICULO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DESCRIPCION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DESCRIPCION CORTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.nombreCorto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO MARCA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invMarca.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MARCA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invMarca.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO UNIDAD MEDIDA COMPRA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.unidadCompra.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "UNIDAD MEDIDA COMPRA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.unidadCompra.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO UNIDAD MEDIDA VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.unidadVenta.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "UNIDAD MEDIDA VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.unidadVenta.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MULTIPLOS COMPRA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParMultiplosCompra",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MULTIPLOS VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParMultiplosVenta",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CLASIFICACION COMPLETA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invClasificacion.claveCompleta",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DESCRIPCION CLASIFICACION COMPLETA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invClasificacion.descripcion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "ES KIT",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParKit",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ABC GENERAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.abc",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGOCLASIFICACION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invClasificacion.claveCompleta",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IVA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.ivaVenta.porcentaje",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IEPS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.iepsVenta.porcentaje",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "ULTIMO COSTO MXN",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.ultimoCostoMxn",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "FACTOR CONVERSION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.factorConversion",
+          "mostrar": true
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ALTERNO",
+          "funcion": "CodigoAlterno([DATOS/IDDETALLE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO SAT",
+          "funcion": "CodigoSat(\"ARTICULO\",[ARTICULO/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "OBJETO DE IMPUESTO",
+          "funcion": "ObjetoImpuesto([ARTICULO/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO SAT UNIDAD MEDIDA COMPRA",
+          "funcion": "UnidadMedidaArticulo(\"COMPRA\",[ARTICULO/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO SAT UNIDAD MEDIDA VENTA",
+          "funcion": "UnidadMedidaArticulo(\"VENTA\",[ARTICULO/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO UBICACION",
+          "funcion": "Ubicacion([ARTICULO/CODIGO], [DOCUMENTO/CODIGO ALMACEN], ?, \"codigo\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "UBICACION",
+          "funcion": "Ubicacion([ARTICULO/CODIGO], [DOCUMENTO/CODIGO ALMACEN], ?, \"descripcion\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "EXISTENCIA",
+          "funcion": "ExistenciaPorAlmacen([ARTICULO/CODIGO], [DOCUMENTO/ALMACEN], \"cantidadExistencia\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MARGEN REAL",
+          "funcion": "MargenRealArticulo([ARTICULO/CODIGO], \"?\", [ARTICULO/FACTOR CONVERSION])",
+          "parametrosUsuario": [
+            {
+              "nombre": "Moneda",
+              "tipo": "MONEDA"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "COSTO POR MONEDA",
+          "funcion": "CostoPorMoneda([ARTICULO/CODIGO], \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Moneda",
+              "tipo": "MONEDA"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PRECIO DE LISTA POR MONEDA",
+          "funcion": "PrecioListaPorArticulo([ARTICULO/IDARTICULO], \"?\", ?)",
+          "parametrosUsuario": [
+            {
+              "nombre": "Moneda",
+              "tipo": "MONEDA"
+            },
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PRECIO POR SUCURSAL",
+          "funcion": "PrecioPorConfiguracion([ARTICULO/CODIGO], \"SUCURSAL\", \"?\", ?, \"?\", \"TODOS\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Moneda",
+              "tipo": "MONEDA"
+            },
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            },
+            {
+              "nombre": "SUCURSAL",
+              "tipo": "SUCURSAL"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PRECIO POR GRUPO ALMACENES",
+          "funcion": "VenDetallePrecioPorConfiguracion([ARTICULO/CODIGO], \"GRUPO_ALMACENES\", \"?\", ?, \"TODOS\", \"TODOS\", [DOCUMENTO/IDALMACEN])",
+          "parametrosUsuario": [
+            {
+              "nombre": "Moneda",
+              "tipo": "MONEDA"
+            },
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "EXISTENCIA ACTUAL",
+          "funcion": "ExistenciaPorAlmacen([ARTICULO/CODIGO], \"?\", \"cantidadExistencia\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Almacen",
+              "tipo": "ALMACEN"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "ORDENADOS",
+          "funcion": "OrdenadosCompras([ARTICULO/IDARTICULO], \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Almacen",
+              "tipo": "ALMACEN"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "REORDEN",
+          "funcion": "ArticuloConfigPorAlmacen([ARTICULO/CODIGO], \"?\", \"reorden\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Almacen",
+              "tipo": "ALMACEN"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ADDENDA CAMPO",
+          "funcion": "AddendaCampoArticulo([ARTICULO/IDARTICULO], \"?\", \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Addenda",
+              "tipo": "ADDENDA"
+            },
+            {
+              "nombre": "Campo",
+              "tipo": "ADDENDA_ARTICULO"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MAXIMO GLOBAL",
+          "funcion": "ArticuloConfigPorAlmacenGlobal([ARTICULO/CODIGO], \"TODOS\", \"maximo\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Almacen",
+              "tipo": "ALMACEN"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "REORDEN GLOBAL",
+          "funcion": "ArticuloConfigPorAlmacenGlobal([ARTICULO/CODIGO], \"TODOS\", \"reorden\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Almacen",
+              "tipo": "ALMACEN"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MINIMO GLOBAL",
+          "funcion": "ArticuloConfigPorAlmacenGlobal([ARTICULO/CODIGO], \"TODOS\", \"minimo\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Almacen",
+              "tipo": "ALMACEN"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "EXISTENCIA GLOBAL",
+          "funcion": "ExistenciaPorAlmacenGlobal([ARTICULO/CODIGO], \"TODOS\", \"cantidadExistencia\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ABC",
+          "funcion": "AbcArticuloPorAlmacen([ARTICULO/CODIGO], \"?\", \"abc\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Almacen",
+              "tipo": "ALMACEN_ABC"
+            }
+          ]
+        }
+      ],
+      "especiales": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DESCRIPCION ALTERNA",
+          "parametro": "com.macnt.ven.domain.VenDetalle.id",
+          "codigo": "VEN_DESCRIPCION_ARTICULO"
+        }
+      ],
+      "clasificacionPorNivel": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "tipo": "InvClasificacionDTO",
+          "campoLlave": "com.macnt.ven.domain.VenDetalle.invArticulo.invClasificacion"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "PROVEEDOR ARTICULO",
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.clave\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.nombre\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE CORTO",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.nombreCorto\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RFC",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.rfc\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO TIPO PROVEEDOR",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.comTipoProv.clave\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO DE PROVEEDOR",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.comTipoProv.nombre\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "boolean",
+          "nombre": "ACTIVO",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.activo\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS CREDITO",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.diasCredito\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO POSTAL",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.codigoPostal\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CALLE",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.calle\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO EXTERIOR",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.numeroExterior\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO INTERIOR",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.numeroInterior\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "COLONIA",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.colonia\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CIUDAD",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.ciudad\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MUNICIPIO",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.municipio\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ESTADO",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.estado\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PAIS",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.codigoPais\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 1",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.descuento1\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 2",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.descuento2\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 3",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.descuento3\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 4",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.descuento4\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 5",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.descuento5\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 6",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.descuento6\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 7",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.descuento7\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 1",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.diasDescuento1\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 2",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.diasDescuento2\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 3",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.diasDescuento3\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 4",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.diasDescuento4\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 5",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.diasDescuento5\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 6",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.diasDescuento6\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 7",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"comProveedor.diasDescuento7\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DESCRIPCION ARTICULO",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"descripcionArticulo\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONEDA",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"genMoneda.claveMonedaSat\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "COSTO BRUTO",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"costo\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO",
+          "funcion": "DescuentoArticuloCostoProveedor([ARTICULO/CODIGO], ?)",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "COSTO NETO",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"costoNeto\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA ULTIMA COMPRA",
+          "funcion": "ArticuloCostoProveedor([ARTICULO/CODIGO], \"fechaUltimaCompra\")"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "PROVEEDOR DOCUMENTO",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDPROVEEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE CORTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.nombreCorto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RFC",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.rfc",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO TIPO PROVEEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.comTipoProv.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO DE PROVEEDOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.comTipoProv.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "boolean",
+          "nombre": "ACTIVO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.activo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONEDA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.genMoneda.claveMonedaSat",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS CREDITO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.diasCredito",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "METODO PAGO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.metodoPago",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO POSTAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.codigoPostal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CALLE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.calle",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO EXTERIOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.numeroExterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO INTERIOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.numeroInterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "COLONIA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.colonia",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CIUDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.ciudad",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MUNICIPIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.municipio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ESTADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.estado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PAIS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.codigoPais",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 1",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.descuento1",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 2",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.descuento2",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 3",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.descuento3",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 4",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.descuento4",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 5",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.descuento5",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 6",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.descuento6",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 7",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.descuento7",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 1",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.diasDescuento1",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 2",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.diasDescuento2",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 3",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.diasDescuento3",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 4",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.diasDescuento4",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 5",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.diasDescuento5",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 6",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.diasDescuento6",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DESCUENTO 7",
+          "ruta": "com.macnt.ven.domain.VenDetalle.comProveedor.diasDescuento7",
+          "mostrar": true
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "USO CFDI",
+          "funcion": "UsoCfdi(\"PROVEEDOR\",[PROVEEDOR/CODIGO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FORMA DE PAGO SAT",
+          "funcion": "ProveedorFormaPago([PROVEEDOR/IDPROVEEDOR])"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "MAS CODIGOS",
+      "masCodigos": [
+        {
+          "campoLlave": "ARTICULO/CODIGO"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "DATOS",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDDETALLE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDUSUARIOBACKORDERDET",
+          "ruta": "com.macnt.ven.domain.VenDetalle.usuarioBackorderId",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDUSUARIOMARGENBAJO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.idUsuarioAutorizoMargenBajo",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "POSICION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.posicion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CANTIDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cantidad",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CANTIDAD DEVUELTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cantidadDevuelta",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CANTIDAD LIBERADA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cantidadLiberadaLogistica",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PRECIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.precio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "AMORTIZACION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cantAmortizacion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PRECIO NETO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.precioNeto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IMPORTE BRUTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.importeBruto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IMPORTE NETO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.importeNeto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IEPS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.ieps",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IVA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.iva",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "COSTO DE VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.costeo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "SUBTOTAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.subTotal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO GLOBAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cantDsctoGlobal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 1",
+          "ruta": "com.macnt.ven.domain.VenDetalle.descuento1",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 2",
+          "ruta": "com.macnt.ven.domain.VenDetalle.descuento2",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 3",
+          "ruta": "com.macnt.ven.domain.VenDetalle.descuento3",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 4",
+          "ruta": "com.macnt.ven.domain.VenDetalle.descuento4",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 5",
+          "ruta": "com.macnt.ven.domain.VenDetalle.descuento5",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 6",
+          "ruta": "com.macnt.ven.domain.VenDetalle.descuento6",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO 7",
+          "ruta": "com.macnt.ven.domain.VenDetalle.descuento7",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO IMPORTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.descuentoImporte",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TIPO CAMBIO CONVERSION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.tipoCambioConversion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "SURTIDO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.surtido",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "BACKORDER ELIMINADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.backorder",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DATOSBACKORDER",
+          "ruta": "com.macnt.ven.domain.VenDetalle.backorder",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CANTIDAD DEVUELTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cantidadDevuelta",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PESO UNITARIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParPeso",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "COSTO PROMEDIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.detalleCostoPromedio.costoPromedio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO VENDEDOR DETALLE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venVendedor.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "VENDEDOR DETALLE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venVendedor.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CONCEPTO AUTORIZACION MARGEN BAJO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venConcepto.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA ENTREGA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.fechaEntrega",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO IVA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.genIva.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO IEPS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.genIeps.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CUOTA IEPS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.genIeps.cuota",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO FACTOR IEPS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.genIeps.tipoFactor",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "FACTOR IEPS ARTICULO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.factorIeps",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "FACTOR DE CONVERSION DOCUMENTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.factorConversion",
+          "mostrar": true
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IMPORTE DEVUELTO",
+          "funcion": "VenImporteDevuelto(\"DETALLE\",[DATOS/IDDETALLE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "COSTO DE VENTA POR OPERACION",
+          "funcion": "CostoVentaOperacion([DOCUMENTO/IDOPERACION], \"?\", [DATOS/COSTO DE VENTA])",
+          "parametrosUsuario": [
+            {
+              "nombre": "Tipo de operacion",
+              "tipo": "VENTIPOOPERACION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "SUBTOTAL POR OPERACION",
+          "funcion": "VenSubTotalPorOperacionDetalle([DOCUMENTO/IDOPERACION], \"?\", [DATOS/SUBTOTAL])",
+          "parametrosUsuario": [
+            {
+              "nombre": "Tipo de operacion",
+              "tipo": "VENTIPOOPERACION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IMPORTE NETO POR OPERACION",
+          "funcion": "CostoVentaOperacion([DOCUMENTO/IDOPERACION], \"?\", [DATOS/IMPORTE NETO])",
+          "parametrosUsuario": [
+            {
+              "nombre": "Tipo de operacion",
+              "tipo": "VENTIPOOPERACION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL DETALLE",
+          "funcion": "[DATOS/IMPORTE NETO] + [DATOS/IVA] + [DATOS/IEPS]"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "BACKORDER",
+          "funcion": "PendienteSurtir([DATOS/CANTIDAD], [DATOS/SURTIDO], [DATOS/CANTIDAD DEVUELTA], [DATOS/DATOSBACKORDER])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MARGEN DE UTILIDAD",
+          "funcion": "MargenUtilidad(\"MARGEN\",[DATOS/IMPORTE NETO], [DATOS/COSTO DE VENTA], [DOCUMENTO/TIPO DE CAMBIO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PORCENTAJE DE UTILIDAD",
+          "funcion": "MargenUtilidad(\"PORCENTAJE\",[DATOS/IMPORTE NETO], [DATOS/COSTO DE VENTA], [DOCUMENTO/TIPO DE CAMBIO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PRECIO DE LISTA",
+          "funcion": "PrecioDeLista([DATOS/IDDETALLE], ?)",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "# PRECIO VENTA",
+          "funcion": "PosicionPrecio([ARTICULO/CODIGO], [DOCUMENTO/MONEDA], [DATOS/PRECIO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MARGEN UTILIDAD PRECIO",
+          "funcion": "Margen([ARTICULO/CODIGO], \"?\", ?)",
+          "parametrosUsuario": [
+            {
+              "nombre": "Moneda",
+              "tipo": "MONEDA"
+            },
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IVA AMORTIZACION",
+          "funcion": "IVAAMORTIZACION([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PORCENTAJE IVA AMORTIZACION",
+          "funcion": "PORCENTAJEIVAAMORTIZACION([DOCUMENTO/IDENCABEZADO])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PROMOCIONES APLICADAS",
+          "funcion": "PromocionesPorPartida([DATOS/IDDETALLE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "COSTO PROMEDIO USD",
+          "funcion": "VenDetalleCostoPromedioUSD([DATOS/IDDETALLE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PEDIDOS",
+          "funcion": "CantidadPedidosVentas([ARTICULO/IDARTICULO], [DOCUMENTO/ALMACEN])"
+        },
+        {
+          "flexible": true,
+          "ajusteDeLinea": true,
+          "clase": "String",
+          "nombre": "COMENTARIOS",
+          "funcion": "ComentariosVenta([DOCUMENTO/FOLIO], [DATOS/POSICION], \"?\", \"?\", \"?\", \"?\", \"?\", \"?\", \"?\", \"?\", \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Comentario",
+              "tipo": "BOOLEANO"
+            },
+            {
+              "nombre": "Series",
+              "tipo": "BOOLEANO"
+            },
+            {
+              "nombre": "Lotes",
+              "tipo": "BOOLEANO"
+            },
+            {
+              "nombre": "Pedimentos completos",
+              "tipo": "BOOLEANO"
+            },
+            {
+              "nombre": "Lotes fecha",
+              "tipo": "BOOLEANO"
+            },
+            {
+              "nombre": "Lotes fecha caducidad",
+              "tipo": "BOOLEANO"
+            },
+            {
+              "nombre": "Pedimentos numero",
+              "tipo": "BOOLEANO"
+            },
+            {
+              "nombre": "Pedimentos fecha",
+              "tipo": "BOOLEANO"
+            },
+            {
+              "nombre": "Pedimentos aduana",
+              "tipo": "BOOLEANO"
+            }
+          ]
+        },
+        {
+          "flexible": true,
+          "ajusteDeLinea": true,
+          "clase": "String",
+          "nombre": "NUMEROS DE SERIE",
+          "funcion": "NumerosDeSerieVenta([DOCUMENTO/FOLIO], [DATOS/POSICION], ?, ?)",
+          "parametrosUsuario": [
+            {
+              "nombre": "Serie inicial",
+              "tipo": "ENTERO"
+            },
+            {
+              "nombre": "Serie final",
+              "tipo": "ENTERO"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS ENTREGA",
+          "funcion": "VenDiasEntrega([DATOS/FECHA ENTREGA], [DOCUMENTO/FECHA])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CANTIDAD APARTADA",
+          "funcion": "ApartadosPorDetalle([DATOS/IDDETALLE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CANTIDAD ASIGNADA",
+          "funcion": "AsignadoPorAlmacenArticuloDetalle([DOCUMENTO/IDALMACEN], [ARTICULO/IDARTICULO], \"VENTAS\", [DATOS/IDDETALLE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO PRONTO PAGO CALCULADO",
+          "funcion": "VenDetalleDescuentoProntoPagoCargo([DATOS/IDDETALLE], \"CALCULADO\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO PRONTO PAGO APLICADO",
+          "funcion": "VenDetalleDescuentoProntoPagoCargo([DATOS/IDDETALLE], \"APLICADO\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "USUARIO APLICO BACKORDER",
+          "funcion": "UsuarioPorIdAndTipo([DATOS/IDUSUARIOBACKORDERDET], \"BACKORDER\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "FECHA ELIMINACION BACKORDER",
+          "funcion": "FechaEliminacionBackorder([DATOS/IDDETALLE], \"VENTAS\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "USUARIO AUTORIZA MARGEN BAJO",
+          "funcion": "UsuarioPorIdAndTipo([DATOS/IDUSUARIOMARGENBAJO], \"MARGEN_BAJO\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FOLIO FISCAL",
+          "funcion": "VenDatosTimbrado([DOCUMENTO/FOLIO], [DOCUMENTO/IDOPERACION], \"FOLIO_FISCAL\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "RECIBIDO DIFERIDO",
+          "funcion": "VentasRecibidasDiferidas([ARTICULO/IDARTICULO], [DOCUMENTO/FOLIO])"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "CARGOS FET",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PESO LIBRAS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cargoFet.pesoLibras",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "LIMITE LIBRAS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cargoFet.limiteLibras",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CARGO EXCEDENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cargoFet.cargoExcedente",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "IMPORTE CARGO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cargoFet.importeCargo",
+          "mostrar": true
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "ADICIONALES DETALLE",
+      "adicionales": [
+        {
+          "clasificacion": "DETALLEVENTAS",
+          "campoLlave": "DATOS/IDDETALLE",
+          "filtro": false
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "MONEDERO",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO MONEDERO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.monederoElectronico.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO CLIENTE PROPIETARIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.monederoElectronico.cliente.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE CLIENTE PROPIETARIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.monederoElectronico.cliente.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "SUBTOTAL CANJEADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.cantMonederoElec",
+          "mostrar": true
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL ACUMULADO",
+          "funcion": "TotalMonederoAcumulado([DOCUMENTO/FOLIO], \"ACTIVO\", [DATOS/IDDETALLE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TOTAL ACREDITABLE",
+          "funcion": "TotalMonederoAcumulado([DOCUMENTO/FOLIO], \"ACREDITABLE\", [DATOS/IDDETALLE])"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "PASE DE ABORDAR",
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PASAJERO",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"pasajero\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "SEXO",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"sexo\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FECHA DE NACIMIENTO",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"fechaNacimiento\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ORIGEN",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"origen\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DESTINO",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"destino\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "AEROLINEA",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"aerolinea\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "VUELO",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"vuelo\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ASIENTO",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"asiento\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NACIONALIDAD",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"nacionalidad\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "No. PASAPORTE",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"numeroIdentificacion\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "STEB BAG",
+          "funcion": "PaseAbordarFactura([DOCUMENTO/IDENCABEZADO], \"stebBag\")"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "UNIDAD",
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"clave\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DESCRIPCION",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"nombre\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DESCRIPCION CORTA",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"nombreCorto\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CENTRO COSTO",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"centroCosto\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "TONELAJE",
+          "funcion": "VenUnidadEntregaNumero([DOCUMENTO/IDENCABEZADO], \"tonelaje\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "VOLUMEN",
+          "funcion": "VenUnidadEntregaNumero([DOCUMENTO/IDENCABEZADO], \"volumen\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "SERIE",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"serie\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CHOFER",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"chofer\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PERMISO SCT",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"permSct\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO PERMISO",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"numPermSct\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PARTE TRANSPORTE",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"parteTrans\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CONFIG VEHICULAR",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"confVehic\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PLACA VM",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"placa\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MODELO",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"anio\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ASEGURADORA",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"nomAseg\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "POLIZA SEGURO",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"numPolAseg\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PRIMA SEGURO",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"primaSeg\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ASEG MED AMB",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"asegMedAmb\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "POL MED AMB",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"polMedAmb\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ASEGURADORA CARGA",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"asegCarga\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "POLIZA CARGA",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"polCarga\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "VIGENCIA PERMISO CARGA",
+          "funcion": "VenUnidadEntregaFecha([DOCUMENTO/IDENCABEZADO], \"fechaVigenciaPermisoCarga\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TARJETA CIRCULACION",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"tarjetaCirculacion\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Date",
+          "nombre": "VIGENCIA TARJETA",
+          "funcion": "VenUnidadEntregaFecha([DOCUMENTO/IDENCABEZADO], \"fechaVigenciaTarjeta\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ACTIVO",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"activo\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO UNIDAD",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"tipoUnidad\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TIPO REMOLQUE",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"tipoRemolque\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PLACA REMOLQUE",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"placaRemolque\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "AUXILIAR",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"auxiliar\")"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ALMACENES",
+          "funcion": "VenUnidadEntrega([DOCUMENTO/IDENCABEZADO], \"almacenes\")"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "PARAMETROS",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "INVENTARIABLE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParInventariable",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "KIT",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParKit",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO DE SERIE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParNumSerie",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MANEJA LOTES",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParLotes",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "CARACTERES MINIMOS PARA LOTES",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.caracteresMinimosLotes",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "MODIFICABLE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParModificable",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "DESCUENTO MAXIMO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParDescuentoMax",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "UTILIDAD MINIMA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParUtilidadMinima",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MULTIPLOS COMPRA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParMultiplosCompra",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MULTIPLOS VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParMultiplosVenta",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "MULTIPLOS INVENTARIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.multiplosInventario",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "MANEJA RETENCIONES",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParRetenciones",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "VOLUMEN",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParVolumen",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "PRODUCTO DESCONTINUADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParDescontinuado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "UTILIZAR GARANTIA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParUtilizarGarantias",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "MESES GARANTIA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParMesesDeGarantias",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "MULTIPLO DE VENTA NO-RESTRICTIVO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParMultiploVentaNoRestrictivo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "MULTIPLO DE COMPRA NO-RESTRICTIVO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParMultiploCompraNoRestrictivo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "MULTIPLO DE INVENTARIO NO-RESTRICTIVO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.multiploInventarioNoRestrictivo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "REQUIERE PESO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParRequierePeso",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PESO (CARTA PORTE)",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParPeso",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "PESO BRUTO (CARTA PORTE)",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.pesoBruto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "INDICE MAX DE CARGA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.pesoLibras",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "LIMITE FET",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.limiteLibras",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CARGO EXCEDENTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.cargoExcedente",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "FACTOR IEPS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.factorIeps",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CLAVE MATERIAL PELIGROSO (CARTA PORTE)",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.cveMatPeligroso",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "EMBALAJE (CARTA PORTE)",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.embalaje",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CLAVE UNIDAD PESO (CARTA PORTE)",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.cveUnidadPeso",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FRACCION ARANCELARIA (COMERCIO EXTERIOR)",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.cveFraccionArancelaria",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ETIQUETAR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.artParEtiquetar",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONEDERO TIPO CONFIGURACION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.monederoTipoConfiguracion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONEDERO TIPO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.monederoTipo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONEDERO CANTIDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.monederoCantidad",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONEDERO IMPORTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.monederoImporte",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "SOLICITAR FACTOR PRECIO VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.solicitarFactorPrecioVenta",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CANTIDAD MAXIMA PARA VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.cantidadMaximaParaVenta",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CANTIDAD MINIMA PARA VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.cantidadMinimaParaVenta",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "DIAS DE CADUCIDAD LOTE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.diasCaducidadLote",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "SELECCIONAR UNIDAD EN VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.invArticulo.invParametrosArticulo.seleccionarUnidadVenta",
+          "mostrar": true
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "ADICIONALES DOCUMENTO",
+      "adicionales": [
+        {
+          "clasificacion": "DOCVENTAS",
+          "campoLlave": "DOCUMENTO/FOLIO",
+          "filtro": false
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "ADICIONALES CLIENTE",
+      "adicionales": [
+        {
+          "clasificacion": "CLIENTES",
+          "campoLlave": "CLIENTE/CODIGO",
+          "filtro": false
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "ADICIONALES VENDEDOR",
+      "adicionales": [
+        {
+          "clasificacion": "VENDEDOR",
+          "campoLlave": "VENDEDOR/CODIGO",
+          "filtro": false
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "ADICIONALES ARTICULO",
+      "adicionales": [
+        {
+          "clasificacion": "ARTICULOS",
+          "campoLlave": "ARTICULO/CODIGO",
+          "filtro": false
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "ADICIONALES CLASIFICACIONES",
+      "adicionales": [
+        {
+          "clasificacion": "CLASIFICACION",
+          "campoLlave": "ARTICULO/CODIGOCLASIFICACION",
+          "filtro": false
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "ADICIONALES ALMACEN",
+      "adicionales": [
+        {
+          "clasificacion": "ALMACEN",
+          "campoLlave": "DOCUMENTO/CODIGO ALMACEN",
+          "filtro": false
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "DIRECCION DE ENVIO",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "IDDIRECCION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.id",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Integer",
+          "nombre": "No. DIRECCION",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.numeroDireccion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE CORTO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.nombreCorto",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RFC",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.rfc",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Double",
+          "nombre": "CURP",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.curp",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Boolean",
+          "nombre": "ACTIVO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.activo",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CALLE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.calle",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO EXTERIOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.numeroExterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO INTERIOR",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.numeroInterior",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "COLONIA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.colonia",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO POSTAL",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.codigoPostal",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CIUDAD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.ciudad",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MUNICIPIO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.municipio",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ESTADO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.estado",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PAIS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.pais",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "PROVINCIA INDICE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.direccionCostaRica.provinciaId",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "CANTON INDICE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.direccionCostaRica.cantonId",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "DISTRITO INDICE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.direccionCostaRica.distritoId",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "Long",
+          "nombre": "BARRIO INDICE",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.direccionCostaRica.barrioId",
+          "mostrar": false
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "OTRAS SEÑAS",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.direccionCostaRica.otrasSenas",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "OTRAS SEÑAS EXTRANJERO",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.direccionCostaRica.otrasSenasExtranjero",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ACTIVIDAD ECONOMICA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.direccionCostaRica.actividadEconomica",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "REFERENCIA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.referencia",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO ZONA VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.venZona.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "ZONA VENTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.venZona.nombre",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CODIGO RUTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.venRuta.clave",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RUTA",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.venRuta.descripcion",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "LATITUD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.latitud",
+          "mostrar": true
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "LONGITUD",
+          "ruta": "com.macnt.ven.domain.VenDetalle.venEncabezado.venClienteDireccionEnvio.longitud",
+          "mostrar": true
+        }
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PROVINCIA",
+          "funcion": "CRDireccionCatalogo(\"PROVINCIA\", [DIRECCION DE ENVIO/PROVINCIA INDICE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CANTON",
+          "funcion": "CRDireccionCatalogo(\"CANTON\", [DIRECCION DE ENVIO/CANTON INDICE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "DISTRITO",
+          "funcion": "CRDireccionCatalogo(\"DISTRITO\", [DIRECCION DE ENVIO/DISTRITO INDICE])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "BARRIO",
+          "funcion": "CRDireccionCatalogo(\"BARRIO\", [DIRECCION DE ENVIO/BARRIO INDICE])"
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "CONTACTOS DIRECCION DE ENVIO",
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NOMBRE CONTACTO",
+          "funcion": "FuncionVenContacto([DIRECCION DE ENVIO/IDDIRECCION], \"nombre\", \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CORREO",
+          "funcion": "FuncionVenContacto([DIRECCION DE ENVIO/IDDIRECCION], \"correo\", \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PUESTO",
+          "funcion": "FuncionVenContacto([DIRECCION DE ENVIO/IDDIRECCION], \"puesto\", \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TELEFONO 1",
+          "funcion": "FuncionVenContacto([DIRECCION DE ENVIO/IDDIRECCION], \"telefono\", \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "TELEFONO 2",
+          "funcion": "FuncionVenContacto([DIRECCION DE ENVIO/IDDIRECCION], \"telefono2\", \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "EXTENSION",
+          "funcion": "FuncionVenContacto([DIRECCION DE ENVIO/IDDIRECCION], \"extension\", \"?\")",
+          "parametrosUsuario": [
+            {
+              "nombre": "Posicion",
+              "tipo": "POSICION"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "flexible": false,
+      "ajusteDeLinea": false,
+      "clasificacion": "DETALLE",
+      "nombre": "DATOS TIMBRADO DIAN",
+      "campos": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "CUFE",
+          "ruta": "com.macnt.comprobante.domain.ComprobanteFiscal.uuid",
+          "mostrar": true
+        }
+      ],
+      "camposComparacionSubconsulta": [
+        "|com.macnt.ven.domain.VenDetalle.venEncabezado.id|=|com.macnt.comprobante.domain.ComprobanteFiscal.documentoId|",
+        "|com.macnt.comprobante.domain.ComprobanteFiscal.moduloDocumento|=|'VENTAS'|"
+      ],
+      "camposFuncion": [
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "PREFIJO",
+          "funcion": "TimbradoPropiedadValor(\"PREFIJO\",[DOCUMENTO/IDALMACEN])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "NUMERO RESOLUCION",
+          "funcion": "TimbradoPropiedadValor(\"NUMERO_RESOLUCION\",[DOCUMENTO/IDALMACEN])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FECHA INICIO",
+          "funcion": "TimbradoPropiedadValor(\"FECHA_INICIO\",[DOCUMENTO/IDALMACEN])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "FECHA EXPIRACION",
+          "funcion": "TimbradoPropiedadValor(\"FECHA_EXPIRACION\",[DOCUMENTO/IDALMACEN])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RANGO INICIO",
+          "funcion": "TimbradoPropiedadValor(\"RANGO_INICIO\",[DOCUMENTO/IDALMACEN])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "RANGO FIN",
+          "funcion": "TimbradoPropiedadValor(\"RANGO_FIN\",[DOCUMENTO/IDALMACEN])"
+        },
+        {
+          "flexible": false,
+          "ajusteDeLinea": false,
+          "clase": "String",
+          "nombre": "MONTO MINIMO",
+          "funcion": "TimbradoPropiedadValor(\"RANGO_INICIO\",[DOCUMENTO/IDALMACEN])"
+        }
+      ]
+    }
+  ],
+  "manejaFechas": false
+}

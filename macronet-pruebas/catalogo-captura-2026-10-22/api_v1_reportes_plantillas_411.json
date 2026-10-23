@@ -1,0 +1,12 @@
+{
+  "id": 411,
+  "codigo": "75",
+  "nombre": "(DFP) (PBI) (EXCEL) SALES PER ITEM",
+  "tipo": "VEN_ARTICULOS",
+  "modulo": "VENTAS",
+  "acceso_general": false,
+  "impresion_paralela": false,
+  "permitir_imprimir_pdf": true,
+  "numero_registros_por_pagina": 0,
+  "activo": true
+}

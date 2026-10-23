@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Comisiones\Budget;
+use App\Services\CommissionService;
 use App\Models\Comisiones\Sale;
 use App\Models\Comisiones\User;
 use App\Models\Comisiones\Category;
@@ -411,6 +412,47 @@ private function buildCommissionTierMap(array $budgetIds, ?int $roleId = null): 
         return $out;
     }
 
+    /** Usa el generador en modo de consulta, conservando meta y turnos mensuales. */
+    private function calculateRangeCommissions(array $budgetIds, string $startDate, string $endDate, ?array $onlyUserIds = null): array
+    {
+        $service = app(CommissionService::class);
+        $sellers = [];
+        $categoryTotals = [];
+
+        foreach ($budgetIds as $budgetId) {
+            $preview = $service->previewForBudgetRange((int) $budgetId, $startDate, $endDate, $onlyUserIds);
+            foreach (($preview['users'] ?? []) as $sellerId => $seller) {
+                $sellers[$sellerId] ??= ['target_usd' => 0.0, 'total_commission_cop' => 0.0, 'total_commission_usd' => 0.0, 'categories' => []];
+                foreach (['target_usd', 'total_commission_cop', 'total_commission_usd'] as $field) {
+                    $sellers[$sellerId][$field] += $seller[$field];
+                }
+                foreach ($seller['categories'] as $category => $detail) {
+                    if ($this->isHiddenClassification((string) $category) || !$this->isReportClassification((string) $category)) continue;
+                    $sellers[$sellerId]['categories'][$category] ??= ['sales_usd' => 0.0, 'sales_cop' => 0.0, 'category_budget_usd_for_user' => 0.0, 'commission_cop' => 0.0, 'commission_usd' => 0.0];
+                    foreach (['sales_usd', 'sales_cop', 'category_budget_usd_for_user', 'commission_cop', 'commission_usd'] as $field) {
+                        $sellers[$sellerId]['categories'][$category][$field] += $detail[$field];
+                    }
+                    $categoryTotals[$category] ??= ['classification_raws' => [(string) $category], 'sales_usd' => 0.0, 'sales_cop' => 0.0, 'commission_cop' => 0.0];
+                    foreach (['sales_usd', 'sales_cop', 'commission_cop'] as $field) {
+                        $categoryTotals[$category][$field] += $detail[$field];
+                    }
+                }
+            }
+        }
+
+        foreach ($sellers as &$seller) {
+            foreach (['target_usd', 'total_commission_cop', 'total_commission_usd'] as $field) $seller[$field] = round($seller[$field], 2);
+            foreach ($seller['categories'] as &$detail) {
+                $detail['pct_user'] = $detail['category_budget_usd_for_user'] > 0 ? round($detail['sales_usd'] / $detail['category_budget_usd_for_user'] * 100, 2) : null;
+                $detail['applied_pct'] = $detail['sales_cop'] > 0 ? round($detail['commission_cop'] / $detail['sales_cop'] * 100, 6) : 0.0;
+            }
+            unset($detail);
+        }
+        unset($seller);
+
+        return ['sellers' => $sellers, 'categories' => $categoryTotals];
+    }
+
     private function excludedCommissionSellerNames(): array
     {
         return [
@@ -497,6 +539,7 @@ private function buildCommissionTierMap(array $budgetIds, ?int $roleId = null): 
     // canonical target amount (uses fallback)
     $targetAmount = $this->aggregateTargetAmount($budgets);
     $sellerTargetAmount = $this->adjustedSellerTargetAmount($budgets, $budgetIds);
+    $budgetTargetAmount = $targetAmount;
 
     // participation map and category totals (normalized)
     $participationByCode = $this->buildParticipationMap($budgetIds, $roleId);
@@ -750,103 +793,23 @@ private function buildCommissionTierMap(array $budgetIds, ?int $roleId = null): 
     });
 
     if ($hasDateFilter) {
-        $tierByCode = $this->buildCommissionTierMap($budgetIds, $roleId);
-        $filteredSalesQuery = Sale::query()
-            ->leftJoin('products', 'sales.product_id', '=', 'products.id')
-            ->select(
-                'sales.seller_id',
-                'sales.amount_cop',
-                'sales.value_usd',
-                'products.classification as category_code',
-                'products.product_code',
-                'products.upc',
-                'products.sku_mia',
-                'products.upc2',
-                'products.upc3'
-            )
-            ->whereBetween('sales.sale_date', [$startDate, $endDate])
-            ->whereIn('sales.pdv', ['COLS1', 'COLS2']);
+        $rangeCommissions = $this->calculateRangeCommissions(
+            $budgetIds,
+            $startDate,
+            $endDate,
+            $rows->pluck('user_id')->map(fn ($id) => (int) $id)->all()
+        );
+        $categoryTotalsRaw = $rangeCommissions['categories'];
 
-        if (Schema::connection('budget')->hasColumn('sales', 'budget_id')) {
-            $filteredSalesQuery->whereIn('sales.budget_id', $budgetIds);
-        }
-
-        $this->applySellerRoleForSaleDate($filteredSalesQuery, 'sales.seller_id', 'sales.sale_date');
-
-        $salesBySellerCategory = [];
-        $categoryTotalsRaw = [];
-
-        foreach ($filteredSalesQuery->get() as $saleRow) {
-            $category = $this->normalizeClassification($this->resolveSaleCategoryCode($saleRow));
-            if ($this->isHiddenClassification($category) || !$this->isReportClassification($category)) {
-                continue;
+        $rows = $rows->map(function ($r) use ($rangeCommissions) {
+            $seller = $rangeCommissions['sellers'][(int) $r->user_id] ?? null;
+            if ($seller) {
+                $r->target_usd = $seller['target_usd'];
+                $r->pct_cumplimiento = $r->target_usd > 0 ? round((float) $r->total_sales_usd / $r->target_usd * 100, 2) : 0.0;
+                $r->cumplimiento = $r->pct_cumplimiento;
             }
-
-            $sellerId = (int) $saleRow->seller_id;
-            if (!isset($salesBySellerCategory[$sellerId])) {
-                $salesBySellerCategory[$sellerId] = [];
-            }
-            if (!isset($salesBySellerCategory[$sellerId][$category])) {
-                $salesBySellerCategory[$sellerId][$category] = [
-                    'sales_usd' => 0.0,
-                    'sales_cop' => 0.0,
-                    'commission_cop' => 0.0,
-                ];
-            }
-            if (!isset($categoryTotalsRaw[$category])) {
-                $categoryTotalsRaw[$category] = [
-                    'classification_raws' => [$category],
-                    'sales_usd' => 0.0,
-                    'sales_cop' => 0.0,
-                    'commission_cop' => 0.0,
-                ];
-            }
-
-            $salesUsd = (float) ($saleRow->value_usd ?? 0);
-            $salesCop = (float) ($saleRow->amount_cop ?? 0);
-
-            $salesBySellerCategory[$sellerId][$category]['sales_usd'] += $salesUsd;
-            $salesBySellerCategory[$sellerId][$category]['sales_cop'] += $salesCop;
-            $categoryTotalsRaw[$category]['sales_usd'] += $salesUsd;
-            $categoryTotalsRaw[$category]['sales_cop'] += $salesCop;
-        }
-
-        $rows = $rows->map(function ($r) use (&$categoryTotalsRaw, $salesBySellerCategory, $participationByCode, $tierByCode) {
-            $sellerId = (int) $r->user_id;
-            $sellerTargetUsd = (float) ($r->target_usd ?? 0);
-            $sellerCommissionCop = 0.0;
-            $sellerCommissionUsd = 0.0;
-
-            foreach (($salesBySellerCategory[$sellerId] ?? []) as $category => $totals) {
-                $participation = (float) ($participationByCode[$category] ?? 0);
-                $categoryBudgetForUser = round($sellerTargetUsd * ($participation / 100), 2);
-                $pctUser = $categoryBudgetForUser > 0
-                    ? round(((float) $totals['sales_usd'] / $categoryBudgetForUser) * 100, 2)
-                    : null;
-
-                $rates = $tierByCode[$category] ?? ['base' => 0.0, 'pct100' => 0.0, 'pct120' => 0.0];
-                $appliedPct = 0.0;
-                if ($pctUser !== null && $pctUser >= $this->MIN_PCT_TO_QUALIFY) {
-                    if ($pctUser >= 120) {
-                        $appliedPct = $rates['pct120'] ?: ($rates['pct100'] ?: $rates['base']);
-                    } elseif ($pctUser >= 100) {
-                        $appliedPct = $rates['pct100'] ?: $rates['base'];
-                    } else {
-                        $appliedPct = $rates['base'];
-                    }
-                }
-
-                $commissionCop = round(((float) $totals['sales_cop']) * ((float) $appliedPct / 100), 2);
-                $sellerCommissionCop += $commissionCop;
-                if ($commissionCop > 0 && (float) $totals['sales_usd'] > 0 && (float) $totals['sales_cop'] > 0) {
-                    $categoryTrm = (float) $totals['sales_cop'] / (float) $totals['sales_usd'];
-                    $sellerCommissionUsd += round($commissionCop / $categoryTrm, 2);
-                }
-                $categoryTotalsRaw[$category]['commission_cop'] += $commissionCop;
-            }
-
-            $r->total_commission_cop = round($sellerCommissionCop, 2);
-            $r->total_commission_usd = round($sellerCommissionUsd, 2);
+            $r->total_commission_cop = $seller['total_commission_cop'] ?? 0.0;
+            $r->total_commission_usd = $seller['total_commission_usd'] ?? 0.0;
             return $r;
         });
     }
@@ -1052,6 +1015,9 @@ private function buildCommissionTierMap(array $budgetIds, ?int $roleId = null): 
             'budget_end_date' => $dateRange['budget_end_date'],
             'has_date_filter' => $hasDateFilter,
             'target_amount' => $targetAmount,
+            'budget_target_amount' => $budgetTargetAmount,
+            'target_is_prorated' => false,
+            'calculation_mode' => $hasDateFilter ? 'provisional_range' : 'stored_monthly',
             'min_pct_to_qualify' => $this->MIN_PCT_TO_QUALIFY,
             'total_turns' => $totalTurns
         ],
@@ -1282,11 +1248,29 @@ private function buildCommissionTierMap(array $budgetIds, ?int $roleId = null): 
         $totalTurns = $budgets->sum('total_turns') ?: $this->TOTAL_TURNS;
         $totalTarget = $this->aggregateTargetAmount($budgets);
         $adjustedTarget = $this->adjustedSellerTargetAmount($budgets, $budgetIds);
+        $budgetTargetAmount = $totalTarget;
 
         $userBudgetUsd = $totalTurns > 0
             ? round($adjustedTarget * ($assignedToUser / $totalTurns), 2)
             : 0.0;
-            
+
+        if ($hasDateFilter) {
+            $rangeCommissions = $this->calculateRangeCommissions(
+                $budgetIds,
+                $startDate,
+                $endDate,
+                [$userId]
+            );
+
+            $userBudgetUsd = $rangeCommissions['sellers'][$userId]['target_usd'] ?? $userBudgetUsd;
+            foreach (($rangeCommissions['sellers'][$userId]['categories'] ?? []) as $classificationNorm => $rangeCategory) {
+                $commissionByNorm[$classificationNorm] = [
+                    'commission_cop' => $rangeCategory['commission_cop'],
+                    'applied_pct' => $rangeCategory['applied_pct'],
+                ];
+            }
+        }
+
         // Build categories summary using both GLOBAL category budget and USER category budget
         // aggregate userCategoryRows by normalized classification to avoid duplicates
         $aggByNorm = [];
@@ -1354,7 +1338,9 @@ private function buildCommissionTierMap(array $budgetIds, ?int $roleId = null): 
             $categoryBudgetUsdGlobal = round($adjustedTarget * ($participationPct / 100), 2);
 
             // USER category budget (based on assigned turns)
-            $categoryBudgetUsdForUser = round($userBudgetUsd * ($participationPct / 100), 2);
+            $categoryBudgetUsdForUser = $hasDateFilter
+                ? round($rangeCommissions['sellers'][$userId]['categories'][$classificationNorm]['category_budget_usd_for_user'] ?? ($userBudgetUsd * ($participationPct / 100)), 2)
+                : round($userBudgetUsd * ($participationPct / 100), 2);
 
             // pct of category (user vs user-category-budget)
             $pctOfCategoryUser = $categoryBudgetUsdForUser > 0 ? round(($salesUsd / $categoryBudgetUsdForUser) * 100, 2) : null;
@@ -1366,7 +1352,8 @@ private function buildCommissionTierMap(array $budgetIds, ?int $roleId = null): 
                 ? (float) $data['applied_pct']
                 : 0.0;
 
-            if (($hasDateFilter || $appliedPct <= 0) && $pctOfCategoryUser !== null && $pctOfCategoryUser >= $this->MIN_PCT_TO_QUALIFY) {
+            // con filtro de fechas applied_pct y commission_cop ya vienen de calculateRangeCommissions
+            if (!$hasDateFilter && $appliedPct <= 0 && $pctOfCategoryUser !== null && $pctOfCategoryUser >= $this->MIN_PCT_TO_QUALIFY) {
                 $rates = $tierByCode[$classificationNorm] ?? ['base' => 0.0, 'pct100' => 0.0, 'pct120' => 0.0];
                 if ($pctOfCategoryUser >= 120) {
                     $appliedPct = $rates['pct120'] ?: ($rates['pct100'] ?: $rates['base']);
@@ -1378,7 +1365,7 @@ private function buildCommissionTierMap(array $budgetIds, ?int $roleId = null): 
             }
 
             $commissionUsd = 0.0;
-            $calculatedCommissionCop = ($hasDateFilter || ((float) $commissionCop <= 0 && (float) $appliedPct > 0))
+            $calculatedCommissionCop = (!$hasDateFilter && (float) $commissionCop <= 0 && (float) $appliedPct > 0)
                 ? round($salesCop * ((float) $appliedPct / 100), 2)
                 : round($commissionCop, 2);
             $trmUsed = null;
@@ -1665,6 +1652,9 @@ private function buildCommissionTierMap(array $budgetIds, ?int $roleId = null): 
                 'budget_end_date' => $dateRange['budget_end_date'],
                 'has_date_filter' => $hasDateFilter,
                 'target_amount' => $totalTarget,
+                'budget_target_amount' => $budgetTargetAmount,
+                'target_is_prorated' => false,
+                'calculation_mode' => $hasDateFilter ? 'provisional_range' : 'stored_monthly',
                 'total_turns' => $totalTurns
             ],
             'data_freshness' => [

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { getCurrentUser } from "../../../auth/auth";
 import { CalendarDays, Image, ReceiptText, RefreshCw, Send, Target, Users } from "lucide-react";
 import {
   getAdvisorSalesSummary,
@@ -23,6 +24,7 @@ function today() {
 }
 
 export default function AdvisorSalesDashboard() {
+  const canSendWhatsapp = getCurrentUser()?.role === "super_admin";
   const [data, setData] = useState<AdvisorSalesResponse | null>(null);
   const [date, setDate] = useState(today());
   const [loading, setLoading] = useState(true);
@@ -58,6 +60,7 @@ export default function AdvisorSalesDashboard() {
   }, []);
 
   const sendWhatsapp = async () => {
+    if (!canSendWhatsapp) return;
     try {
       setSending(true);
       setError("");
@@ -94,14 +97,14 @@ export default function AdvisorSalesDashboard() {
             <RefreshCw size={16} />
             Actualizar
           </button>
-          <button
+          {canSendWhatsapp && <button
             onClick={sendWhatsapp}
             disabled={!data || sending}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-bold text-white disabled:opacity-50"
           >
             <Send size={16} />
             {sending ? "Enviando..." : "Enviar a WhatsApp"}
-          </button>
+          </button>}
         </div>
       </section>
 

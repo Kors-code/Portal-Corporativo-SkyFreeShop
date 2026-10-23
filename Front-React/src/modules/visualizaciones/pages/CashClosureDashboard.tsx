@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type React from "react";
+import { getCurrentUser } from "../../../auth/auth";
 import {
   Bar,
   BarChart,
@@ -112,6 +113,7 @@ function progressColor(value: number) {
 }
 
 export default function CashClosureDashboard() {
+  const canSendWhatsapp = getCurrentUser()?.role === "super_admin";
   const [data, setData] = useState<CashClosureResponse | null>(null);
   const [selectedBudgetId, setSelectedBudgetId] = useState<number | "">("");
   const [selectedPdvs, setSelectedPdvs] = useState<string[]>([]);
@@ -298,6 +300,8 @@ export default function CashClosureDashboard() {
   };
 
   const sendWhatsapp = async () => {
+    if (!canSendWhatsapp) return;
+
     try {
       setSendingWhatsapp(true);
       setError("");
@@ -317,20 +321,20 @@ export default function CashClosureDashboard() {
       <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-primary">Visualizations</p>
-          <h1 className="mt-1 text-2xl font-black leading-tight text-slate-950">Daily Sales</h1>
+          <h1 className="mt-1 text-2xl font-black leading-tight text-slate-950">Daily sales</h1>
           <p className="mt-2 text-sm font-medium text-slate-500">
             Budget tracking, date ranges, stores, daily compliance, and CSV export.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button
+          {canSendWhatsapp && <button
             onClick={sendWhatsapp}
             disabled={!data || sendingWhatsapp}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-bold text-white disabled:opacity-50"
           >
             <Send size={16} />
             {sendingWhatsapp ? "Sending..." : "Send to WhatsApp"}
-          </button>
+          </button>}
           <button
             onClick={exportCsv}
             disabled={!data}
@@ -527,6 +531,7 @@ export default function CashClosureDashboard() {
         </section>
 
         <ProjectBar value={data?.budget.month_compliance_pct ?? 0} />
+
 
         <Card title="Daily Breakdown" subtitle="Project is compliance against daily budget">
           <div className="space-y-3 md:hidden">

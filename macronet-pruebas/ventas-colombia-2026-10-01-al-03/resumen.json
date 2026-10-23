@@ -1,0 +1,67 @@
+{
+  "tenant": "COLOMBIA",
+  "fecha_inicio": "2026-10-01T00:00:00",
+  "fecha_fin": "2026-10-03T23:59:59",
+  "consultado_utc": "2026-10-22T18:13:31.074019+00:00",
+  "documentos": 910,
+  "notas_venta_activas": 908,
+  "por_dia": {
+    "2026-10-03": 307,
+    "2026-10-02": 310,
+    "2026-10-01": 291
+  },
+  "operaciones": {
+    "4": 910
+  },
+  "estatus": {
+    "ACTIVO": 908,
+    "CANCELADO": 2
+  },
+  "monedas_notas_activas": {
+    "2": 908
+  },
+  "partidas_obtenidas": true,
+  "validaciones": [
+    "rango inverso sin filas",
+    "todas las fechas dentro del rango",
+    "sin ids duplicados",
+    "paginacion hasta pagina vacia",
+    "integridad SQLite ok",
+    "partidas de las 908 ventas activas",
+    "IDs de ventas respetados en cada lote",
+    "catalogo de todos los articulos referenciados",
+    "sin partidas duplicadas",
+    "sin referencias huerfanas",
+    "vista ventas_por_articulo con igual numero de filas que partidas",
+    "2159 filas consolidadas con codigo y nombre del producto",
+    "908 ventas distintas en el JSON consolidado"
+  ],
+  "partidas": 2159,
+  "articulos_distintos": 295,
+  "ventas_sin_partidas": [],
+  "diferencias_importe": 0,
+  "diferencias_cantidad": 0,
+  "total_cantidades_partidas": "2850.0",
+  "totales_documentos_por_moneda": {
+    "2": "59034.35"
+  },
+  "alcance": "Datos base de notas de venta activas y sus partidas; no se afirma igualdad de columnas o formulas con la plantilla 75.",
+  "monedas": {
+    "1": "COP",
+    "2": "USD",
+    "3": "EUR"
+  },
+  "json_consolidado": "ventas_por_articulo.json",
+  "consulta_directa": {
+    "ruta": "POST /consulta/ventas/articulos",
+    "partidas": 2159,
+    "columnas": 36,
+    "archivo": "ventas_por_articulo_enriquecidas.json",
+    "fecha_consulta_preservada": true,
+    "fecha_documento_agregada": true,
+    "diferencia_horaria_observada_segundos": {
+      "-7199.0": 1157,
+      "-7200.0": 1002
+    }
+  }
+}

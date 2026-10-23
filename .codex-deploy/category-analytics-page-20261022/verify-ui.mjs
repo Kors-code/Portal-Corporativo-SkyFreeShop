@@ -1,0 +1,23 @@
+import { build } from '../../Front-React/node_modules/esbuild/lib/main.js';
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const result = await build({ stdin: { contents: `
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {MemoryRouter} from 'react-router-dom';
+import Cash from './src/modules/visualizaciones/pages/CashClosureDashboard';
+import Analytics from './src/modules/visualizaciones/pages/CategoryAnalyticsDashboard';
+import Hub from './src/modules/visualizaciones/pages/VisualizacionesHub';
+globalThis.document = {querySelector: () => ({getAttribute: () => JSON.stringify({role:'lider'})})};
+const cash = renderToStaticMarkup(React.createElement(Cash));
+if(cash.includes('Proyección de cumplimiento por categoría')) throw Error('Table remains in cash closure');
+const render = component => renderToStaticMarkup(React.createElement(MemoryRouter, {}, React.createElement(component)));
+const analytics = render(Analytics);
+for (const text of ['Analítica por categorías', 'Presupuesto', 'Tienda', 'Fecha de corte']) if(!analytics.includes(text)) throw Error('Missing '+text);
+const hub = render(Hub);
+if(!hub.includes('/visualizaciones/categorias-analytics') || !hub.includes('Analítica por categorías')) throw Error('Missing dashboard entry');
+console.log('UI_VERIFY_OK: dedicated page, three filters, hub entry, table removed from cash closure');
+`, resolveDir: fileURLToPath(new URL('../../Front-React',import.meta.url)), loader:'tsx'}, bundle:true,write:false,platform:'node',format:'cjs',jsx:'automatic',define:{'import.meta.env':'{"DEV":false,"PROD":true,"VITE_API_URL":"http://localhost/api/v1"}'} });
+const output = new URL('./verify-ui.bundle.cjs',import.meta.url);
+await writeFile(output, result.outputFiles[0].text);
+await import(output.href);

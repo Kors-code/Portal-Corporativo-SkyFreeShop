@@ -1,0 +1,15 @@
+{
+  "source": "C:\\MACRONNECT\\data\\releases\\1.456.0.jar",
+  "libraries": [
+    "BOOT-INF/lib/cliente-dto-1.0.jar",
+    "BOOT-INF/lib/cliente-serializacion-1.0.jar",
+    "BOOT-INF/lib/cliente-modulos-1.0.jar",
+    "BOOT-INF/lib/cliente-reportes-1.0.jar",
+    "BOOT-INF/lib/cliente-generales-1.0.jar",
+    "BOOT-INF/lib/cliente-core-1.0.jar",
+    "BOOT-INF/lib/cliente-common-1.0.jar",
+    "BOOT-INF/lib/cliente-recursos-1.0.jar"
+  ],
+  "classes_with_routes": 1257,
+  "relevant_classes": 157
+}

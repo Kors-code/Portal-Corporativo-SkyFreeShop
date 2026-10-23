@@ -1,0 +1,1520 @@
+Compiled from "Consumidor.java"
+public class com.macnt.rest.Consumidor {
+  public static final int TIMEOUT_LECTURA_DEFAULT;
+
+  public static final int TIMEOUT_CONEXION_DEFAULT;
+
+  public static final int TIMEOUT_PETICION_CONEXION_DEFAULT;
+
+  public static final int TIMEOUT_TOTAL_DEFAULT;
+
+  protected static final org.slf4j.Logger logger;
+
+  public static boolean debugBodies;
+
+  public static final java.util.List<java.util.function.Consumer<com.macnt.rest.ContextoRest>> contextoActualizadoListeners;
+
+  public static final java.util.List<java.util.function.Consumer<com.macnt.rest.ContextoRest>> contextoCerradoListeners;
+
+  private final com.fasterxml.jackson.databind.ObjectMapper parameterMapper;
+
+  final com.fasterxml.jackson.databind.ObjectMapper objectMapper;
+
+  private final com.macnt.rest.InterceptorControlDesconexion interceptorControlDesconexion;
+
+  private final com.macnt.rest.PeticionExternaLogger peticionExternaLogger;
+
+  private final org.springframework.web.client.RestTemplate restTemplate;
+
+  private final org.springframework.http.client.HttpComponentsClientHttpRequestFactory requestFactory;
+
+  private final java.lang.String relativeUrl;
+
+  private final boolean pruebasConexion;
+
+  private com.macnt.rest.ContextoRest contexto;
+
+  private boolean confirmacionReintentoActiva;
+
+  private java.awt.Component confirmacionReintentoPadre;
+
+  public <R extends com.macnt.dto.Restful> com.macnt.rest.Consumidor();
+    Code:
+       0: aload_0
+       1: ldc           #3                  // String
+       3: iconst_0
+       4: invokespecial #5                  // Method "<init>":(Ljava/lang/String;Z)V
+       7: return
+
+  public <R extends com.macnt.dto.Restful> com.macnt.rest.Consumidor(boolean);
+    Code:
+       0: aload_0
+       1: ldc           #3                  // String
+       3: iload_1
+       4: invokespecial #5                  // Method "<init>":(Ljava/lang/String;Z)V
+       7: return
+
+  public <R extends com.macnt.dto.Restful> com.macnt.rest.Consumidor(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_0
+       3: invokespecial #5                  // Method "<init>":(Ljava/lang/String;Z)V
+       6: return
+
+  public com.macnt.rest.Consumidor(java.lang.String, boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #9                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #14                 // class com/macnt/rest/Consumidor$1
+       8: dup
+       9: aload_0
+      10: invokespecial #16                 // Method com/macnt/rest/Consumidor$1."<init>":(Lcom/macnt/rest/Consumidor;)V
+      13: putfield      #19                 // Field parameterMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+      16: aload_0
+      17: new           #23                 // class com/macnt/rest/InterceptorControlDesconexion
+      20: dup
+      21: invokespecial #25                 // Method com/macnt/rest/InterceptorControlDesconexion."<init>":()V
+      24: putfield      #26                 // Field interceptorControlDesconexion:Lcom/macnt/rest/InterceptorControlDesconexion;
+      27: aload_0
+      28: invokestatic  #30                 // Method com/macnt/rest/PeticionExternaLogger.getInstance:()Lcom/macnt/rest/PeticionExternaLogger;
+      31: putfield      #36                 // Field peticionExternaLogger:Lcom/macnt/rest/PeticionExternaLogger;
+      34: aload_0
+      35: getstatic     #40                 // Field com/macnt/rest/ContextoRest.DEFAULT:Lcom/macnt/rest/ContextoRest;
+      38: putfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      41: aload_0
+      42: iconst_0
+      43: putfield      #49                 // Field confirmacionReintentoActiva:Z
+      46: aload_0
+      47: new           #53                 // class org/springframework/http/client/HttpComponentsClientHttpRequestFactory
+      50: dup
+      51: invokespecial #55                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory."<init>":()V
+      54: putfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+      57: aload_0
+      58: new           #60                 // class org/springframework/web/client/RestTemplate
+      61: dup
+      62: aload_0
+      63: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+      66: invokespecial #62                 // Method org/springframework/web/client/RestTemplate."<init>":(Lorg/springframework/http/client/ClientHttpRequestFactory;)V
+      69: putfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+      72: aload_0
+      73: aload_1
+      74: putfield      #69                 // Field relativeUrl:Ljava/lang/String;
+      77: aload_0
+      78: iload_2
+      79: putfield      #73                 // Field pruebasConexion:Z
+      82: aload_0
+      83: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+      86: sipush        5000
+      89: invokevirtual #76                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory.setConnectTimeout:(I)V
+      92: aload_0
+      93: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+      96: ldc           #80                 // int 60000
+      98: invokevirtual #81                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory.setReadTimeout:(I)V
+     101: aload_0
+     102: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+     105: sipush        5000
+     108: invokevirtual #84                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory.setConnectionRequestTimeout:(I)V
+     111: aload_0
+     112: new           #87                 // class com/macnt/jackson/ExtendedObjectMapper
+     115: dup
+     116: invokespecial #89                 // Method com/macnt/jackson/ExtendedObjectMapper."<init>":()V
+     119: putfield      #90                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+     122: aload_0
+     123: getfield      #90                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+     126: invokestatic  #93                 // Method java/util/TimeZone.getDefault:()Ljava/util/TimeZone;
+     129: invokevirtual #99                 // Method com/fasterxml/jackson/databind/ObjectMapper.setTimeZone:(Ljava/util/TimeZone;)Lcom/fasterxml/jackson/databind/ObjectMapper;
+     132: pop
+     133: aload_0
+     134: getfield      #90                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+     137: getstatic     #105                // Field com/fasterxml/jackson/annotation/JsonInclude$Include.NON_NULL:Lcom/fasterxml/jackson/annotation/JsonInclude$Include;
+     140: invokevirtual #111                // Method com/fasterxml/jackson/databind/ObjectMapper.setSerializationInclusion:(Lcom/fasterxml/jackson/annotation/JsonInclude$Include;)Lcom/fasterxml/jackson/databind/ObjectMapper;
+     143: pop
+     144: new           #115                // class org/springframework/http/converter/json/MappingJackson2HttpMessageConverter
+     147: dup
+     148: invokespecial #117                // Method org/springframework/http/converter/json/MappingJackson2HttpMessageConverter."<init>":()V
+     151: astore_3
+     152: aload_3
+     153: iconst_0
+     154: invokevirtual #118                // Method org/springframework/http/converter/json/MappingJackson2HttpMessageConverter.setPrettyPrint:(Z)V
+     157: aload_3
+     158: aload_0
+     159: getfield      #90                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+     162: invokevirtual #122                // Method org/springframework/http/converter/json/MappingJackson2HttpMessageConverter.setObjectMapper:(Lcom/fasterxml/jackson/databind/ObjectMapper;)V
+     165: aload_0
+     166: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+     169: invokevirtual #126                // Method org/springframework/web/client/RestTemplate.getMessageConverters:()Ljava/util/List;
+     172: invokedynamic #130,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+     177: invokeinterface #134,  2          // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+     182: pop
+     183: aload_0
+     184: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+     187: invokevirtual #126                // Method org/springframework/web/client/RestTemplate.getMessageConverters:()Ljava/util/List;
+     190: aload_3
+     191: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     196: pop
+     197: aload_0
+     198: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+     201: invokevirtual #144                // Method org/springframework/web/client/RestTemplate.getInterceptors:()Ljava/util/List;
+     204: aload_0
+     205: invokedynamic #147,  0            // InvokeDynamic #1:intercept:(Lcom/macnt/rest/Consumidor;)Lorg/springframework/http/client/ClientHttpRequestInterceptor;
+     210: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     215: pop
+     216: aload_0
+     217: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+     220: invokevirtual #144                // Method org/springframework/web/client/RestTemplate.getInterceptors:()Ljava/util/List;
+     223: aload_0
+     224: invokedynamic #151,  0            // InvokeDynamic #2:intercept:(Lcom/macnt/rest/Consumidor;)Lorg/springframework/http/client/ClientHttpRequestInterceptor;
+     229: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     234: pop
+     235: aload_0
+     236: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+     239: invokevirtual #144                // Method org/springframework/web/client/RestTemplate.getInterceptors:()Ljava/util/List;
+     242: aload_0
+     243: invokedynamic #152,  0            // InvokeDynamic #3:intercept:(Lcom/macnt/rest/Consumidor;)Lorg/springframework/http/client/ClientHttpRequestInterceptor;
+     248: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     253: pop
+     254: aload_0
+     255: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+     258: invokevirtual #153                // Method org/springframework/web/client/RestTemplate.getErrorHandler:()Lorg/springframework/web/client/ResponseErrorHandler;
+     261: astore        4
+     263: aload_0
+     264: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+     267: new           #157                // class com/macnt/rest/Consumidor$ErrorHandler
+     270: dup
+     271: aload         4
+     273: invokespecial #159                // Method com/macnt/rest/Consumidor$ErrorHandler."<init>":(Lorg/springframework/web/client/ResponseErrorHandler;)V
+     276: invokevirtual #162                // Method org/springframework/web/client/RestTemplate.setErrorHandler:(Lorg/springframework/web/client/ResponseErrorHandler;)V
+     279: aload_0
+     280: iconst_1
+     281: invokevirtual #165                // Method setControlarDesconexion:(Z)V
+     284: return
+
+  public <T> T get(java.lang.String, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: new           #168                // class java/util/HashMap
+       5: dup
+       6: invokespecial #170                // Method java/util/HashMap."<init>":()V
+       9: aload_2
+      10: invokevirtual #171                // Method get:(Ljava/lang/String;Ljava/util/Map;Ljava/lang/Class;)Ljava/lang/Object;
+      13: areturn
+
+  public <T> T get(java.lang.String, com.macnt.rest.ObjetoRest, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field parameterMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+       4: aload_2
+       5: ldc           #175                // class java/util/Map
+       7: invokevirtual #177                // Method com/fasterxml/jackson/databind/ObjectMapper.convertValue:(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      10: checkcast     #175                // class java/util/Map
+      13: astore        4
+      15: aload_0
+      16: aload_1
+      17: aload         4
+      19: aload_3
+      20: invokevirtual #171                // Method get:(Ljava/lang/String;Ljava/util/Map;Ljava/lang/Class;)Ljava/lang/Object;
+      23: areturn
+
+  public <T> T get(java.lang.String, java.util.Map, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field parameterMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+       4: aload_2
+       5: ldc           #175                // class java/util/Map
+       7: invokevirtual #177                // Method com/fasterxml/jackson/databind/ObjectMapper.convertValue:(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      10: checkcast     #175                // class java/util/Map
+      13: astore        4
+      15: ldc           #3                  // String
+      17: astore        5
+      19: aload         4
+      21: invokestatic  #181                // Method com/macnt/rest/ConsumidorUtils.generarStringParametrosURL:(Ljava/util/Map;)Ljava/lang/String;
+      24: astore        5
+      26: aload_0
+      27: getfield      #69                 // Field relativeUrl:Ljava/lang/String;
+      30: aload_1
+      31: invokedynamic #187,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      36: ldc           #191                // String //
+      38: ldc           #193                // String /
+      40: invokevirtual #195                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      43: astore        6
+      45: aload_0
+      46: getstatic     #201                // Field org/springframework/http/HttpMethod.GET:Lorg/springframework/http/HttpMethod;
+      49: aload_0
+      50: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      53: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+      56: aload         6
+      58: aload         5
+      60: invokedynamic #211,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      65: aconst_null
+      66: aload_3
+      67: invokevirtual #214                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      70: areturn
+
+  public <T> T get(java.lang.String, java.util.function.Consumer<com.macnt.rest.ParametrosRest>, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: new           #218                // class com/macnt/rest/ParametrosRest
+       5: dup
+       6: aload_2
+       7: invokespecial #220                // Method com/macnt/rest/ParametrosRest."<init>":(Ljava/util/function/Consumer;)V
+      10: aload_3
+      11: invokevirtual #171                // Method get:(Ljava/lang/String;Ljava/util/Map;Ljava/lang/Class;)Ljava/lang/Object;
+      14: areturn
+
+  public <T> T getParametized(java.lang.String, java.util.Map, org.springframework.core.ParameterizedTypeReference<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field parameterMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+       4: aload_2
+       5: ldc           #175                // class java/util/Map
+       7: invokevirtual #177                // Method com/fasterxml/jackson/databind/ObjectMapper.convertValue:(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      10: checkcast     #175                // class java/util/Map
+      13: astore        4
+      15: ldc           #3                  // String
+      17: astore        5
+      19: aload         4
+      21: invokestatic  #181                // Method com/macnt/rest/ConsumidorUtils.generarStringParametrosURL:(Ljava/util/Map;)Ljava/lang/String;
+      24: astore        5
+      26: aload_0
+      27: getfield      #69                 // Field relativeUrl:Ljava/lang/String;
+      30: aload_1
+      31: invokedynamic #187,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      36: ldc           #191                // String //
+      38: ldc           #193                // String /
+      40: invokevirtual #195                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      43: astore        6
+      45: aload_0
+      46: getstatic     #201                // Field org/springframework/http/HttpMethod.GET:Lorg/springframework/http/HttpMethod;
+      49: aload_0
+      50: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      53: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+      56: aload         6
+      58: aload         5
+      60: invokedynamic #211,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      65: aconst_null
+      66: aload_3
+      67: invokevirtual #223                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Lorg/springframework/core/ParameterizedTypeReference;)Ljava/lang/Object;
+      70: areturn
+
+  public <T> T post(java.lang.String, java.lang.Object, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: getfield      #69                 // Field relativeUrl:Ljava/lang/String;
+       4: aload_1
+       5: invokedynamic #187,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      10: ldc           #191                // String //
+      12: ldc           #193                // String /
+      14: invokevirtual #195                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      17: astore        4
+      19: aload_0
+      20: getstatic     #226                // Field org/springframework/http/HttpMethod.POST:Lorg/springframework/http/HttpMethod;
+      23: aload_0
+      24: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      27: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+      30: aload         4
+      32: invokedynamic #229,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: aload_2
+      38: aload_3
+      39: invokevirtual #214                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      42: areturn
+
+  public <T> T post(java.lang.String, java.lang.Object, java.util.Map, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_3
+       1: invokestatic  #181                // Method com/macnt/rest/ConsumidorUtils.generarStringParametrosURL:(Ljava/util/Map;)Ljava/lang/String;
+       4: astore        5
+       6: aload_0
+       7: getfield      #69                 // Field relativeUrl:Ljava/lang/String;
+      10: aload_1
+      11: invokedynamic #187,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      16: ldc           #191                // String //
+      18: ldc           #193                // String /
+      20: invokevirtual #195                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      23: aload         5
+      25: invokedynamic #229,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      30: astore        6
+      32: aload_0
+      33: getstatic     #226                // Field org/springframework/http/HttpMethod.POST:Lorg/springframework/http/HttpMethod;
+      36: aload_0
+      37: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      40: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+      43: aload         6
+      45: invokedynamic #229,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      50: aload_2
+      51: aload         4
+      53: invokevirtual #214                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      56: areturn
+
+  public <T> T post(java.lang.String, java.lang.Object, org.springframework.core.ParameterizedTypeReference<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: getfield      #69                 // Field relativeUrl:Ljava/lang/String;
+       4: aload_1
+       5: invokedynamic #187,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      10: ldc           #191                // String //
+      12: ldc           #193                // String /
+      14: invokevirtual #195                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      17: astore        4
+      19: aload_0
+      20: getstatic     #226                // Field org/springframework/http/HttpMethod.POST:Lorg/springframework/http/HttpMethod;
+      23: aload_0
+      24: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      27: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+      30: aload         4
+      32: invokedynamic #229,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: aload_2
+      38: aload_3
+      39: invokevirtual #223                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Lorg/springframework/core/ParameterizedTypeReference;)Ljava/lang/Object;
+      42: areturn
+
+  public <T> T put(java.lang.String, java.lang.Object, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: getfield      #69                 // Field relativeUrl:Ljava/lang/String;
+       4: aload_1
+       5: invokedynamic #187,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      10: ldc           #191                // String //
+      12: ldc           #193                // String /
+      14: invokevirtual #195                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      17: astore        4
+      19: aload_0
+      20: getstatic     #230                // Field org/springframework/http/HttpMethod.PUT:Lorg/springframework/http/HttpMethod;
+      23: aload_0
+      24: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      27: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+      30: aload         4
+      32: invokedynamic #229,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: aload_2
+      38: aload_3
+      39: invokevirtual #214                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      42: areturn
+
+  public <T> T delete(java.lang.String, java.util.Map, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_2
+       1: ifnull        11
+       4: aload_2
+       5: invokestatic  #181                // Method com/macnt/rest/ConsumidorUtils.generarStringParametrosURL:(Ljava/util/Map;)Ljava/lang/String;
+       8: goto          13
+      11: ldc           #3                  // String
+      13: astore        4
+      15: aload_0
+      16: getstatic     #233                // Field org/springframework/http/HttpMethod.DELETE:Lorg/springframework/http/HttpMethod;
+      19: aload_0
+      20: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      23: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+      26: aload_0
+      27: getfield      #69                 // Field relativeUrl:Ljava/lang/String;
+      30: aload_1
+      31: aload         4
+      33: invokedynamic #236,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      38: aconst_null
+      39: aload_3
+      40: invokevirtual #214                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      43: areturn
+
+  public <T> T delete(java.lang.String, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #239                // Method isRawURL:(Ljava/lang/String;)Z
+       5: ifeq          13
+       8: aload_1
+       9: astore_3
+      10: goto          43
+      13: aload_0
+      14: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      17: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+      20: aload_0
+      21: getfield      #69                 // Field relativeUrl:Ljava/lang/String;
+      24: aload_1
+      25: invokedynamic #187,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      30: ldc           #191                // String //
+      32: ldc           #193                // String /
+      34: invokevirtual #195                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      37: invokedynamic #229,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      42: astore_3
+      43: aload_0
+      44: getstatic     #233                // Field org/springframework/http/HttpMethod.DELETE:Lorg/springframework/http/HttpMethod;
+      47: aload_3
+      48: aconst_null
+      49: aload_2
+      50: invokevirtual #214                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      53: areturn
+
+  public <T> T exchange(org.springframework.http.HttpMethod, java.lang.String, java.lang.Object, java.lang.Class<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: iconst_1
+       7: new           #243                // class com/macnt/rest/OpcionesPeticion
+      10: dup
+      11: invokespecial #245                // Method com/macnt/rest/OpcionesPeticion."<init>":()V
+      14: invokevirtual #246                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;ZLcom/macnt/rest/OpcionesPeticion;)Ljava/lang/Object;
+      17: areturn
+
+  public <T> T exchange(org.springframework.http.HttpMethod, java.lang.String, java.lang.Object, java.lang.Class<T>, com.macnt.rest.OpcionesPeticion) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: iconst_1
+       7: aload         5
+       9: invokevirtual #246                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;ZLcom/macnt/rest/OpcionesPeticion;)Ljava/lang/Object;
+      12: areturn
+
+  public <T> T exchange(org.springframework.http.HttpMethod, java.lang.String, java.lang.Object, java.lang.Class<T>, boolean, com.macnt.rest.OpcionesPeticion) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload         6
+       2: ifnonnull     14
+       5: new           #243                // class com/macnt/rest/OpcionesPeticion
+       8: dup
+       9: invokespecial #245                // Method com/macnt/rest/OpcionesPeticion."<init>":()V
+      12: astore        6
+      14: lconst_0
+      15: lstore        7
+      17: aload_0
+      18: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      21: invokestatic  #249                // Method com/macnt/rest/ConsumidorUtils.generarHeaders:(Lcom/macnt/rest/ContextoRest;)Lorg/springframework/http/HttpHeaders;
+      24: astore        9
+      26: aload         9
+      28: ldc           #253                // String Content-Type
+      30: aload         6
+      32: invokevirtual #255                // Method com/macnt/rest/OpcionesPeticion.getTipoPeticion:()Lcom/macnt/rest/OpcionesPeticion$TipoPeticion;
+      35: invokevirtual #259                // Method com/macnt/rest/OpcionesPeticion$TipoPeticion.getContentType:()Ljava/lang/String;
+      38: invokevirtual #264                // Method org/springframework/http/HttpHeaders.set:(Ljava/lang/String;Ljava/lang/String;)V
+      41: aload         6
+      43: invokevirtual #270                // Method com/macnt/rest/OpcionesPeticion.getRequestId:()Ljava/lang/String;
+      46: ifnull        84
+      49: aload         6
+      51: invokevirtual #270                // Method com/macnt/rest/OpcionesPeticion.getRequestId:()Ljava/lang/String;
+      54: invokevirtual #273                // Method java/lang/String.isEmpty:()Z
+      57: ifeq          71
+      60: new           #277                // class java/lang/IllegalArgumentException
+      63: dup
+      64: ldc_w         #279                // String El Request-ID no puede estar vac�o
+      67: invokespecial #281                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      70: athrow
+      71: aload         9
+      73: ldc_w         #284                // String Request-ID
+      76: aload         6
+      78: invokevirtual #270                // Method com/macnt/rest/OpcionesPeticion.getRequestId:()Ljava/lang/String;
+      81: invokevirtual #286                // Method org/springframework/http/HttpHeaders.add:(Ljava/lang/String;Ljava/lang/String;)V
+      84: aload_3
+      85: ifnull        101
+      88: new           #288                // class org/springframework/http/HttpEntity
+      91: dup
+      92: aload_3
+      93: aload         9
+      95: invokespecial #290                // Method org/springframework/http/HttpEntity."<init>":(Ljava/lang/Object;Lorg/springframework/util/MultiValueMap;)V
+      98: goto          110
+     101: new           #288                // class org/springframework/http/HttpEntity
+     104: dup
+     105: aload         9
+     107: invokespecial #293                // Method org/springframework/http/HttpEntity."<init>":(Lorg/springframework/util/MultiValueMap;)V
+     110: astore        10
+     112: getstatic     #296                // Field debugBodies:Z
+     115: ifeq          126
+     118: aload_0
+     119: ldc_w         #299                // String Salida:
+     122: aload_3
+     123: invokevirtual #301                // Method imprimirBodyDebug:(Ljava/lang/String;Ljava/lang/Object;)V
+     126: invokestatic  #305                // Method java/lang/System.currentTimeMillis:()J
+     129: lstore        11
+     131: aload_0
+     132: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+     135: aload_2
+     136: aload_1
+     137: aload         10
+     139: aload         4
+     141: iconst_0
+     142: anewarray     #10                 // class java/lang/Object
+     145: invokevirtual #311                // Method org/springframework/web/client/RestTemplate.exchange:(Ljava/lang/String;Lorg/springframework/http/HttpMethod;Lorg/springframework/http/HttpEntity;Ljava/lang/Class;[Ljava/lang/Object;)Lorg/springframework/http/ResponseEntity;
+     148: astore        13
+     150: aload         13
+     152: invokevirtual #314                // Method org/springframework/http/ResponseEntity.getBody:()Ljava/lang/Object;
+     155: astore        14
+     157: invokestatic  #305                // Method java/lang/System.currentTimeMillis:()J
+     160: lstore        15
+     162: lload         15
+     164: lload         11
+     166: lsub
+     167: lstore        7
+     169: getstatic     #296                // Field debugBodies:Z
+     172: ifeq          184
+     175: aload_0
+     176: ldc_w         #320                // String Entrada:
+     179: aload         14
+     181: invokevirtual #301                // Method imprimirBodyDebug:(Ljava/lang/String;Ljava/lang/Object;)V
+     184: aload         14
+     186: astore        17
+     188: aload_0
+     189: getfield      #36                 // Field peticionExternaLogger:Lcom/macnt/rest/PeticionExternaLogger;
+     192: aload_1
+     193: aload_2
+     194: aload_3
+     195: lload         7
+     197: invokestatic  #322                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     200: invokevirtual #328                // Method com/macnt/rest/PeticionExternaLogger.registrar:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Long;)V
+     203: aload         17
+     205: areturn
+     206: astore        9
+     208: aload_0
+     209: getfield      #73                 // Field pruebasConexion:Z
+     212: ifeq          218
+     215: aload         9
+     217: athrow
+     218: aload         9
+     220: invokevirtual #334                // Method org/springframework/web/client/ResourceAccessException.getCause:()Ljava/lang/Throwable;
+     223: astore        10
+     225: getstatic     #40                 // Field com/macnt/rest/ContextoRest.DEFAULT:Lcom/macnt/rest/ContextoRest;
+     228: invokevirtual #338                // Method com/macnt/rest/ContextoRest.isSesionAbierta:()Z
+     231: istore        11
+     233: aload         10
+     235: ifnull        274
+     238: aload         10
+     240: instanceof    #341                // class org/apache/http/conn/HttpHostConnectException
+     243: ifne          270
+     246: aload         10
+     248: instanceof    #343                // class org/apache/http/conn/ConnectTimeoutException
+     251: ifne          270
+     254: aload         10
+     256: instanceof    #345                // class java/net/SocketTimeoutException
+     259: ifne          270
+     262: aload         10
+     264: instanceof    #341                // class org/apache/http/conn/HttpHostConnectException
+     267: ifeq          274
+     270: iconst_1
+     271: goto          275
+     274: iconst_0
+     275: istore        12
+     277: iload         11
+     279: ifeq          312
+     282: iload         12
+     284: ifeq          312
+     287: getstatic     #347                // Field com/macnt/rest/DialogoConexionPerdida.instancia:Lcom/macnt/rest/DialogoConexionPerdida;
+     290: ifnull        312
+     293: getstatic     #347                // Field com/macnt/rest/DialogoConexionPerdida.instancia:Lcom/macnt/rest/DialogoConexionPerdida;
+     296: invokevirtual #353                // Method com/macnt/rest/DialogoConexionPerdida.isConexionPerdida:()Z
+     299: istore        13
+     301: iload         13
+     303: ifeq          312
+     306: getstatic     #347                // Field com/macnt/rest/DialogoConexionPerdida.instancia:Lcom/macnt/rest/DialogoConexionPerdida;
+     309: invokevirtual #356                // Method com/macnt/rest/DialogoConexionPerdida.mostrar:()V
+     312: aload         9
+     314: invokevirtual #359                // Method org/springframework/web/client/ResourceAccessException.getMessage:()Ljava/lang/String;
+     317: ifnull        345
+     320: aload         9
+     322: invokevirtual #359                // Method org/springframework/web/client/ResourceAccessException.getMessage:()Ljava/lang/String;
+     325: ldc_w         #362                // String Error while extracting response
+     328: invokevirtual #364                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     331: ifeq          345
+     334: new           #368                // class com/macnt/exception/TimeoutLecturaException
+     337: dup
+     338: aload_2
+     339: aload         9
+     341: invokespecial #370                // Method com/macnt/exception/TimeoutLecturaException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     344: athrow
+     345: aload         10
+     347: ifnull        364
+     350: aload         10
+     352: instanceof    #373                // class com/macnt/exception/MacronnectServerException
+     355: ifeq          364
+     358: aload         10
+     360: checkcast     #373                // class com/macnt/exception/MacronnectServerException
+     363: athrow
+     364: aload         10
+     366: ifnull        399
+     369: aload         10
+     371: instanceof    #341                // class org/apache/http/conn/HttpHostConnectException
+     374: ifeq          399
+     377: new           #373                // class com/macnt/exception/MacronnectServerException
+     380: dup
+     381: aload_2
+     382: aconst_null
+     383: aload_0
+     384: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+     387: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+     390: invokedynamic #375,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     395: invokespecial #378                // Method com/macnt/exception/MacronnectServerException."<init>":(Ljava/lang/String;Lorg/springframework/http/HttpStatus;Ljava/lang/String;)V
+     398: athrow
+     399: aload         10
+     401: ifnull        434
+     404: aload         10
+     406: instanceof    #381                // class java/net/NoRouteToHostException
+     409: ifeq          434
+     412: new           #373                // class com/macnt/exception/MacronnectServerException
+     415: dup
+     416: aload_2
+     417: aconst_null
+     418: aload_0
+     419: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+     422: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+     425: invokedynamic #383,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     430: invokespecial #378                // Method com/macnt/exception/MacronnectServerException."<init>":(Ljava/lang/String;Lorg/springframework/http/HttpStatus;Ljava/lang/String;)V
+     433: athrow
+     434: aload         10
+     436: ifnull        469
+     439: aload         10
+     441: instanceof    #343                // class org/apache/http/conn/ConnectTimeoutException
+     444: ifeq          469
+     447: new           #373                // class com/macnt/exception/MacronnectServerException
+     450: dup
+     451: aload_2
+     452: aconst_null
+     453: aload_0
+     454: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+     457: invokevirtual #207                // Method com/macnt/rest/ContextoRest.getBaseUrl:()Ljava/lang/String;
+     460: invokedynamic #384,  0            // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     465: invokespecial #378                // Method com/macnt/exception/MacronnectServerException."<init>":(Ljava/lang/String;Lorg/springframework/http/HttpStatus;Ljava/lang/String;)V
+     468: athrow
+     469: aload         10
+     471: ifnull        510
+     474: aload         10
+     476: instanceof    #385                // class javax/net/ssl/SSLPeerUnverifiedException
+     479: ifeq          510
+     482: getstatic     #387                // Field logger:Lorg/slf4j/Logger;
+     485: aload         9
+     487: invokevirtual #359                // Method org/springframework/web/client/ResourceAccessException.getMessage:()Ljava/lang/String;
+     490: aload         9
+     492: invokeinterface #391,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     497: new           #373                // class com/macnt/exception/MacronnectServerException
+     500: dup
+     501: aload_2
+     502: aconst_null
+     503: ldc_w         #396                // String Hubo un problema con el certificado. Verifique su configuraci�n del certificado SSL
+     506: invokespecial #378                // Method com/macnt/exception/MacronnectServerException."<init>":(Ljava/lang/String;Lorg/springframework/http/HttpStatus;Ljava/lang/String;)V
+     509: athrow
+     510: new           #373                // class com/macnt/exception/MacronnectServerException
+     513: dup
+     514: aload_2
+     515: aconst_null
+     516: ldc_w         #398                // String Hubo un error al comunicarse con el servidor. Verifique su conexi�n a internet y vuelva a intentarlo
+     519: aload         9
+     521: invokespecial #400                // Method com/macnt/exception/MacronnectServerException."<init>":(Ljava/lang/String;Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/Throwable;)V
+     524: athrow
+     525: astore        9
+     527: iconst_0
+     528: istore        10
+     530: aload         9
+     532: invokevirtual #405                // Method org/springframework/web/client/RestClientException.getCause:()Ljava/lang/Throwable;
+     535: astore        11
+     537: aload         11
+     539: ifnull        566
+     542: aload         11
+     544: instanceof    #345                // class java/net/SocketTimeoutException
+     547: ifeq          556
+     550: iconst_1
+     551: istore        10
+     553: goto          566
+     556: aload         11
+     558: invokevirtual #406                // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+     561: astore        11
+     563: goto          537
+     566: iload         10
+     568: ifeq          622
+     571: aload_0
+     572: invokevirtual #409                // Method confirmarReintentoConUsuario:()Z
+     575: ifeq          611
+     578: aload_0
+     579: aload_1
+     580: aload_2
+     581: aload_3
+     582: aload         4
+     584: iload         5
+     586: aload         6
+     588: invokevirtual #246                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;ZLcom/macnt/rest/OpcionesPeticion;)Ljava/lang/Object;
+     591: astore        12
+     593: aload_0
+     594: getfield      #36                 // Field peticionExternaLogger:Lcom/macnt/rest/PeticionExternaLogger;
+     597: aload_1
+     598: aload_2
+     599: aload_3
+     600: lload         7
+     602: invokestatic  #322                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     605: invokevirtual #328                // Method com/macnt/rest/PeticionExternaLogger.registrar:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Long;)V
+     608: aload         12
+     610: areturn
+     611: new           #368                // class com/macnt/exception/TimeoutLecturaException
+     614: dup
+     615: aload_2
+     616: aload         9
+     618: invokespecial #370                // Method com/macnt/exception/TimeoutLecturaException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     621: athrow
+     622: new           #373                // class com/macnt/exception/MacronnectServerException
+     625: dup
+     626: aload_2
+     627: aconst_null
+     628: ldc_w         #398                // String Hubo un error al comunicarse con el servidor. Verifique su conexi�n a internet y vuelva a intentarlo
+     631: aload         9
+     633: invokespecial #400                // Method com/macnt/exception/MacronnectServerException."<init>":(Ljava/lang/String;Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/Throwable;)V
+     636: athrow
+     637: astore        9
+     639: new           #373                // class com/macnt/exception/MacronnectServerException
+     642: dup
+     643: aload_2
+     644: aconst_null
+     645: aload         9
+     647: invokevirtual #414                // Method com/macnt/exception/PermisosException.getMessage:()Ljava/lang/String;
+     650: ifnonnull     659
+     653: ldc_w         #415                // String Acceso denegado
+     656: goto          664
+     659: aload         9
+     661: invokevirtual #414                // Method com/macnt/exception/PermisosException.getMessage:()Ljava/lang/String;
+     664: aload         9
+     666: invokespecial #400                // Method com/macnt/exception/MacronnectServerException."<init>":(Ljava/lang/String;Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/Throwable;)V
+     669: athrow
+     670: astore        9
+     672: aload         9
+     674: invokevirtual #419                // Method com/macnt/exception/AutorizacionError.getMessage:()Ljava/lang/String;
+     677: ifnull        698
+     680: aload         9
+     682: invokevirtual #419                // Method com/macnt/exception/AutorizacionError.getMessage:()Ljava/lang/String;
+     685: ldc_w         #420                // String Su sesion ha expirado
+     688: invokevirtual #364                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     691: ifeq          698
+     694: iconst_1
+     695: goto          699
+     698: iconst_0
+     699: istore        10
+     701: iload         10
+     703: ifeq          734
+     706: getstatic     #40                 // Field com/macnt/rest/ContextoRest.DEFAULT:Lcom/macnt/rest/ContextoRest;
+     709: invokevirtual #338                // Method com/macnt/rest/ContextoRest.isSesionAbierta:()Z
+     712: ifeq          734
+     715: aload_0
+     716: getfield      #73                 // Field pruebasConexion:Z
+     719: ifne          734
+     722: getstatic     #347                // Field com/macnt/rest/DialogoConexionPerdida.instancia:Lcom/macnt/rest/DialogoConexionPerdida;
+     725: ifnull        734
+     728: getstatic     #347                // Field com/macnt/rest/DialogoConexionPerdida.instancia:Lcom/macnt/rest/DialogoConexionPerdida;
+     731: invokevirtual #356                // Method com/macnt/rest/DialogoConexionPerdida.mostrar:()V
+     734: aload         9
+     736: athrow
+     737: astore        18
+     739: aload_0
+     740: getfield      #36                 // Field peticionExternaLogger:Lcom/macnt/rest/PeticionExternaLogger;
+     743: aload_1
+     744: aload_2
+     745: aload_3
+     746: lload         7
+     748: invokestatic  #322                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     751: invokevirtual #328                // Method com/macnt/rest/PeticionExternaLogger.registrar:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Long;)V
+     754: aload         18
+     756: athrow
+    Exception table:
+       from    to  target type
+          17   188   206   Class org/springframework/web/client/ResourceAccessException
+          17   188   525   Class org/springframework/web/client/RestClientException
+          17   188   637   Class com/macnt/exception/PermisosException
+          17   188   670   Class com/macnt/exception/AutorizacionError
+          17   188   737   any
+         206   593   737   any
+         611   739   737   any
+
+  public <T> T exchange(org.springframework.http.HttpMethod, java.lang.String, java.lang.Object, org.springframework.core.ParameterizedTypeReference<T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: iconst_1
+       7: invokevirtual #422                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Lorg/springframework/core/ParameterizedTypeReference;Z)Ljava/lang/Object;
+      10: areturn
+
+  public <T> T exchange(org.springframework.http.HttpMethod, java.lang.String, java.lang.Object, org.springframework.core.ParameterizedTypeReference<T>, boolean) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_3
+       1: ifnull        22
+       4: new           #288                // class org/springframework/http/HttpEntity
+       7: dup
+       8: aload_3
+       9: aload_0
+      10: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      13: invokestatic  #249                // Method com/macnt/rest/ConsumidorUtils.generarHeaders:(Lcom/macnt/rest/ContextoRest;)Lorg/springframework/http/HttpHeaders;
+      16: invokespecial #290                // Method org/springframework/http/HttpEntity."<init>":(Ljava/lang/Object;Lorg/springframework/util/MultiValueMap;)V
+      19: goto          36
+      22: new           #288                // class org/springframework/http/HttpEntity
+      25: dup
+      26: aload_0
+      27: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+      30: invokestatic  #249                // Method com/macnt/rest/ConsumidorUtils.generarHeaders:(Lcom/macnt/rest/ContextoRest;)Lorg/springframework/http/HttpHeaders;
+      33: invokespecial #293                // Method org/springframework/http/HttpEntity."<init>":(Lorg/springframework/util/MultiValueMap;)V
+      36: astore        6
+      38: getstatic     #296                // Field debugBodies:Z
+      41: ifeq          52
+      44: aload_0
+      45: ldc_w         #299                // String Salida:
+      48: aload_3
+      49: invokevirtual #301                // Method imprimirBodyDebug:(Ljava/lang/String;Ljava/lang/Object;)V
+      52: aload_0
+      53: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+      56: aload_2
+      57: aload_1
+      58: aload         6
+      60: aload         4
+      62: iconst_0
+      63: anewarray     #10                 // class java/lang/Object
+      66: invokevirtual #425                // Method org/springframework/web/client/RestTemplate.exchange:(Ljava/lang/String;Lorg/springframework/http/HttpMethod;Lorg/springframework/http/HttpEntity;Lorg/springframework/core/ParameterizedTypeReference;[Ljava/lang/Object;)Lorg/springframework/http/ResponseEntity;
+      69: astore        7
+      71: aload         7
+      73: invokevirtual #314                // Method org/springframework/http/ResponseEntity.getBody:()Ljava/lang/Object;
+      76: astore        8
+      78: getstatic     #296                // Field debugBodies:Z
+      81: ifeq          93
+      84: aload_0
+      85: ldc_w         #428                // String Entrada
+      88: aload         8
+      90: invokevirtual #301                // Method imprimirBodyDebug:(Ljava/lang/String;Ljava/lang/Object;)V
+      93: aload         8
+      95: areturn
+      96: astore        6
+      98: aload         6
+     100: invokevirtual #334                // Method org/springframework/web/client/ResourceAccessException.getCause:()Ljava/lang/Throwable;
+     103: astore        7
+     105: aload         7
+     107: ifnull        124
+     110: aload         7
+     112: instanceof    #373                // class com/macnt/exception/MacronnectServerException
+     115: ifeq          124
+     118: aload         7
+     120: checkcast     #373                // class com/macnt/exception/MacronnectServerException
+     123: athrow
+     124: new           #373                // class com/macnt/exception/MacronnectServerException
+     127: dup
+     128: aload_2
+     129: aconst_null
+     130: ldc_w         #430                // String Error al establecer una conexi�n al servidor
+     133: aload         6
+     135: invokespecial #400                // Method com/macnt/exception/MacronnectServerException."<init>":(Ljava/lang/String;Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/Throwable;)V
+     138: athrow
+     139: astore        6
+     141: iconst_0
+     142: istore        7
+     144: aload         6
+     146: invokevirtual #405                // Method org/springframework/web/client/RestClientException.getCause:()Ljava/lang/Throwable;
+     149: astore        8
+     151: aload         8
+     153: ifnull        180
+     156: aload         8
+     158: instanceof    #345                // class java/net/SocketTimeoutException
+     161: ifeq          170
+     164: iconst_1
+     165: istore        7
+     167: goto          180
+     170: aload         8
+     172: invokevirtual #406                // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+     175: astore        8
+     177: goto          151
+     180: iload         7
+     182: ifeq          215
+     185: aload_0
+     186: invokevirtual #409                // Method confirmarReintentoConUsuario:()Z
+     189: ifeq          204
+     192: aload_0
+     193: aload_1
+     194: aload_2
+     195: aload_3
+     196: aload         4
+     198: iload         5
+     200: invokevirtual #422                // Method exchange:(Lorg/springframework/http/HttpMethod;Ljava/lang/String;Ljava/lang/Object;Lorg/springframework/core/ParameterizedTypeReference;Z)Ljava/lang/Object;
+     203: areturn
+     204: new           #368                // class com/macnt/exception/TimeoutLecturaException
+     207: dup
+     208: aload_2
+     209: aload         6
+     211: invokespecial #370                // Method com/macnt/exception/TimeoutLecturaException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     214: athrow
+     215: new           #373                // class com/macnt/exception/MacronnectServerException
+     218: dup
+     219: aload_2
+     220: aconst_null
+     221: ldc_w         #430                // String Error al establecer una conexi�n al servidor
+     224: aload         6
+     226: invokespecial #400                // Method com/macnt/exception/MacronnectServerException."<init>":(Ljava/lang/String;Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/Throwable;)V
+     229: athrow
+    Exception table:
+       from    to  target type
+           0    95    96   Class org/springframework/web/client/ResourceAccessException
+           0    95   139   Class org/springframework/web/client/RestClientException
+
+  public static void login(com.macnt.rest.ContextoRest, java.lang.String, java.lang.String) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: iconst_0
+       4: invokestatic  #432                // Method login:(Lcom/macnt/rest/ContextoRest;Ljava/lang/String;Ljava/lang/String;Z)V
+       7: return
+
+  public static void login(com.macnt.rest.ContextoRest, java.lang.String, java.lang.String, boolean) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: new           #436                // class com/macnt/util/InformacionDispositivo
+       6: dup
+       7: invokespecial #438                // Method com/macnt/util/InformacionDispositivo."<init>":()V
+      10: invokevirtual #439                // Method com/macnt/util/InformacionDispositivo.getDireccionMAC:()Ljava/lang/String;
+      13: iload_3
+      14: invokestatic  #442                // Method login:(Lcom/macnt/rest/ContextoRest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+      17: return
+
+  public static void login(com.macnt.rest.ContextoRest, java.lang.String, java.lang.String, java.lang.String, boolean) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: new           #445                // class com/macnt/dto/LoginDTO
+       3: dup
+       4: invokespecial #447                // Method com/macnt/dto/LoginDTO."<init>":()V
+       7: astore        5
+       9: aload         5
+      11: aload_1
+      12: putfield      #448                // Field com/macnt/dto/LoginDTO.usuario:Ljava/lang/String;
+      15: aload         5
+      17: aload_2
+      18: putfield      #451                // Field com/macnt/dto/LoginDTO.contrasena:Ljava/lang/String;
+      21: aload         5
+      23: invokestatic  #454                // Method com/macnt/rest/ContextoRest.getUUID:()Ljava/lang/String;
+      26: putfield      #457                // Field com/macnt/dto/LoginDTO.uuid:Ljava/lang/String;
+      29: aload         5
+      31: getstatic     #460                // Field com/macnt/app/enums/TipoSesion.ESCRITORIO:Lcom/macnt/app/enums/TipoSesion;
+      34: putfield      #466                // Field com/macnt/dto/LoginDTO.tipo_sesion:Lcom/macnt/app/enums/TipoSesion;
+      37: aload         5
+      39: aload_3
+      40: putfield      #469                // Field com/macnt/dto/LoginDTO.direccion_mac:Ljava/lang/String;
+      43: aload         5
+      45: iload         4
+      47: putfield      #472                // Field com/macnt/dto/LoginDTO.reemplazar:Z
+      50: new           #1                  // class com/macnt/rest/Consumidor
+      53: dup
+      54: invokespecial #475                // Method "<init>":()V
+      57: astore        6
+      59: aload         6
+      61: aload_0
+      62: invokevirtual #476                // Method setContexto:(Lcom/macnt/rest/ContextoRest;)V
+      65: aload         6
+      67: iconst_0
+      68: invokevirtual #165                // Method setControlarDesconexion:(Z)V
+      71: aload         6
+      73: ldc_w         #480                // String /login
+      76: aload         5
+      78: ldc_w         #482                // class java/lang/Void
+      81: invokevirtual #484                // Method post:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      84: pop
+      85: getstatic     #387                // Field logger:Lorg/slf4j/Logger;
+      88: aload_1
+      89: aload_0
+      90: invokevirtual #488                // Method com/macnt/rest/ContextoRest.getSessionId:()Ljava/lang/String;
+      93: invokedynamic #491,  0            // InvokeDynamic #11:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      98: invokeinterface #492,  2          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+     103: getstatic     #495                // Field contextoActualizadoListeners:Ljava/util/List;
+     106: aload_0
+     107: invokedynamic #499,  0            // InvokeDynamic #12:accept:(Lcom/macnt/rest/ContextoRest;)Ljava/util/function/Consumer;
+     112: invokeinterface #503,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+     117: return
+
+  public static void login(com.macnt.rest.ContextoRest, byte[], java.lang.String, boolean) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: new           #445                // class com/macnt/dto/LoginDTO
+       3: dup
+       4: invokespecial #447                // Method com/macnt/dto/LoginDTO."<init>":()V
+       7: astore        4
+       9: aload         4
+      11: aload_1
+      12: putfield      #506                // Field com/macnt/dto/LoginDTO.huella_dactilar:[B
+      15: aload         4
+      17: invokestatic  #454                // Method com/macnt/rest/ContextoRest.getUUID:()Ljava/lang/String;
+      20: putfield      #457                // Field com/macnt/dto/LoginDTO.uuid:Ljava/lang/String;
+      23: aload         4
+      25: getstatic     #460                // Field com/macnt/app/enums/TipoSesion.ESCRITORIO:Lcom/macnt/app/enums/TipoSesion;
+      28: putfield      #466                // Field com/macnt/dto/LoginDTO.tipo_sesion:Lcom/macnt/app/enums/TipoSesion;
+      31: aload         4
+      33: aload_2
+      34: putfield      #469                // Field com/macnt/dto/LoginDTO.direccion_mac:Ljava/lang/String;
+      37: aload         4
+      39: iload_3
+      40: putfield      #472                // Field com/macnt/dto/LoginDTO.reemplazar:Z
+      43: new           #1                  // class com/macnt/rest/Consumidor
+      46: dup
+      47: invokespecial #475                // Method "<init>":()V
+      50: astore        5
+      52: aload         5
+      54: aload_0
+      55: invokevirtual #476                // Method setContexto:(Lcom/macnt/rest/ContextoRest;)V
+      58: aload         5
+      60: iconst_0
+      61: invokevirtual #165                // Method setControlarDesconexion:(Z)V
+      64: aload         5
+      66: ldc_w         #480                // String /login
+      69: aload         4
+      71: ldc_w         #482                // class java/lang/Void
+      74: invokevirtual #484                // Method post:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      77: pop
+      78: getstatic     #387                // Field logger:Lorg/slf4j/Logger;
+      81: aload_0
+      82: invokevirtual #488                // Method com/macnt/rest/ContextoRest.getSessionId:()Ljava/lang/String;
+      85: invokedynamic #510,  0            // InvokeDynamic #13:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      90: invokeinterface #492,  2          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      95: getstatic     #495                // Field contextoActualizadoListeners:Ljava/util/List;
+      98: aload_0
+      99: invokedynamic #511,  0            // InvokeDynamic #14:accept:(Lcom/macnt/rest/ContextoRest;)Ljava/util/function/Consumer;
+     104: invokeinterface #503,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+     109: return
+
+  public static void loginByTokenExpirado(com.macnt.rest.ContextoRest, java.lang.String, java.lang.String, boolean) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: new           #445                // class com/macnt/dto/LoginDTO
+       3: dup
+       4: invokespecial #447                // Method com/macnt/dto/LoginDTO."<init>":()V
+       7: astore        4
+       9: aload         4
+      11: aload_1
+      12: putfield      #512                // Field com/macnt/dto/LoginDTO.token_expirado:Ljava/lang/String;
+      15: aload         4
+      17: invokestatic  #454                // Method com/macnt/rest/ContextoRest.getUUID:()Ljava/lang/String;
+      20: putfield      #457                // Field com/macnt/dto/LoginDTO.uuid:Ljava/lang/String;
+      23: aload         4
+      25: getstatic     #460                // Field com/macnt/app/enums/TipoSesion.ESCRITORIO:Lcom/macnt/app/enums/TipoSesion;
+      28: putfield      #466                // Field com/macnt/dto/LoginDTO.tipo_sesion:Lcom/macnt/app/enums/TipoSesion;
+      31: aload         4
+      33: aload_2
+      34: putfield      #469                // Field com/macnt/dto/LoginDTO.direccion_mac:Ljava/lang/String;
+      37: aload         4
+      39: iload_3
+      40: putfield      #472                // Field com/macnt/dto/LoginDTO.reemplazar:Z
+      43: new           #1                  // class com/macnt/rest/Consumidor
+      46: dup
+      47: invokespecial #475                // Method "<init>":()V
+      50: astore        5
+      52: aload         5
+      54: aload_0
+      55: invokevirtual #476                // Method setContexto:(Lcom/macnt/rest/ContextoRest;)V
+      58: aload         5
+      60: iconst_0
+      61: invokevirtual #165                // Method setControlarDesconexion:(Z)V
+      64: aload         5
+      66: ldc_w         #480                // String /login
+      69: aload         4
+      71: ldc_w         #482                // class java/lang/Void
+      74: invokevirtual #484                // Method post:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      77: pop
+      78: getstatic     #387                // Field logger:Lorg/slf4j/Logger;
+      81: aload_0
+      82: invokevirtual #488                // Method com/macnt/rest/ContextoRest.getSessionId:()Ljava/lang/String;
+      85: invokedynamic #510,  0            // InvokeDynamic #13:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      90: invokeinterface #492,  2          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      95: getstatic     #495                // Field contextoActualizadoListeners:Ljava/util/List;
+      98: aload_0
+      99: invokedynamic #515,  0            // InvokeDynamic #15:accept:(Lcom/macnt/rest/ContextoRest;)Ljava/util/function/Consumer;
+     104: invokeinterface #503,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+     109: return
+
+  public static void logout(com.macnt.rest.ContextoRest) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: new           #1                  // class com/macnt/rest/Consumidor
+       3: dup
+       4: invokespecial #475                // Method "<init>":()V
+       7: astore_1
+       8: aload_1
+       9: aload_0
+      10: invokevirtual #476                // Method setContexto:(Lcom/macnt/rest/ContextoRest;)V
+      13: aload_1
+      14: iconst_0
+      15: invokevirtual #165                // Method setControlarDesconexion:(Z)V
+      18: aload_1
+      19: ldc_w         #516                // String /logout
+      22: aconst_null
+      23: ldc_w         #482                // class java/lang/Void
+      26: invokevirtual #484                // Method post:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+      29: pop
+      30: aload_0
+      31: invokevirtual #488                // Method com/macnt/rest/ContextoRest.getSessionId:()Ljava/lang/String;
+      34: astore_2
+      35: aload_0
+      36: aconst_null
+      37: invokevirtual #518                // Method com/macnt/rest/ContextoRest.setSessionId:(Ljava/lang/String;)V
+      40: aload_0
+      41: aconst_null
+      42: invokevirtual #521                // Method com/macnt/rest/ContextoRest.setTenant:(Ljava/lang/String;)V
+      45: aload_0
+      46: aconst_null
+      47: invokevirtual #524                // Method com/macnt/rest/ContextoRest.setUltimoRefresh:(Ljava/util/Date;)V
+      50: aload_0
+      51: aconst_null
+      52: invokevirtual #528                // Method com/macnt/rest/ContextoRest.setExpiracion:(Ljava/util/Date;)V
+      55: aload_0
+      56: invokevirtual #531                // Method com/macnt/rest/ContextoRest.getCookies:()Lcom/macnt/rest/Cookies;
+      59: invokevirtual #535                // Method com/macnt/rest/Cookies.clear:()V
+      62: getstatic     #387                // Field logger:Lorg/slf4j/Logger;
+      65: aload_2
+      66: invokedynamic #540,  0            // InvokeDynamic #16:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      71: invokeinterface #492,  2          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      76: getstatic     #541                // Field contextoCerradoListeners:Ljava/util/List;
+      79: aload_0
+      80: invokedynamic #544,  0            // InvokeDynamic #17:accept:(Lcom/macnt/rest/ContextoRest;)Ljava/util/function/Consumer;
+      85: invokeinterface #503,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      90: return
+
+  private org.springframework.http.client.ClientHttpResponse interceptorCookies(org.springframework.http.HttpRequest, byte[], org.springframework.http.client.ClientHttpRequestExecution) throws java.io.IOException;
+    Code:
+       0: aload_1
+       1: invokeinterface #545,  1          // InterfaceMethod org/springframework/http/HttpRequest.getHeaders:()Lorg/springframework/http/HttpHeaders;
+       6: ldc_w         #551                // String Cookie
+       9: invokevirtual #553                // Method org/springframework/http/HttpHeaders.remove:(Ljava/lang/Object;)Ljava/util/List;
+      12: pop
+      13: aload_1
+      14: invokeinterface #545,  1          // InterfaceMethod org/springframework/http/HttpRequest.getHeaders:()Lorg/springframework/http/HttpHeaders;
+      19: ldc_w         #551                // String Cookie
+      22: aload_0
+      23: invokevirtual #557                // Method getContexto:()Lcom/macnt/rest/ContextoRest;
+      26: invokevirtual #531                // Method com/macnt/rest/ContextoRest.getCookies:()Lcom/macnt/rest/Cookies;
+      29: invokevirtual #561                // Method com/macnt/rest/Cookies.toString:()Ljava/lang/String;
+      32: invokevirtual #286                // Method org/springframework/http/HttpHeaders.add:(Ljava/lang/String;Ljava/lang/String;)V
+      35: aload_3
+      36: aload_1
+      37: aload_2
+      38: invokeinterface #564,  3          // InterfaceMethod org/springframework/http/client/ClientHttpRequestExecution.execute:(Lorg/springframework/http/HttpRequest;[B)Lorg/springframework/http/client/ClientHttpResponse;
+      43: astore        4
+      45: aload_0
+      46: invokevirtual #557                // Method getContexto:()Lcom/macnt/rest/ContextoRest;
+      49: aload         4
+      51: aload_2
+      52: invokevirtual #570                // Method com/macnt/rest/ContextoRest.procesar:(Lorg/springframework/http/client/ClientHttpResponse;[B)V
+      55: aload         4
+      57: areturn
+
+  private org.springframework.http.client.ClientHttpResponse interceptorCorrectoHeaders(org.springframework.http.HttpRequest, byte[], org.springframework.http.client.ClientHttpRequestExecution) throws java.io.IOException;
+    Code:
+       0: aload_1
+       1: invokeinterface #545,  1          // InterfaceMethod org/springframework/http/HttpRequest.getHeaders:()Lorg/springframework/http/HttpHeaders;
+       6: astore        4
+       8: aload         4
+      10: ldc_w         #574                // String Accept
+      13: invokevirtual #553                // Method org/springframework/http/HttpHeaders.remove:(Ljava/lang/Object;)Ljava/util/List;
+      16: pop
+      17: aload_3
+      18: aload_1
+      19: aload_2
+      20: invokeinterface #564,  3          // InterfaceMethod org/springframework/http/client/ClientHttpRequestExecution.execute:(Lorg/springframework/http/HttpRequest;[B)Lorg/springframework/http/client/ClientHttpResponse;
+      25: areturn
+
+  private org.springframework.http.client.ClientHttpResponse interceptorCronometro(org.springframework.http.HttpRequest, byte[], org.springframework.http.client.ClientHttpRequestExecution) throws java.io.IOException;
+    Code:
+       0: getstatic     #387                // Field logger:Lorg/slf4j/Logger;
+       3: ldc_w         #576                // String [{0}] {1} ...
+       6: iconst_2
+       7: anewarray     #10                 // class java/lang/Object
+      10: dup
+      11: iconst_0
+      12: aload_1
+      13: invokeinterface #578,  1          // InterfaceMethod org/springframework/http/HttpRequest.getMethod:()Lorg/springframework/http/HttpMethod;
+      18: aastore
+      19: dup
+      20: iconst_1
+      21: aload_1
+      22: invokeinterface #582,  1          // InterfaceMethod org/springframework/http/HttpRequest.getURI:()Ljava/net/URI;
+      27: aastore
+      28: invokestatic  #586                // Method java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      31: invokeinterface #592,  2          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;)V
+      36: invokestatic  #595                // Method com/google/common/base/Stopwatch.createStarted:()Lcom/google/common/base/Stopwatch;
+      39: astore        4
+      41: aload_3
+      42: aload_1
+      43: aload_2
+      44: invokeinterface #564,  3          // InterfaceMethod org/springframework/http/client/ClientHttpRequestExecution.execute:(Lorg/springframework/http/HttpRequest;[B)Lorg/springframework/http/client/ClientHttpResponse;
+      49: astore        5
+      51: aload         4
+      53: invokevirtual #601                // Method com/google/common/base/Stopwatch.stop:()Lcom/google/common/base/Stopwatch;
+      56: pop
+      57: ldc_w         #604                // String \u001b[34m
+      60: astore        6
+      62: ldc_w         #606                // String \u001b[0m
+      65: astore        7
+      67: aload         6
+      69: aload_1
+      70: invokeinterface #582,  1          // InterfaceMethod org/springframework/http/HttpRequest.getURI:()Ljava/net/URI;
+      75: invokestatic  #608                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      78: aload         7
+      80: invokedynamic #211,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      85: astore        8
+      87: aload_1
+      88: invokeinterface #545,  1          // InterfaceMethod org/springframework/http/HttpRequest.getHeaders:()Lorg/springframework/http/HttpHeaders;
+      93: ldc_w         #611                // String tenantId
+      96: invokevirtual #613                // Method org/springframework/http/HttpHeaders.get:(Ljava/lang/Object;)Ljava/util/List;
+      99: iconst_0
+     100: invokeinterface #615,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     105: checkcast     #196                // class java/lang/String
+     108: astore        9
+     110: ldc_w         #618                // String [tenant] = {0}, {1} [tiempo] = {2}ms, [status] = {3}
+     113: iconst_4
+     114: anewarray     #10                 // class java/lang/Object
+     117: dup
+     118: iconst_0
+     119: aload         9
+     121: aastore
+     122: dup
+     123: iconst_1
+     124: aload         8
+     126: aastore
+     127: dup
+     128: iconst_2
+     129: aload         4
+     131: invokevirtual #620                // Method com/google/common/base/Stopwatch.elapsed:()Ljava/time/Duration;
+     134: invokevirtual #624                // Method java/time/Duration.toMillis:()J
+     137: invokestatic  #322                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     140: aastore
+     141: dup
+     142: iconst_3
+     143: aload         5
+     145: invokeinterface #629,  1          // InterfaceMethod org/springframework/http/client/ClientHttpResponse.getRawStatusCode:()I
+     150: invokestatic  #635                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     153: aastore
+     154: invokestatic  #586                // Method java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     157: astore        10
+     159: getstatic     #387                // Field logger:Lorg/slf4j/Logger;
+     162: aload         10
+     164: invokeinterface #492,  2          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+     169: aload         5
+     171: areturn
+
+  private void imprimirBodyDebug(java.lang.String, java.lang.Object);
+    Code:
+       0: aload_2
+       1: ifnull        90
+       4: ldc_w         #640                // String {0}... \n{1}
+       7: astore_3
+       8: aload_0
+       9: getfield      #90                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+      12: invokevirtual #642                // Method com/fasterxml/jackson/databind/ObjectMapper.writerWithDefaultPrettyPrinter:()Lcom/fasterxml/jackson/databind/ObjectWriter;
+      15: aload_2
+      16: invokevirtual #646                // Method com/fasterxml/jackson/databind/ObjectWriter.writeValueAsString:(Ljava/lang/Object;)Ljava/lang/String;
+      19: astore        4
+      21: aload         4
+      23: invokevirtual #651                // Method java/lang/String.length:()I
+      26: sipush        10000
+      29: if_icmple     48
+      32: aload         4
+      34: iconst_0
+      35: sipush        10000
+      38: invokevirtual #654                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      41: invokedynamic #658,  0            // InvokeDynamic #18:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      46: astore        4
+      48: getstatic     #387                // Field logger:Lorg/slf4j/Logger;
+      51: aload_3
+      52: iconst_2
+      53: anewarray     #10                 // class java/lang/Object
+      56: dup
+      57: iconst_0
+      58: aload_1
+      59: aastore
+      60: dup
+      61: iconst_1
+      62: aload         4
+      64: aastore
+      65: invokestatic  #586                // Method java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      68: invokeinterface #592,  2          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;)V
+      73: goto          90
+      76: astore_3
+      77: getstatic     #387                // Field logger:Lorg/slf4j/Logger;
+      80: aload_3
+      81: invokevirtual #661                // Method com/fasterxml/jackson/core/JsonProcessingException.getMessage:()Ljava/lang/String;
+      84: aload_3
+      85: invokeinterface #391,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      90: return
+    Exception table:
+       from    to  target type
+           4    73    76   Class com/fasterxml/jackson/core/JsonProcessingException
+
+  public com.macnt.rest.ContextoRest getContexto();
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+       4: areturn
+
+  public void setContexto(com.macnt.rest.ContextoRest);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #46                 // Field contexto:Lcom/macnt/rest/ContextoRest;
+       5: return
+
+  public void setControlarDesconexion(boolean);
+    Code:
+       0: aload_0
+       1: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+       4: invokevirtual #144                // Method org/springframework/web/client/RestTemplate.getInterceptors:()Ljava/util/List;
+       7: aload_0
+       8: getfield      #26                 // Field interceptorControlDesconexion:Lcom/macnt/rest/InterceptorControlDesconexion;
+      11: invokeinterface #662,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+      16: pop
+      17: iload_1
+      18: ifeq          38
+      21: aload_0
+      22: getfield      #65                 // Field restTemplate:Lorg/springframework/web/client/RestTemplate;
+      25: invokevirtual #144                // Method org/springframework/web/client/RestTemplate.getInterceptors:()Ljava/util/List;
+      28: aload_0
+      29: getfield      #26                 // Field interceptorControlDesconexion:Lcom/macnt/rest/InterceptorControlDesconexion;
+      32: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      37: pop
+      38: return
+
+  public void activarConfirmacionReintento(boolean, java.awt.Component);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #49                 // Field confirmacionReintentoActiva:Z
+       5: aload_0
+       6: aload_2
+       7: putfield      #664                // Field confirmacionReintentoPadre:Ljava/awt/Component;
+      10: return
+
+  private boolean confirmarReintentoConUsuario();
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field confirmacionReintentoActiva:Z
+       4: ifne          9
+       7: iconst_0
+       8: ireturn
+       9: aload_0
+      10: getfield      #664                // Field confirmacionReintentoPadre:Ljava/awt/Component;
+      13: ldc_w         #668                // String La conexi�n est� lenta y no fue posible completar la petici�n. �Deseas reintentar?
+      16: ldc_w         #670                // String Conexi�n lenta
+      19: iconst_0
+      20: invokestatic  #674                // Method javax/swing/JOptionPane.showConfirmDialog:(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)I
+      23: istore_1
+      24: iload_1
+      25: ifne          32
+      28: iconst_1
+      29: goto          33
+      32: iconst_0
+      33: ireturn
+
+  public void setTimeout(int);
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+       4: iload_1
+       5: invokevirtual #76                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory.setConnectTimeout:(I)V
+       8: aload_0
+       9: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+      12: iload_1
+      13: invokevirtual #81                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory.setReadTimeout:(I)V
+      16: aload_0
+      17: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+      20: iload_1
+      21: invokevirtual #84                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory.setConnectionRequestTimeout:(I)V
+      24: return
+
+  public void restartTimeOutDefault();
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+       4: sipush        5000
+       7: invokevirtual #76                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory.setConnectTimeout:(I)V
+      10: aload_0
+      11: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+      14: ldc           #80                 // int 60000
+      16: invokevirtual #81                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory.setReadTimeout:(I)V
+      19: aload_0
+      20: getfield      #56                 // Field requestFactory:Lorg/springframework/http/client/HttpComponentsClientHttpRequestFactory;
+      23: sipush        5000
+      26: invokevirtual #84                 // Method org/springframework/http/client/HttpComponentsClientHttpRequestFactory.setConnectionRequestTimeout:(I)V
+      29: return
+
+  private boolean isRawURL(java.lang.String);
+    Code:
+       0: aload_1
+       1: ldc_w         #678                // String http://
+       4: invokevirtual #680                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       7: ireturn
+
+  public static void main(java.lang.String[]);
+    Code:
+       0: getstatic     #40                 // Field com/macnt/rest/ContextoRest.DEFAULT:Lcom/macnt/rest/ContextoRest;
+       3: ldc_w         #683                // String http://localhost:8080/
+       6: invokevirtual #685                // Method com/macnt/rest/ContextoRest.setBaseUrl:(Ljava/lang/String;)V
+       9: getstatic     #40                 // Field com/macnt/rest/ContextoRest.DEFAULT:Lcom/macnt/rest/ContextoRest;
+      12: ldc_w         #688                // String ADMIN
+      15: ldc_w         #690                // String 12345
+      18: invokestatic  #692                // Method login:(Lcom/macnt/rest/ContextoRest;Ljava/lang/String;Ljava/lang/String;)V
+      21: new           #695                // class com/macnt/rest/ConsumidorRestful
+      24: dup
+      25: ldc_w         #697                // class com/macnt/inv/dto/InvArticuloDTO
+      28: invokespecial #699                // Method com/macnt/rest/ConsumidorRestful."<init>":(Ljava/lang/Class;)V
+      31: lconst_1
+      32: invokestatic  #322                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      35: invokevirtual #702                // Method com/macnt/rest/ConsumidorRestful.get:(Ljava/lang/Long;)Ljava/lang/Object;
+      38: pop
+      39: goto          47
+      42: astore_1
+      43: aload_1
+      44: invokevirtual #707                // Method java/lang/Exception.printStackTrace:()V
+      47: return
+    Exception table:
+       from    to  target type
+           0    39    42   Class java/lang/Exception
+
+  private static void lambda$logout$4(com.macnt.rest.ContextoRest, java.util.function.Consumer);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #710,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       7: return
+
+  private static void lambda$loginByTokenExpirado$3(com.macnt.rest.ContextoRest, java.util.function.Consumer);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #710,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       7: return
+
+  private static void lambda$login$2(com.macnt.rest.ContextoRest, java.util.function.Consumer);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #710,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       7: return
+
+  private static void lambda$login$1(com.macnt.rest.ContextoRest, java.util.function.Consumer);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #710,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       7: return
+
+  private static boolean lambda$new$0(org.springframework.http.converter.HttpMessageConverter);
+    Code:
+       0: aload_0
+       1: invokevirtual #715                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: invokevirtual #719                // Method java/lang/Class.getName:()Ljava/lang/String;
+       7: ldc           #115                // class org/springframework/http/converter/json/MappingJackson2HttpMessageConverter
+       9: invokevirtual #719                // Method java/lang/Class.getName:()Ljava/lang/String;
+      12: invokevirtual #724                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      15: ireturn
+
+  static {};
+    Code:
+       0: ldc           #1                  // class com/macnt/rest/Consumidor
+       2: invokestatic  #727                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #387                // Field logger:Lorg/slf4j/Logger;
+       8: iconst_1
+       9: putstatic     #296                // Field debugBodies:Z
+      12: new           #733                // class java/util/ArrayList
+      15: dup
+      16: invokespecial #735                // Method java/util/ArrayList."<init>":()V
+      19: putstatic     #495                // Field contextoActualizadoListeners:Ljava/util/List;
+      22: new           #733                // class java/util/ArrayList
+      25: dup
+      26: invokespecial #735                // Method java/util/ArrayList."<init>":()V
+      29: putstatic     #541                // Field contextoCerradoListeners:Ljava/util/List;
+      32: return
+}

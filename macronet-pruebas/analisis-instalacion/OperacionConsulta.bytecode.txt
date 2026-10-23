@@ -1,0 +1,787 @@
+Compiled from "ConsultaGenerica.java"
+public class com.macnt.consulta.ConsultaGenerica$OperacionConsulta extends com.macropro.util.OperacionAsincrona {
+  private com.macnt.app.dto.GenConfiguracionTablaDTO genConfTabla;
+
+  final com.macnt.consulta.ConsultaGenerica this$0;
+
+  public com.macnt.consulta.ConsultaGenerica$OperacionConsulta(com.macnt.consulta.ConsultaGenerica);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+       5: aload_0
+       6: invokespecial #7                  // Method com/macropro/util/OperacionAsincrona."<init>":()V
+       9: aload_0
+      10: aconst_null
+      11: putfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+      14: return
+
+  protected void onIniciando();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+       4: getfield      #17                 // Field com/macnt/consulta/ConsultaGenerica.barraEstado:Lcom/macnt/v2/app/componentes/JBarraEstado;
+       7: aload_0
+       8: ldc           #23                 // String Ejecutando consulta...
+      10: invokevirtual #25                 // Method com/macnt/v2/app/componentes/JBarraEstado.registrar:(Lcom/macropro/util/OperacionAsincrona;Ljava/lang/String;)V
+      13: aload_0
+      14: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      17: getfield      #31                 // Field com/macnt/consulta/ConsultaGenerica.dataTableModel:Lcom/macnt/consulta/ModeloTablaConsulta;
+      20: invokevirtual #35                 // Method com/macnt/consulta/ModeloTablaConsulta.limpiar:()V
+      23: aload_0
+      24: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      27: iconst_0
+      28: invokevirtual #40                 // Method com/macnt/consulta/ConsultaGenerica.setBotonesHabilitados:(Z)V
+      31: aload_0
+      32: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      35: invokevirtual #44                 // Method com/macnt/consulta/ConsultaGenerica.onConsultaIniciada:()V
+      38: return
+
+  protected void onSegundoPlano() throws java.lang.Exception;
+    Code:
+       0: aconst_null
+       1: astore_1
+       2: aload_0
+       3: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+       6: getfield      #47                 // Field com/macnt/consulta/ConsultaGenerica.filtro:Lcom/macnt/consulta/FiltroConsultaGenerica;
+       9: ifnull        25
+      12: aload_0
+      13: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      16: getfield      #47                 // Field com/macnt/consulta/ConsultaGenerica.filtro:Lcom/macnt/consulta/FiltroConsultaGenerica;
+      19: invokeinterface #51,  1           // InterfaceMethod com/macnt/consulta/FiltroConsultaGenerica.getParametros:()Ljava/util/Map;
+      24: astore_1
+      25: aload_1
+      26: ifnonnull     37
+      29: new           #57                 // class java/util/HashMap
+      32: dup
+      33: invokespecial #59                 // Method java/util/HashMap."<init>":()V
+      36: astore_1
+      37: aload_0
+      38: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      41: aload_0
+      42: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      45: aload_1
+      46: invokevirtual #60                 // Method com/macnt/consulta/ConsultaGenerica.obtenerDatos:(Ljava/util/Map;)Lcom/macnt/dto/ResultadoConsultaDTO;
+      49: putfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+      52: aload_0
+      53: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      56: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+      59: getfield      #68                 // Field com/macnt/dto/ResultadoConsultaDTO.valores:Ljava/util/List;
+      62: ifnull        83
+      65: aload_0
+      66: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      69: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+      72: getfield      #68                 // Field com/macnt/dto/ResultadoConsultaDTO.valores:Ljava/util/List;
+      75: invokeinterface #74,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+      80: ifeq          93
+      83: new           #80                 // class java/lang/IllegalStateException
+      86: dup
+      87: ldc           #82                 // String No hay datos
+      89: invokespecial #84                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      92: athrow
+      93: aload_0
+      94: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      97: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     100: getfield      #87                 // Field com/macnt/dto/ResultadoConsultaDTO.clases_java:[Ljava/lang/Class;
+     103: ifnull        120
+     106: aload_0
+     107: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     110: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     113: getfield      #87                 // Field com/macnt/dto/ResultadoConsultaDTO.clases_java:[Ljava/lang/Class;
+     116: arraylength
+     117: ifne          130
+     120: new           #80                 // class java/lang/IllegalStateException
+     123: dup
+     124: ldc           #91                 // String No se indicaron los tipos de dato de las columnas
+     126: invokespecial #84                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     129: athrow
+     130: aload_0
+     131: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     134: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     137: getfield      #87                 // Field com/macnt/dto/ResultadoConsultaDTO.clases_java:[Ljava/lang/Class;
+     140: arraylength
+     141: aload_0
+     142: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     145: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     148: getfield      #93                 // Field com/macnt/dto/ResultadoConsultaDTO.encabezados:[Ljava/lang/String;
+     151: arraylength
+     152: if_icmpeq     208
+     155: ldc           #97                 // String La informacion de los tipos de datos de las columnas no coincide con la cantidad de columnas [%s]:[%s]
+     157: iconst_2
+     158: anewarray     #99                 // class java/lang/Object
+     161: dup
+     162: iconst_0
+     163: aload_0
+     164: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     167: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     170: getfield      #87                 // Field com/macnt/dto/ResultadoConsultaDTO.clases_java:[Ljava/lang/Class;
+     173: arraylength
+     174: invokestatic  #101                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     177: aastore
+     178: dup
+     179: iconst_1
+     180: aload_0
+     181: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     184: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     187: getfield      #93                 // Field com/macnt/dto/ResultadoConsultaDTO.encabezados:[Ljava/lang/String;
+     190: arraylength
+     191: invokestatic  #101                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     194: aastore
+     195: invokestatic  #107                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     198: astore_2
+     199: new           #80                 // class java/lang/IllegalStateException
+     202: dup
+     203: aload_2
+     204: invokespecial #84                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     207: athrow
+     208: aload_0
+     209: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     212: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     215: invokevirtual #113                // Method com/macnt/dto/ResultadoConsultaDTO.convertirValores:()V
+     218: aload_0
+     219: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     222: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     225: getfield      #68                 // Field com/macnt/dto/ResultadoConsultaDTO.valores:Ljava/util/List;
+     228: invokeinterface #116,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     233: astore_2
+     234: aload_2
+     235: invokeinterface #120,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     240: ifeq          313
+     243: aload_2
+     244: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     249: checkcast     #129                // class "[Ljava/lang/Object;"
+     252: astore_3
+     253: iconst_0
+     254: istore        4
+     256: iload         4
+     258: aload_3
+     259: arraylength
+     260: if_icmpge     310
+     263: aload_3
+     264: iload         4
+     266: aaload
+     267: astore        5
+     269: aload         5
+     271: ifnull        304
+     274: aload         5
+     276: instanceof    #131                // class java/util/Date
+     279: ifeq          304
+     282: aload_0
+     283: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     286: getfield      #133                // Field com/macnt/consulta/ConsultaGenerica.formatearFechaSinHora:Z
+     289: ifeq          304
+     292: aload_3
+     293: iload         4
+     295: aload         5
+     297: checkcast     #131                // class java/util/Date
+     300: invokestatic  #137                // Method com/macnt/v2/app/utileria/Utilerias.getDateInicioDia:(Ljava/util/Date;)Ljava/util/Date;
+     303: aastore
+     304: iinc          4, 1
+     307: goto          256
+     310: goto          234
+     313: aload_0
+     314: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     317: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     320: invokevirtual #143                // Method com/macnt/dto/ResultadoConsultaDTO.convertirFechas:()V
+     323: aload_0
+     324: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     327: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     330: getfield      #68                 // Field com/macnt/dto/ResultadoConsultaDTO.valores:Ljava/util/List;
+     333: ifnull        383
+     336: aload_0
+     337: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     340: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     343: getfield      #68                 // Field com/macnt/dto/ResultadoConsultaDTO.valores:Ljava/util/List;
+     346: invokeinterface #74,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+     351: ifne          383
+     354: aload_0
+     355: aload_0
+     356: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     359: invokevirtual #146                // Method com/macnt/consulta/ConsultaGenerica.consultarGenConfiguracionTabla:()Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     362: putfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     365: aload_0
+     366: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     369: ifnull        383
+     372: aload_0
+     373: aload_0
+     374: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     377: getfield      #150                // Field com/macnt/app/dto/GenConfiguracionTablaDTO.lst_gen_configuracion_campo_tabla:Ljava/util/List;
+     380: invokevirtual #155                // Method sanitizarConfiguracion:(Ljava/util/List;)V
+     383: aload_0
+     384: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     387: aload_0
+     388: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     391: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     394: invokevirtual #159                // Method com/macnt/consulta/ConsultaGenerica.onResultadoObtenido:(Lcom/macnt/dto/ResultadoConsultaDTO;)V
+     397: aload_0
+     398: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     401: getfield      #163                // Field com/macnt/consulta/ConsultaGenerica.valoresTablaSuperior:Ljava/util/Map;
+     404: invokeinterface #167,  1          // InterfaceMethod java/util/Map.clear:()V
+     409: aload_0
+     410: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     413: aload_0
+     414: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     417: getfield      #163                // Field com/macnt/consulta/ConsultaGenerica.valoresTablaSuperior:Ljava/util/Map;
+     420: aload_0
+     421: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     424: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     427: invokevirtual #172                // Method com/macnt/consulta/ConsultaGenerica.agregarValoresTablaSuperior:(Ljava/util/Map;Lcom/macnt/dto/ResultadoConsultaDTO;)V
+     430: aload_0
+     431: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     434: getfield      #176                // Field com/macnt/consulta/ConsultaGenerica.valoresTablaInferior:Ljava/util/Map;
+     437: invokeinterface #167,  1          // InterfaceMethod java/util/Map.clear:()V
+     442: aload_0
+     443: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     446: aload_0
+     447: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     450: getfield      #176                // Field com/macnt/consulta/ConsultaGenerica.valoresTablaInferior:Ljava/util/Map;
+     453: aload_0
+     454: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     457: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     460: invokevirtual #179                // Method com/macnt/consulta/ConsultaGenerica.agregarValoresTablaInferior:(Ljava/util/Map;Lcom/macnt/dto/ResultadoConsultaDTO;)V
+     463: return
+
+  protected void onExito();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+       4: invokevirtual #182                // Method com/macnt/consulta/ConsultaGenerica.limpiarFiltrosInternos:()V
+       7: aload_0
+       8: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      11: aload_0
+      12: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      15: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+      18: invokevirtual #189                // Method com/macnt/consulta/ConsultaGenerica.setOperacionExtraTabla:(Lcom/macropro/grid/JQueryTable;)V
+      21: aload_0
+      22: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      25: getfield      #31                 // Field com/macnt/consulta/ConsultaGenerica.dataTableModel:Lcom/macnt/consulta/ModeloTablaConsulta;
+      28: new           #193                // class java/util/ArrayList
+      31: dup
+      32: aload_0
+      33: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      36: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+      39: getfield      #68                 // Field com/macnt/dto/ResultadoConsultaDTO.valores:Ljava/util/List;
+      42: invokespecial #195                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      45: aload_0
+      46: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      49: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+      52: getfield      #93                 // Field com/macnt/dto/ResultadoConsultaDTO.encabezados:[Ljava/lang/String;
+      55: aload_0
+      56: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      59: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+      62: getfield      #87                 // Field com/macnt/dto/ResultadoConsultaDTO.clases_java:[Ljava/lang/Class;
+      65: invokevirtual #198                // Method com/macnt/consulta/ModeloTablaConsulta.setData:(Ljava/util/ArrayList;[Ljava/lang/String;[Ljava/lang/Class;)V
+      68: aload_0
+      69: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+      72: ifnull        92
+      75: aload_0
+      76: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      79: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+      82: aload_0
+      83: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+      86: getfield      #202                // Field com/macnt/app/dto/GenConfiguracionTablaDTO.imprimir_filtro:Ljava/lang/Boolean;
+      89: invokevirtual #206                // Method com/macropro/grid/JQueryTable.setMostrarFiltros:(Ljava/lang/Boolean;)V
+      92: aload_0
+      93: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      96: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+      99: invokestatic  #212                // Method com/jidesoft/grid/TableColumnChooser.hasHiddenColumns:(Ljavax/swing/JTable;)Z
+     102: ifeq          115
+     105: aload_0
+     106: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     109: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+     112: invokestatic  #218                // Method com/jidesoft/grid/TableColumnChooser.showAllColumns:(Ljavax/swing/JTable;)V
+     115: aload_0
+     116: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     119: aload_0
+     120: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     123: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+     126: invokevirtual #222                // Method com/macnt/consulta/ConsultaGenerica.personalizarTabla:(Lcom/macropro/grid/JQueryTable;)V
+     129: aload_0
+     130: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     133: invokevirtual #225                // Method com/macnt/consulta/ConsultaGenerica.agrupar:()V
+     136: aload_0
+     137: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     140: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+     143: invokevirtual #228                // Method com/macropro/grid/JQueryTable.collapseAll:()V
+     146: aload_0
+     147: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     150: getfield      #231                // Field com/macnt/consulta/ConsultaGenerica.scroll:Lcom/jidesoft/swing/JideScrollPane;
+     153: iconst_1
+     154: invokevirtual #235                // Method com/jidesoft/swing/JideScrollPane.setVisible:(Z)V
+     157: aload_0
+     158: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     161: invokevirtual #240                // Method com/macnt/consulta/ConsultaGenerica.getFilterableTableModel:()Lcom/jidesoft/grid/IFilterableTableModel;
+     164: invokeinterface #244,  1          // InterfaceMethod com/jidesoft/grid/IFilterableTableModel.refresh:()V
+     169: aload_0
+     170: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     173: getfield      #249                // Field com/macnt/consulta/ConsultaGenerica.columnasAgrupado:[Ljava/lang/String;
+     176: ifnull        183
+     179: iconst_1
+     180: goto          184
+     183: iconst_0
+     184: istore_1
+     185: aload_0
+     186: aload_0
+     187: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     190: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+     193: aload_0
+     194: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     197: iload_1
+     198: invokevirtual #252                // Method ocultarColumnas:(Lcom/macropro/grid/JQueryTable;Lcom/macnt/app/dto/GenConfiguracionTablaDTO;Z)V
+     201: aload_0
+     202: iload_1
+     203: invokevirtual #256                // Method configurarColumnasNoSeleccionables:(Z)V
+     206: aload_0
+     207: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     210: ifnull        248
+     213: aload_0
+     214: aload_0
+     215: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     218: getfield      #150                // Field com/macnt/app/dto/GenConfiguracionTablaDTO.lst_gen_configuracion_campo_tabla:Ljava/util/List;
+     221: aload_0
+     222: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     225: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+     228: invokevirtual #259                // Method reordenarColumnas:(Ljava/util/List;Lcom/macropro/grid/JQueryTable;)V
+     231: aload_0
+     232: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     235: aload_0
+     236: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     239: getfield      #150                // Field com/macnt/app/dto/GenConfiguracionTablaDTO.lst_gen_configuracion_campo_tabla:Ljava/util/List;
+     242: invokevirtual #263                // Method com/macnt/consulta/ConsultaGenerica.redimensionarColumnas:(Ljava/util/List;)V
+     245: goto          255
+     248: aload_0
+     249: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     252: invokevirtual #266                // Method com/macnt/consulta/ConsultaGenerica.redimensionarColumnas:()V
+     255: aload_0
+     256: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     259: aload_0
+     260: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     263: invokevirtual #268                // Method com/macnt/consulta/ConsultaGenerica.aplicarConfiguracionVisual:(Lcom/macnt/app/dto/GenConfiguracionTablaDTO;)V
+     266: aload_0
+     267: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     270: aload_0
+     271: getfield      #13                 // Field genConfTabla:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     274: putfield      #272                // Field com/macnt/consulta/ConsultaGenerica.configuracionEnCache:Lcom/macnt/app/dto/GenConfiguracionTablaDTO;
+     277: aload_0
+     278: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     281: getfield      #275                // Field com/macnt/consulta/ConsultaGenerica.buttonRowMargin:Lcom/macropro/margin/ButtonRowMargin;
+     284: ifnull        307
+     287: aload_0
+     288: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     291: getfield      #279                // Field com/macnt/consulta/ConsultaGenerica.marginArea:Lcom/jidesoft/margin/MarginArea;
+     294: invokevirtual #283                // Method com/jidesoft/margin/MarginArea.revalidate:()V
+     297: aload_0
+     298: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     301: getfield      #279                // Field com/macnt/consulta/ConsultaGenerica.marginArea:Lcom/jidesoft/margin/MarginArea;
+     304: invokevirtual #288                // Method com/jidesoft/margin/MarginArea.repaint:()V
+     307: aload_0
+     308: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     311: getfield      #291                // Field com/macnt/consulta/ConsultaGenerica.marginsPanel:Ljavax/swing/JPanel;
+     314: invokevirtual #295                // Method javax/swing/JPanel.revalidate:()V
+     317: aload_0
+     318: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     321: getfield      #291                // Field com/macnt/consulta/ConsultaGenerica.marginsPanel:Ljavax/swing/JPanel;
+     324: invokevirtual #298                // Method javax/swing/JPanel.repaint:()V
+     327: aload_0
+     328: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     331: iconst_0
+     332: invokevirtual #299                // Method com/macnt/consulta/ConsultaGenerica.establecerVisibilidadPanelFiltrosInline:(Z)V
+     335: aload_0
+     336: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     339: aload_0
+     340: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     343: getfield      #64                 // Field com/macnt/consulta/ConsultaGenerica.resultadoConsulta:Lcom/macnt/dto/ResultadoConsultaDTO;
+     346: invokevirtual #302                // Method com/macnt/consulta/ConsultaGenerica.onConsultaCompletada:(Lcom/macnt/dto/ResultadoConsultaDTO;)V
+     349: return
+
+  protected void onFallo(java.lang.Exception);
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+       4: getfield      #305                // Field com/macnt/consulta/ConsultaGenerica.lblTituloIzquierdo:Ljavax/swing/JLabel;
+       7: ldc_w         #309                // String
+      10: invokevirtual #311                // Method javax/swing/JLabel.setText:(Ljava/lang/String;)V
+      13: aload_0
+      14: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      17: getfield      #316                // Field com/macnt/consulta/ConsultaGenerica.lblTituloDerecho:Ljavax/swing/JLabel;
+      20: ldc_w         #309                // String
+      23: invokevirtual #311                // Method javax/swing/JLabel.setText:(Ljava/lang/String;)V
+      26: aload_0
+      27: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      30: getfield      #316                // Field com/macnt/consulta/ConsultaGenerica.lblTituloDerecho:Ljavax/swing/JLabel;
+      33: iconst_0
+      34: invokevirtual #319                // Method javax/swing/JLabel.setEnabled:(Z)V
+      37: aload_0
+      38: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      41: getfield      #31                 // Field com/macnt/consulta/ConsultaGenerica.dataTableModel:Lcom/macnt/consulta/ModeloTablaConsulta;
+      44: ifnull        57
+      47: aload_0
+      48: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      51: getfield      #31                 // Field com/macnt/consulta/ConsultaGenerica.dataTableModel:Lcom/macnt/consulta/ModeloTablaConsulta;
+      54: invokevirtual #35                 // Method com/macnt/consulta/ModeloTablaConsulta.limpiar:()V
+      57: aload_0
+      58: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      61: invokevirtual #322                // Method com/macnt/consulta/ConsultaGenerica.limpiadoExtra:()V
+      64: aload_1
+      65: invokevirtual #325                // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+      68: invokevirtual #331                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+      71: ldc_w         #334                // String no hay datos
+      74: invokevirtual #336                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      77: ifeq          93
+      80: aload_0
+      81: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      84: ldc_w         #340                // String No hay datos. Pruebe cambiando los filtros.
+      87: invokevirtual #342                // Method com/macnt/consulta/ConsultaGenerica.mensajeInformativo:(Ljava/lang/String;)V
+      90: goto          101
+      93: aload_0
+      94: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      97: aload_1
+      98: invokevirtual #345                // Method com/macnt/consulta/ConsultaGenerica.mostrarError:(Ljava/lang/Exception;)V
+     101: return
+
+  protected void onFinalizada();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+       4: invokevirtual #349                // Method com/macnt/consulta/ConsultaGenerica.onConsultaFinalizada:()V
+       7: aload_0
+       8: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      11: iconst_1
+      12: invokevirtual #40                 // Method com/macnt/consulta/ConsultaGenerica.setBotonesHabilitados:(Z)V
+      15: aload_0
+      16: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      19: getfield      #352                // Field com/macnt/consulta/ConsultaGenerica.btnFiltrar:Lcom/macropro/swing/JActionButton;
+      22: aload_0
+      23: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      26: invokevirtual #356                // Method com/macnt/consulta/ConsultaGenerica.utilizarBtnFiltrar:()Z
+      29: invokevirtual #359                // Method com/macropro/swing/JActionButton.setEnabled:(Z)V
+      32: aload_0
+      33: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      36: getfield      #352                // Field com/macnt/consulta/ConsultaGenerica.btnFiltrar:Lcom/macropro/swing/JActionButton;
+      39: aload_0
+      40: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      43: invokevirtual #356                // Method com/macnt/consulta/ConsultaGenerica.utilizarBtnFiltrar:()Z
+      46: invokevirtual #362                // Method com/macropro/swing/JActionButton.setVisible:(Z)V
+      49: aload_0
+      50: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      53: getfield      #363                // Field com/macnt/consulta/ConsultaGenerica.checkboxRowMargin:Lcom/macropro/margin/CheckboxRowMargin;
+      56: ifnull        69
+      59: aload_0
+      60: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      63: getfield      #363                // Field com/macnt/consulta/ConsultaGenerica.checkboxRowMargin:Lcom/macropro/margin/CheckboxRowMargin;
+      66: invokevirtual #367                // Method com/macropro/margin/CheckboxRowMargin.clear:()V
+      69: return
+
+  private void ocultarColumnas(com.macropro.grid.JQueryTable, com.macnt.app.dto.GenConfiguracionTablaDTO, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+       4: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+       7: invokestatic  #212                // Method com/jidesoft/grid/TableColumnChooser.hasHiddenColumns:(Ljavax/swing/JTable;)Z
+      10: ifeq          23
+      13: aload_0
+      14: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      17: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+      20: invokestatic  #218                // Method com/jidesoft/grid/TableColumnChooser.showAllColumns:(Ljavax/swing/JTable;)V
+      23: aload_2
+      24: ifnull        40
+      27: aload_0
+      28: aload_2
+      29: getfield      #150                // Field com/macnt/app/dto/GenConfiguracionTablaDTO.lst_gen_configuracion_campo_tabla:Ljava/util/List;
+      32: invokevirtual #370                // Method getNombresCamposConfigurados:(Ljava/util/List;)Ljava/util/List;
+      35: astore        4
+      37: goto          49
+      40: new           #193                // class java/util/ArrayList
+      43: dup
+      44: invokespecial #374                // Method java/util/ArrayList."<init>":()V
+      47: astore        4
+      49: new           #375                // class java/util/HashSet
+      52: dup
+      53: aload_0
+      54: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      57: getfield      #377                // Field com/macnt/consulta/ConsultaGenerica.columnasOcultasPorDefault:[Ljava/lang/String;
+      60: invokestatic  #380                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      63: invokespecial #386                // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+      66: astore        5
+      68: aload         5
+      70: aload         4
+      72: invokedynamic #387,  0            // InvokeDynamic #0:test:(Ljava/util/List;)Ljava/util/function/Predicate;
+      77: invokeinterface #391,  2          // InterfaceMethod java/util/Set.removeIf:(Ljava/util/function/Predicate;)Z
+      82: pop
+      83: iload_3
+      84: ifeq          98
+      87: aload         5
+      89: ldc_w         #397                // String #
+      92: invokeinterface #399,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      97: pop
+      98: new           #193                // class java/util/ArrayList
+     101: dup
+     102: invokespecial #374                // Method java/util/ArrayList."<init>":()V
+     105: astore        6
+     107: iconst_0
+     108: istore        7
+     110: iload         7
+     112: aload_1
+     113: invokevirtual #403                // Method com/macropro/grid/JQueryTable.getColumnModel:()Ljavax/swing/table/TableColumnModel;
+     116: invokeinterface #407,  1          // InterfaceMethod javax/swing/table/TableColumnModel.getColumnCount:()I
+     121: if_icmpge     285
+     124: aload_1
+     125: invokevirtual #403                // Method com/macropro/grid/JQueryTable.getColumnModel:()Ljavax/swing/table/TableColumnModel;
+     128: iload         7
+     130: invokeinterface #413,  2          // InterfaceMethod javax/swing/table/TableColumnModel.getColumn:(I)Ljavax/swing/table/TableColumn;
+     135: astore        8
+     137: aload         8
+     139: invokevirtual #417                // Method javax/swing/table/TableColumn.getIdentifier:()Ljava/lang/Object;
+     142: checkcast     #108                // class java/lang/String
+     145: astore        9
+     147: aload         8
+     149: invokevirtual #422                // Method javax/swing/table/TableColumn.getHeaderValue:()Ljava/lang/Object;
+     152: checkcast     #108                // class java/lang/String
+     155: astore        10
+     157: aload         8
+     159: invokevirtual #425                // Method javax/swing/table/TableColumn.getModelIndex:()I
+     162: invokestatic  #101                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     165: astore        11
+     167: aload         4
+     169: invokeinterface #74,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+     174: ifne          223
+     177: aload         4
+     179: aload         9
+     181: invokeinterface #428,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+     186: ifne          201
+     189: aload         4
+     191: aload         10
+     193: invokeinterface #428,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+     198: ifeq          205
+     201: iconst_1
+     202: goto          206
+     205: iconst_0
+     206: istore        12
+     208: iload         12
+     210: ifne          223
+     213: aload         6
+     215: aload         11
+     217: invokeinterface #430,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     222: pop
+     223: aload         5
+     225: invokeinterface #431,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+     230: ifne          279
+     233: aload         5
+     235: aload         9
+     237: invokeinterface #432,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     242: ifne          257
+     245: aload         5
+     247: aload         10
+     249: invokeinterface #432,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     254: ifeq          261
+     257: iconst_1
+     258: goto          262
+     261: iconst_0
+     262: istore        12
+     264: iload         12
+     266: ifeq          279
+     269: aload         6
+     271: aload         11
+     273: invokeinterface #430,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     278: pop
+     279: iinc          7, 1
+     282: goto          110
+     285: aload_1
+     286: aload         6
+     288: invokeinterface #433,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     293: invokedynamic #437,  0            // InvokeDynamic #1:applyAsInt:()Ljava/util/function/ToIntFunction;
+     298: invokeinterface #441,  2          // InterfaceMethod java/util/stream/Stream.mapToInt:(Ljava/util/function/ToIntFunction;)Ljava/util/stream/IntStream;
+     303: invokeinterface #447,  1          // InterfaceMethod java/util/stream/IntStream.toArray:()[I
+     308: invokestatic  #453                // Method com/jidesoft/grid/TableColumnChooser.hideColumns:(Ljavax/swing/JTable;[I)V
+     311: return
+
+  private void configurarColumnasNoSeleccionables(boolean);
+    Code:
+       0: new           #193                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #374                // Method java/util/ArrayList."<init>":()V
+       7: astore_2
+       8: iconst_0
+       9: istore_3
+      10: iload_3
+      11: aload_0
+      12: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      15: getfield      #457                // Field com/macnt/consulta/ConsultaGenerica.columnasNoSeleccionables:[Ljava/lang/String;
+      18: arraylength
+      19: if_icmpge     58
+      22: aload_0
+      23: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      26: aload_0
+      27: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      30: getfield      #457                // Field com/macnt/consulta/ConsultaGenerica.columnasNoSeleccionables:[Ljava/lang/String;
+      33: iload_3
+      34: aaload
+      35: invokevirtual #460                // Method com/macnt/consulta/ConsultaGenerica.getInternalColumnIndex:(Ljava/lang/String;)I
+      38: istore        4
+      40: aload_2
+      41: iload         4
+      43: invokestatic  #101                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      46: invokeinterface #430,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      51: pop
+      52: iinc          3, 1
+      55: goto          10
+      58: iload_1
+      59: ifeq          84
+      62: aload_0
+      63: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      66: ldc_w         #397                // String #
+      69: invokevirtual #460                // Method com/macnt/consulta/ConsultaGenerica.getInternalColumnIndex:(Ljava/lang/String;)I
+      72: istore_3
+      73: aload_2
+      74: iload_3
+      75: invokestatic  #101                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      78: invokeinterface #430,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      83: pop
+      84: aload_2
+      85: invokeinterface #433,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+      90: invokedynamic #437,  0            // InvokeDynamic #1:applyAsInt:()Ljava/util/function/ToIntFunction;
+      95: invokeinterface #441,  2          // InterfaceMethod java/util/stream/Stream.mapToInt:(Ljava/util/function/ToIntFunction;)Ljava/util/stream/IntStream;
+     100: invokeinterface #447,  1          // InterfaceMethod java/util/stream/IntStream.toArray:()[I
+     105: astore_3
+     106: aload_0
+     107: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     110: getfield      #185                // Field com/macnt/consulta/ConsultaGenerica.tblPrincipal:Lcom/macropro/grid/JQueryTable;
+     113: aload_3
+     114: invokevirtual #464                // Method com/macropro/grid/JQueryTable.setUnpickableColumns:([I)V
+     117: return
+
+  private void reordenarColumnas(java.util.List<com.macnt.app.dto.GenConfiguracionCampoTablaDTO>, com.macropro.grid.JQueryTable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #370                // Method getNombresCamposConfigurados:(Ljava/util/List;)Ljava/util/List;
+       5: astore_3
+       6: iconst_0
+       7: istore        4
+       9: aload_3
+      10: invokeinterface #116,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      15: astore        5
+      17: aload         5
+      19: invokeinterface #120,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      24: ifeq          123
+      27: aload         5
+      29: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      34: checkcast     #108                // class java/lang/String
+      37: astore        6
+      39: aload_0
+      40: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      43: aload_2
+      44: invokevirtual #403                // Method com/macropro/grid/JQueryTable.getColumnModel:()Ljavax/swing/table/TableColumnModel;
+      47: aload         6
+      49: invokevirtual #468                // Method com/macnt/consulta/ConsultaGenerica.encontrarColumnaByNombre:(Ljavax/swing/table/TableColumnModel;Ljava/lang/String;)Ljava/util/Optional;
+      52: aconst_null
+      53: invokevirtual #472                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      56: checkcast     #418                // class javax/swing/table/TableColumn
+      59: astore        7
+      61: aload         7
+      63: ifnull        101
+      66: aload_2
+      67: invokevirtual #403                // Method com/macropro/grid/JQueryTable.getColumnModel:()Ljavax/swing/table/TableColumnModel;
+      70: aload         7
+      72: invokevirtual #417                // Method javax/swing/table/TableColumn.getIdentifier:()Ljava/lang/Object;
+      75: invokeinterface #478,  2          // InterfaceMethod javax/swing/table/TableColumnModel.getColumnIndex:(Ljava/lang/Object;)I
+      80: istore        8
+      82: aload_2
+      83: invokevirtual #403                // Method com/macropro/grid/JQueryTable.getColumnModel:()Ljavax/swing/table/TableColumnModel;
+      86: iload         8
+      88: iload         4
+      90: invokeinterface #482,  3          // InterfaceMethod javax/swing/table/TableColumnModel.moveColumn:(II)V
+      95: iinc          4, 1
+      98: goto          120
+     101: aload_0
+     102: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+     105: invokestatic  #486                // Method com/macnt/consulta/ConsultaGenerica.access$100:(Lcom/macnt/consulta/ConsultaGenerica;)Lorg/slf4j/Logger;
+     108: aload         6
+     110: invokedynamic #490,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     115: invokeinterface #494,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+     120: goto          17
+     123: return
+
+  private void sanitizarConfiguracion(java.util.List<com.macnt.app.dto.GenConfiguracionCampoTablaDTO>);
+    Code:
+       0: new           #193                // class java/util/ArrayList
+       3: dup
+       4: aload_0
+       5: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+       8: getfield      #457                // Field com/macnt/consulta/ConsultaGenerica.columnasNoSeleccionables:[Ljava/lang/String;
+      11: invokestatic  #380                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      14: invokespecial #195                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      17: astore_2
+      18: aload_2
+      19: aload_0
+      20: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      23: getfield      #499                // Field com/macnt/consulta/ConsultaGenerica.columnasNoConfigurables:[Ljava/lang/String;
+      26: invokestatic  #380                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      29: invokeinterface #502,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+      34: pop
+      35: aload_1
+      36: aload_0
+      37: aload_2
+      38: invokedynamic #506,  0            // InvokeDynamic #3:test:(Lcom/macnt/consulta/ConsultaGenerica$OperacionConsulta;Ljava/util/List;)Ljava/util/function/Predicate;
+      43: invokeinterface #509,  2          // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+      48: pop
+      49: return
+
+  private java.util.List<java.lang.String> getNombresCamposConfigurados(java.util.List<com.macnt.app.dto.GenConfiguracionCampoTablaDTO>);
+    Code:
+       0: new           #193                // class java/util/ArrayList
+       3: dup
+       4: aload_1
+       5: invokespecial #195                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+       8: astore_2
+       9: aload_2
+      10: invokedynamic #510,  0            // InvokeDynamic #4:compare:()Ljava/util/Comparator;
+      15: invokestatic  #514                // Method java/util/Collections.sort:(Ljava/util/List;Ljava/util/Comparator;)V
+      18: aload_2
+      19: invokevirtual #520                // Method java/util/ArrayList.stream:()Ljava/util/stream/Stream;
+      22: invokedynamic #521,  0            // InvokeDynamic #5:apply:()Ljava/util/function/Function;
+      27: invokeinterface #525,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      32: invokeinterface #529,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+      37: areturn
+
+  private static java.lang.String lambda$getNombresCamposConfigurados$3(com.macnt.app.dto.GenConfiguracionCampoTablaDTO);
+    Code:
+       0: aload_0
+       1: getfield      #533                // Field com/macnt/app/dto/GenConfiguracionCampoTablaDTO.titulo:Ljava/lang/String;
+       4: areturn
+
+  private static int lambda$getNombresCamposConfigurados$2(com.macnt.app.dto.GenConfiguracionCampoTablaDTO, com.macnt.app.dto.GenConfiguracionCampoTablaDTO);
+    Code:
+       0: aload_0
+       1: getfield      #539                // Field com/macnt/app/dto/GenConfiguracionCampoTablaDTO.posicion:Ljava/lang/Integer;
+       4: aload_1
+       5: getfield      #539                // Field com/macnt/app/dto/GenConfiguracionCampoTablaDTO.posicion:Ljava/lang/Integer;
+       8: invokevirtual #543                // Method java/lang/Integer.compareTo:(Ljava/lang/Integer;)I
+      11: ireturn
+
+  private boolean lambda$sanitizarConfiguracion$1(java.util.List, com.macnt.app.dto.GenConfiguracionCampoTablaDTO);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: getfield      #533                // Field com/macnt/app/dto/GenConfiguracionCampoTablaDTO.titulo:Ljava/lang/String;
+       5: invokeinterface #428,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+      10: istore_3
+      11: iload_3
+      12: ifeq          36
+      15: aload_0
+      16: getfield      #1                  // Field this$0:Lcom/macnt/consulta/ConsultaGenerica;
+      19: invokestatic  #547                // Method com/macnt/consulta/ConsultaGenerica.access$200:(Lcom/macnt/consulta/ConsultaGenerica;)Lorg/slf4j/Logger;
+      22: aload_2
+      23: getfield      #533                // Field com/macnt/app/dto/GenConfiguracionCampoTablaDTO.titulo:Ljava/lang/String;
+      26: invokedynamic #550,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      31: invokeinterface #551,  2          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      36: iload_3
+      37: ireturn
+
+  private static boolean lambda$ocultarColumnas$0(java.util.List, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #428,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+       7: ireturn
+}

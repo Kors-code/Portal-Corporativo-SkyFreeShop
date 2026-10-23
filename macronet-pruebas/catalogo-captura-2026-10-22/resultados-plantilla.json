@@ -1,0 +1,38 @@
+[
+  {
+    "method": "POST",
+    "path": "/login",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 66,
+    "keys": [
+      "mensaje",
+      "estatus",
+      "ruta"
+    ],
+    "message": {
+      "mensaje": "Autenticado con éxito",
+      "estatus": 200
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/reportes/plantillas/411",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 236,
+    "keys": [
+      "id",
+      "codigo",
+      "nombre",
+      "tipo",
+      "modulo",
+      "acceso_general",
+      "impresion_paralela",
+      "permitir_imprimir_pdf",
+      "numero_registros_por_pagina",
+      "activo"
+    ],
+    "message": {}
+  }
+]

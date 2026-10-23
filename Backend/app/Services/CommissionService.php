@@ -78,6 +78,23 @@ class CommissionService
         return $this->processBudget($budget);
     }
 
+    /** Consulta provisional: limita ventas y conserva metas/turnos del presupuesto. */
+    public function previewForBudgetRange(int $budgetId, string $startDate, string $endDate, ?array $onlyUserIds = null): array
+    {
+        $budget = $this->budgetDB()->table('budgets')->where('id', $budgetId)->first();
+        if (!$budget) {
+            throw new \InvalidArgumentException('Presupuesto no encontrado.');
+        }
+
+        $start = max(Carbon::parse($startDate)->toDateString(), Carbon::parse($budget->start_date)->toDateString());
+        $end = min(Carbon::parse($endDate)->toDateString(), Carbon::parse($budget->end_date)->toDateString());
+        if ($start > $end || $onlyUserIds === []) {
+            return ['status' => 'ok', 'users' => []];
+        }
+
+        return $this->processBudgetForUsers($budget, $onlyUserIds, false, ['start' => $start, 'end' => $end]);
+    }
+
     /**
      * Procesamiento de un presupuesto (recibe stdClass desde budgetDB).
      */
@@ -96,10 +113,12 @@ class CommissionService
      * Nota clave: TODAS las consultas a tablas que viven en la BD de presupuestos
      * se hacen a través de $this->budgetDB() para evitar usar la conexión por defecto.
      */
-    protected function processBudgetForUsers($budget, ?array $onlyUserIds = null): array
+    protected function processBudgetForUsers($budget, ?array $onlyUserIds = null, bool $persist = true, ?array $salesRange = null): array
     {
         $budgetId = $budget->id ?? null;
-        Log::info('[COMMISSION] processBudgetForUsers', ['budget_id' => $budgetId, 'onlyUserIds' => $onlyUserIds]);
+        $salesStart = $salesRange['start'] ?? $budget->start_date;
+        $salesEnd = $salesRange['end'] ?? $budget->end_date;
+        if ($persist) Log::info('[COMMISSION] processBudgetForUsers', ['budget_id' => $budgetId, 'onlyUserIds' => $onlyUserIds]);
 
         // 1) total turns: prefer budget.total_turns; si no existe, calcular desde budget_user_turns; sino fallback
         $totalTurns = $budget->total_turns ?? $this->budgetDB()->table('budget_user_turns')->where('budget_id', $budgetId)->sum('assigned_turns');
@@ -120,11 +139,11 @@ class CommissionService
 
         // total USD and COP to determine provisional (respect budget_id if column exists)
         $totalUsdQuery = $this->budgetDB()->table('sales')
-            ->whereBetween('sale_date', [$budget->start_date, $budget->end_date])
+            ->whereBetween('sale_date', [$salesStart, $salesEnd])
             ->whereIn('sales.pdv', ['COLS1', 'COLS2']);
 
         $totalCopQuery = $this->budgetDB()->table('sales')
-            ->whereBetween('sale_date', [$budget->start_date, $budget->end_date])
+            ->whereBetween('sale_date', [$salesStart, $salesEnd])
             ->whereIn('sales.pdv', ['COLS1', 'COLS2']);
 
         if ($hasBudgetIdCol) {
@@ -138,7 +157,7 @@ class CommissionService
         $pct = ($commissionTargetAmount > 0) ? ($totalUsd / $commissionTargetAmount) * 100 : 0;
         $isProvisional = $pct < $this->MIN_PCT_TO_QUALIFY;
 
-        Log::info('[COMMISSION] Budget progress', [
+        if ($persist) Log::info('[COMMISSION] Budget progress', [
             'budget_id' => $budgetId,
             'total_sales_usd' => round($totalUsd, 2),
             'total_sales_cop' => round($totalCop, 2),
@@ -149,7 +168,7 @@ class CommissionService
 
         // Usar transacción en la conexión 'budget' (donde se guardan los agregados)
         $conn = $this->budgetDB();
-        $conn->beginTransaction();
+        if ($persist) $conn->beginTransaction();
 
         try {
             // ventas agregadas por seller + grupo (USD + COP)
@@ -163,7 +182,7 @@ class CommissionService
                     SUM(COALESCE(sales.amount_cop,0)) AS sales_cop
                 "))
                 ->leftJoin('products', 'sales.product_id', '=', 'products.id')
-                ->whereBetween('sales.sale_date', [$budget->start_date, $budget->end_date])
+                ->whereBetween('sales.sale_date', [$salesStart, $salesEnd])
                 ->whereIn('sales.pdv', ['COLS1', 'COLS2']);
 
             if ($hasBudgetIdCol) {
@@ -177,9 +196,9 @@ class CommissionService
             $salesByUserGroupRows = $salesByUserGroupQuery
                 ->groupBy(new Expression($caseFrag), 'sales.seller_id')
                 ->get();
-                
-                
-                Log::info('DEBUG SALES GROUPS RAW', 
+
+
+                if ($persist) Log::info('DEBUG SALES GROUPS RAW',
                     $salesByUserGroupRows->map(function ($r) {
                         return [
                             'seller_id' => $r->seller_id,
@@ -199,14 +218,14 @@ class CommissionService
                     'sales_usd' => (float)$r->sales_usd,
                     'sales_cop' => (float)$r->sales_cop
                 ];
-            Log::info('DEBUG NORMALIZED GROUP', [
+            if ($persist) Log::info('DEBUG NORMALIZED GROUP', [
     'seller_id' => $r->seller_id,
     'raw' => $r->classification,
     'normalized' => $grp
 ]);
             }
-            
-            
+
+
 
 
             // 2) categories + participation desde category_commissions según budget (en conexión 'budget')
@@ -227,7 +246,7 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
     ->get();
 
 
-                Log::info('DEBUG BUDGET CATEGORIES',
+                if ($persist) Log::info('DEBUG BUDGET CATEGORIES',
                     collect($categoriesWithParticipation)->map(function ($c) {
                         return [
                             'category_id' => $c->id,
@@ -264,7 +283,7 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
                 }
             }
 
-            Log::info('[COMMISSION] Category groups', ['budget_id' => $budgetId, 'categoryGroupMap' => $categoryGroupMap]);
+            if ($persist) Log::info('[COMMISSION] Category groups', ['budget_id' => $budgetId, 'categoryGroupMap' => $categoryGroupMap]);
 
             // Debug frag mapping
             $fragCategoryIds = [];
@@ -276,7 +295,7 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
                     $fragCategoryRaw[$c->id] = $c->classification_code;
                 }
             }
-            Log::info('[COMMISSION] Frag mapping debug', [
+            if ($persist) Log::info('[COMMISSION] Frag mapping debug', [
                 'budget_id' => $budgetId,
                 'frag_category_ids' => $fragCategoryIds,
                 'frag_category_raw_codes' => $fragCategoryRaw
@@ -322,7 +341,7 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
             }
 
             // DEBUG: log resumido para inspección rápida
-            Log::info('[COMMISSION] Debug snapshot', [
+            if ($persist) Log::info('[COMMISSION] Debug snapshot', [
                 'budget_id' => $budgetId,
                 'users_count' => count($userIds),
                 'sample_userIds' => array_slice(array_keys($userIds), 0, 6),
@@ -334,11 +353,12 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
             $allCategoryIds = collect($categoriesWithParticipation)->pluck('id')->all();
             if (empty($allCategoryIds) && empty($categoryGroupMap)) {
                 // si no hay categories en este budget, no hay nada que hacer
-                Log::warning('[COMMISSION] No categories found for budget', ['budget_id' => $budgetId]);
-                $conn->commit();
+                if ($persist) Log::warning('[COMMISSION] No categories found for budget', ['budget_id' => $budgetId]);
+                if ($persist) $conn->commit();
                 return [
                     'status' => 'ok',
                     'users_processed' => 0,
+                    ...(!$persist ? ['users' => []] : []),
                     'total_sales_usd' => round($totalUsd, 2),
                     'total_sales_cop' => round($totalCop, 2),
                     'pct' => round($pct, 2),
@@ -364,7 +384,7 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
                 $roleId = (int)$row->role_id;
                 $catId = (int)$row->category_id;
                 $group = $categoryIdToGroup[$catId] ?? null;
-            
+
                 if (!$group) continue;
 
 
@@ -390,7 +410,7 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
             }
 
             // DEBUG: verificación rápida de reglas
-            Log::info('[COMMISSION] Rules snapshot', [
+            if ($persist) Log::info('[COMMISSION] Rules snapshot', [
                 'budget_id' => $budgetId,
                 'categories_count' => count($allCategoryIds),
                 'category_commissions_count' => $categoryCommissions->count(),
@@ -399,10 +419,12 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
 
             // 6) compute and upsert (usar conexión 'budget' para upserts)
             $usersProcessed = [];
+            $calculatedUsers = [];
             foreach ($pctUserByGroup as $uid => $groups) {
                 $userTotalsSalesUsd = 0.0;
                 $userTotalsSalesCop = 0.0;
                 $userTotalsCommissionCop = 0.0;
+                $calculatedCategories = [];
 
                 $userModel = User::find($uid); // User en conexión app por defecto
                 $userRole = $this->resolveRoleModelForUserAtDate($userModel, $budget->end_date ?? $budget->end_date);
@@ -438,12 +460,12 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
                     }
 
                     if (!$rates) {
-                        Log::debug('[COMMISSION] no rates for role+group', ['budget_id' => $budgetId, 'user_id' => $uid, 'group' => $grp]);
+                        if ($persist) Log::debug('[COMMISSION] no rates for role+group', ['budget_id' => $budgetId, 'user_id' => $uid, 'group' => $grp]);
                         $appliedPct = 0.0;
                     } else {
                         $appliedPct = 0.0;
                         if (!is_null($pctUser) && $pctUser >= $this->MIN_PCT_TO_QUALIFY) {
-                            Log::info('DEBUG PCT USER', [
+                            if ($persist) Log::info('DEBUG PCT USER', [
     'user_id' => $uid,
     'group' => $grp,
     'sales_usd' => $salesUsd,
@@ -474,44 +496,69 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
                         }
                     }
 
-                    // upsert into budget_user_category_totals (connection 'budget')
-                    $this->budgetDB()->table('budget_user_category_totals')->updateOrInsert(
-                        [
-                            'budget_id' => $budgetId,
-                            'user_id' => $uid,
-                            'category_group' => $grp,
-                        ],
-                        [
+                    if ($persist) {
+                        // upsert into budget_user_category_totals (connection 'budget')
+                        $this->budgetDB()->table('budget_user_category_totals')->updateOrInsert(
+                            [
+                                'budget_id' => $budgetId,
+                                'user_id' => $uid,
+                                'category_group' => $grp,
+                            ],
+                            [
+                                'sales_usd' => $salesUsd,
+                                'sales_cop' => $salesCop,
+                                'commission_cop' => $commissionCop,
+                                'applied_pct' => $appliedPct,
+                                'updated_at' => now(),
+                            ]
+                        );
+                    } else {
+                        $trm = ($salesUsd > 0 && $salesCop > 0) ? $salesCop / $salesUsd : (($totalUsd > 0 && $totalCop > 0) ? $totalCop / $totalUsd : null);
+                        $calculatedCategories[$grp] = [
                             'sales_usd' => $salesUsd,
                             'sales_cop' => $salesCop,
+                            'category_budget_usd_for_user' => $entry['category_budget_for_user'],
+                            'pct_user' => $pctUser,
+                            'applied_pct' => (float) $appliedPct,
                             'commission_cop' => $commissionCop,
-                            'applied_pct' => $appliedPct,
-                            'updated_at' => now(),
-                        ]
-                    );
+                            'commission_usd' => $trm > 0 ? round($commissionCop / $trm, 2) : 0.0,
+                        ];
+                    }
 
                     $userTotalsSalesUsd += $salesUsd;
                     $userTotalsSalesCop += $salesCop;
                     $userTotalsCommissionCop += $commissionCop;
                 } // end groups for user
 
-                // upsert totals in budget_user_totals (connection 'budget')
-                $this->budgetDB()->table('budget_user_totals')->updateOrInsert(
-                    ['budget_id' => $budgetId, 'user_id' => $uid],
-                    [
+                if ($persist) {
+                    // upsert totals in budget_user_totals (connection 'budget')
+                    $this->budgetDB()->table('budget_user_totals')->updateOrInsert(
+                        ['budget_id' => $budgetId, 'user_id' => $uid],
+                        [
+                            'total_sales_usd' => $userTotalsSalesUsd,
+                            'total_sales_cop' => $userTotalsSalesCop,
+                            'total_commission_cop' => $userTotalsCommissionCop,
+                            'updated_at' => now(),
+                        ]
+                    );
+                } else {
+                    $assigned = $assignedTurnsByUser[$uid] ?? 0;
+                    $calculatedUsers[$uid] = [
+                        'target_usd' => $totalTurns > 0 ? round($commissionTargetAmount * ($assigned / $totalTurns), 2) : 0.0,
                         'total_sales_usd' => $userTotalsSalesUsd,
                         'total_sales_cop' => $userTotalsSalesCop,
-                        'total_commission_cop' => $userTotalsCommissionCop,
-                        'updated_at' => now(),
-                    ]
-                );
+                        'total_commission_cop' => round($userTotalsCommissionCop, 2),
+                        'total_commission_usd' => round(array_sum(array_column($calculatedCategories, 'commission_usd')), 2),
+                        'categories' => $calculatedCategories,
+                    ];
+                }
 
                 $usersProcessed[] = $uid;
             } // end users loop
 
-            $conn->commit();
+            if ($persist) $conn->commit();
 
-            Log::info('[COMMISSION] Finished processBudgetForUsers (aggregated mode)', [
+            if ($persist) Log::info('[COMMISSION] Finished processBudgetForUsers (aggregated mode)', [
                 'budget_id' => $budgetId,
                 'users_processed' => count($usersProcessed),
                 'pct' => round($pct,2),
@@ -521,14 +568,16 @@ $categoriesWithParticipation = $this->budgetDB()->table('categories as c')
             return [
                 'status' => 'ok',
                 'users_processed' => count($usersProcessed),
+                ...(!$persist ? ['users' => $calculatedUsers] : []),
                 'total_sales_usd' => round($totalUsd, 2),
                 'total_sales_cop' => round($totalCop, 2),
                 'pct' => round($pct, 2),
                 'is_provisional' => $isProvisional,
             ];
         } catch (\Throwable $e) {
-            $conn->rollBack();
-            Log::error('[COMMISSION] Fatal error', [
+            if (!$persist) throw $e;
+            if ($persist) $conn->rollBack();
+            if ($persist) Log::error('[COMMISSION] Fatal error', [
                 'budget_id' => $budgetId,
                 'message' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),

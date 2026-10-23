@@ -32,7 +32,6 @@ type NavContext = {
 const budgetNav: NavItem[] = [
   { label: "Presupuestos", to: "/budget", permissions: ["budget.admin.view"] },
   { label: "Ventas asesores", to: "/CommissionCardsPage", permissions: ["budget.commissions.view"] },
-  { label: "Cajeros", to: "/CashierAwards", permissions: ["budget.cashier.view"] },
   { label: "Categorias", to: "/commissions/categories", permissions: ["budget.commissions.manage"] },
   { label: "Configurar perfiles", to: "/commissions/profiles", permissions: ["budget.commissions.manage", "commission_profiles.manage"] },
   { label: "Comisionables", to: "/commissions/profile-earners", permissions: ["budget.commissions.view", "commission_profiles.view"] },
@@ -70,7 +69,7 @@ const peopleNav: NavItem[] = [
 
 const analyticsNav: NavItem[] = [
   { label: "Hub", to: "/visualizaciones", permissions: ["visualizations.view"] },
-  { label: "Cierre caja", to: "/visualizaciones/cierre-caja", permissions: ["visualizations.view"] },
+  { label: "Daily sales", to: "/visualizaciones/cierre-caja", permissions: ["visualizations.view"] },
   { label: "Ventas tiendas", to: "/visualizaciones/ventas-tiendas", permissions: ["visualizations.view"] },
   { label: "Ventas asesores", to: "/visualizaciones/ventas-asesores", permissions: ["visualizations.view"] },
   { label: "Inventario", to: "/visualizaciones/inventario", permissions: ["visualizations.view"] },

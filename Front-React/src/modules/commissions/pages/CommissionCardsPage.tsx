@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as XLSX from 'xlsx';
 import api from '../../../api/axios';
 import CommissionDetailModal from '../components/CommissionDetailModal';
+import CommissionDateRange, { formatCommissionDate } from '../components/CommissionDateRange';
 
 type TicketMetrics = {
   tickets_count: number;
@@ -55,6 +56,7 @@ export default function CommissionCardsPage() {
   const [categoriesSummaryGlobal, setCategoriesSummaryGlobal] = useState<CategoryRow[]>([]);
   const [rows, setRows] = useState<SellerRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const loadVersion = useRef(0);
   const [rectifyingRoles, setRectifyingRoles] = useState(false);
   const [generatingCommissions, setGeneratingCommissions] = useState(false);
   const [exportingCombined, setExportingCombined] = useState(false);
@@ -77,6 +79,11 @@ export default function CommissionCardsPage() {
   const [budgetFilter, setBudgetFilter] = useState<string>(''); // simple text filter for sidebar
   const [dateFrom, setDateFrom] = useState<string>('');
   const [dateTo, setDateTo] = useState<string>('');
+  const changeBudgetIds = (ids: number[] | ((previous: number[]) => number[])) => {
+    setDateFrom('');
+    setDateTo('');
+    setBudgetIds(ids);
+  };
 
   // Tickets summary global
   const [ticketsSummary, setTicketsSummary] = useState<any>(null);
@@ -102,7 +109,7 @@ export default function CommissionCardsPage() {
         const arr = Array.isArray(data) ? data : [];
         setBudgets(arr);
         if (arr.length > 0 && budgetIds.length === 0) {
-          setBudgetIds([arr[0].id]); // select first by default
+          changeBudgetIds([arr[0].id]); // select first by default
         }
       })
       .catch(err => {
@@ -115,10 +122,12 @@ export default function CommissionCardsPage() {
   // auto-load when budgetIds changes
   useEffect(() => {
     load();
+    return () => { loadVersion.current += 1; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [budgetIds, dateFrom, dateTo]);
 
   const load = async () => {
+    const requestVersion = ++loadVersion.current;
     setLoading(true);
     try {
       if (!budgetIds || budgetIds.length === 0) {
@@ -137,6 +146,7 @@ export default function CommissionCardsPage() {
       const q = buildBudgetParams(budgetIds);
       const url = `/commissions/by-seller?${q}`;
       const res = await api.get(url);
+      if (requestVersion !== loadVersion.current) return;
 
       if (res.data?.active) {
         const sellers = res.data.sellers ?? [];
@@ -155,6 +165,7 @@ export default function CommissionCardsPage() {
         setTurnsSummary(null);
       }
     } catch (e) {
+      if (requestVersion !== loadVersion.current) return;
       console.error('load commissions error', e);
       setRows([]);
       setBudgetProgress(null);
@@ -163,7 +174,7 @@ export default function CommissionCardsPage() {
       setTicketsSummary(null);
       setTurnsSummary(null);
     } finally {
-      setLoading(false);
+      if (requestVersion === loadVersion.current) setLoading(false);
     }
   };
 
@@ -391,10 +402,10 @@ export default function CommissionCardsPage() {
 
   // budget sidebar helpers
   const toggleBudget = (id: number) => {
-    setBudgetIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+    changeBudgetIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
   };
-  const selectAll = () => setBudgetIds(budgets.map(b => b.id));
-  const clearAll = () => setBudgetIds([]);
+  const selectAll = () => changeBudgetIds(budgets.map(b => b.id));
+  const clearAll = () => changeBudgetIds([]);
   const filteredBudgets = budgets.filter(b => {
     if (!budgetFilter) return true;
     const f = budgetFilter.toLowerCase();
@@ -425,36 +436,6 @@ export default function CommissionCardsPage() {
               />
             </div>
 
-            <div className="mb-3 grid grid-cols-2 gap-2">
-              <div>
-                <label className="block text-xs text-gray-500 mb-1">Desde</label>
-                <input
-                  type="date"
-                  value={dateFrom}
-                  onChange={e => setDateFrom(e.target.value)}
-                  className="w-full border rounded px-2 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs text-gray-500 mb-1">Hasta</label>
-                <input
-                  type="date"
-                  value={dateTo}
-                  onChange={e => setDateTo(e.target.value)}
-                  className="w-full border rounded px-2 py-2 text-sm"
-                />
-              </div>
-              {(dateFrom || dateTo) && (
-                <button
-                  type="button"
-                  onClick={() => { setDateFrom(''); setDateTo(''); }}
-                  className="col-span-2 text-xs px-2 py-1 bg-gray-100 rounded"
-                >
-                  Limpiar fechas
-                </button>
-              )}
-            </div>
-
             <div className="flex gap-2 mb-3">
               <button onClick={selectAll} className="flex-1 text-xs px-2 py-1 bg-indigo-600 text-white rounded">Todos</button>
               <button onClick={clearAll} className="flex-1 text-xs px-2 py-1 bg-gray-100 rounded">Ninguno</button>
@@ -474,7 +455,7 @@ export default function CommissionCardsPage() {
                     />
                     <div className="text-sm">
                       <div className="font-medium">{b.name}</div>
-                      <div className="text-xs text-gray-500">{b.start_date} → {b.end_date}</div>
+                      <div className="text-xs text-gray-500">{formatCommissionDate(String(b.start_date).slice(0, 10))} — {formatCommissionDate(String(b.end_date).slice(0, 10))}</div>
                     </div>
                   </label>
                 ))
@@ -516,7 +497,7 @@ export default function CommissionCardsPage() {
         </aside>
 
         {/* MAIN */}
-        <main className="flex-1">
+        <main className="min-w-0 flex-1">
           {/* Mobile compact header (shows select when sidebar is hidden) */}
           <div className="lg:hidden mb-4">
             <div className="flex items-center gap-2">
@@ -525,45 +506,15 @@ export default function CommissionCardsPage() {
                 value={budgetIds.map(String)}
                 onChange={(e) => {
                   const selected = Array.from(e.target.selectedOptions).map(o => Number(o.value));
-                  setBudgetIds(selected);
+                  changeBudgetIds(selected);
                 }}
                 className="w-full border rounded px-3 py-2 text-sm h-36"
               >
                 {budgets.map(b => (
-                  <option key={b.id} value={b.id}>{b.name} — {b.start_date} → {b.end_date}</option>
+                  <option key={b.id} value={b.id}>{b.name} — {formatCommissionDate(String(b.start_date).slice(0, 10))} — {formatCommissionDate(String(b.end_date).slice(0, 10))}</option>
                 ))}
               </select>
             </div>
-
-            <div className="grid grid-cols-2 gap-2 mt-2">
-              <div>
-                <label className="block text-xs text-gray-500 mb-1">Desde</label>
-                <input
-                  type="date"
-                  value={dateFrom}
-                  onChange={e => setDateFrom(e.target.value)}
-                  className="w-full border rounded px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs text-gray-500 mb-1">Hasta</label>
-                <input
-                  type="date"
-                  value={dateTo}
-                  onChange={e => setDateTo(e.target.value)}
-                  className="w-full border rounded px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
-            {(dateFrom || dateTo) && (
-              <button
-                type="button"
-                onClick={() => { setDateFrom(''); setDateTo(''); }}
-                className="mt-2 w-full text-xs px-2 py-1 bg-gray-100 rounded"
-              >
-                Limpiar fechas
-              </button>
-            )}
 
             <div className="flex flex-wrap gap-2 mt-2">
               <button onClick={load} className="flex-1 min-w-[8rem] px-3 py-2 bg-indigo-600 text-white rounded">Cargar</button>
@@ -597,6 +548,14 @@ export default function CommissionCardsPage() {
               </button>
             </div>
           </div>
+
+          <CommissionDateRange
+            from={dateFrom}
+            to={dateTo}
+            min={selectedBudgets.map(b => String(b.start_date).slice(0, 10)).sort()[0] || ''}
+            max={selectedBudgets.map(b => String(b.end_date).slice(0, 10)).sort().at(-1) || ''}
+            onApply={(from, to) => { setDateFrom(from); setDateTo(to); }}
+          />
 
           {/* STATS — horizontal scroll en móvil */}
           <div className="mb-4">

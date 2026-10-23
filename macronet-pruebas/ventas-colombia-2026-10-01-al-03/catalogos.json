@@ -1,0 +1,142 @@
+{
+  "monedas": [
+    {
+      "id": 1,
+      "clave": "001",
+      "nombre": "PESOS COLOMBIANOS",
+      "tipo_cambio": 1.0,
+      "clave_moneda_sat": "COP",
+      "moneda_default": true,
+      "activo": true,
+      "abreviatura": "COP",
+      "gen_moneda_por_modulos": [
+        "CUENTAS_POR_COBRAR",
+        "COMPRAS",
+        "CUENTAS_POR_PAGAR",
+        "GASTOS",
+        "INSUMOS"
+      ],
+      "restringir_por_usuarios": false,
+      "usuarios_permitidos": [],
+      "tipo_cambio_comercial": 1.0,
+      "actualizacion_automatica": false
+    },
+    {
+      "id": 2,
+      "clave": "002",
+      "nombre": "DOLAR AMERICANO",
+      "tipo_cambio": 3191.47,
+      "clave_moneda_sat": "USD",
+      "moneda_default": false,
+      "activo": true,
+      "abreviatura": "",
+      "gen_moneda_por_modulos": [
+        "VENTAS",
+        "CUENTAS_POR_COBRAR",
+        "COMPRAS",
+        "CUENTAS_POR_PAGAR",
+        "GASTOS",
+        "INSUMOS",
+        "SERVICIOS",
+        "FLOTILLAS"
+      ],
+      "restringir_por_usuarios": false,
+      "usuarios_permitidos": [],
+      "tipo_cambio_comercial": 3191.47,
+      "actualizacion_automatica": false
+    },
+    {
+      "id": 3,
+      "clave": "003",
+      "nombre": "EURO",
+      "tipo_cambio": 3700.0,
+      "clave_moneda_sat": "EUR",
+      "moneda_default": false,
+      "activo": true,
+      "abreviatura": "EUR",
+      "gen_moneda_por_modulos": [
+        "VENTAS",
+        "CUENTAS_POR_COBRAR",
+        "COMPRAS",
+        "CUENTAS_POR_PAGAR",
+        "GASTOS",
+        "INSUMOS",
+        "SERVICIOS"
+      ],
+      "restringir_por_usuarios": false,
+      "usuarios_permitidos": [],
+      "tipo_cambio_comercial": 3700.0,
+      "actualizacion_automatica": false
+    }
+  ],
+  "sucursales": [
+    {
+      "id": 1,
+      "clave": "CTGCP",
+      "nombre": "TIENDAS CARTAGENA",
+      "activo": true,
+      "zona_horaria": "America/Bogota",
+      "calle": "",
+      "ciudad": "",
+      "municipio": "",
+      "estado": "",
+      "pais": "",
+      "codigo_postal": "22000",
+      "colonia": "",
+      "numero_exterior": "",
+      "numero_interior": "",
+      "usar_correo_sucursal": false
+    },
+    {
+      "id": 3,
+      "clave": "MDEDF",
+      "nombre": "TIENDAS MEDELLIN",
+      "activo": true,
+      "zona_horaria": "America/Bogota",
+      "calle": "",
+      "ciudad": "",
+      "municipio": "",
+      "estado": "",
+      "pais": "",
+      "codigo_postal": "22000",
+      "colonia": "",
+      "numero_exterior": "",
+      "numero_interior": "",
+      "usar_correo_sucursal": false
+    },
+    {
+      "id": 2,
+      "clave": "ZFCTGCP",
+      "nombre": "ZONA FRANCA CARTAGENA",
+      "activo": true,
+      "zona_horaria": "America/Bogota",
+      "calle": "",
+      "ciudad": "",
+      "municipio": "",
+      "estado": "",
+      "pais": "",
+      "codigo_postal": "22000",
+      "colonia": "",
+      "numero_exterior": "",
+      "numero_interior": "",
+      "usar_correo_sucursal": false
+    },
+    {
+      "id": 4,
+      "clave": "ZFMDEDF",
+      "nombre": "ZONA FRANCA MEDELLÍN",
+      "activo": true,
+      "zona_horaria": "America/Bogota",
+      "calle": "",
+      "ciudad": "RIONEGRO",
+      "municipio": "",
+      "estado": "ANTIOQUIA",
+      "pais": "COLOMBIA",
+      "codigo_postal": "",
+      "colonia": "",
+      "numero_exterior": "",
+      "numero_interior": "",
+      "usar_correo_sucursal": false
+    }
+  ]
+}

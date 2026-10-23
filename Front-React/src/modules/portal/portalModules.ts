@@ -67,7 +67,6 @@ const AREAS: PortalArea[] = [
       { id: "mis-comisiones", title: "Mis comisiones", description: "Cumplimiento, ventas y comisiones del mes.", href: "/panel/CommisionsUser", icon: TrendingUp, permissions: ["commissions.user.view"], keywords: "asesores ventas" },
       { id: "mis-comisiones-especialista", title: "Mis comisiones de especialista", description: "Vista personal para asesores especializados.", href: "/panel/commissions/SpecialistCommissionsPanel", icon: BadgePercent, permissions: ["commissions.asesorSpecialist.view"], keywords: "especializado" },
       { id: "mis-metas", title: "Mis metas", description: "Perfiles asignados, metas y comisiones por presupuesto.", href: "/panel/commissions/my-profiles", icon: Target, permissions: ["commission_profiles.my.view"], keywords: "perfiles" },
-      { id: "mis-premios-cajero", title: "Mis premios de cajero", description: "Consulta tus premios y comisiones personales.", href: "/panel/CashierAwardsUsers", icon: Wallet, permissions: ["budget.cashier.view"] },
     ],
   },
   {
@@ -83,7 +82,6 @@ const AREAS: PortalArea[] = [
       { id: "info-asesores", title: "Info asesores", description: "Material informativo por proveedor.", href: "/panel/info-asesores", icon: BookOpen, permissions: ["advisor-info.view"], keywords: "documentos proveedores" },
       { id: "lideres", title: "Comisiones de líderes", description: "Seguimiento de ventas y comisiones de líderes.", href: "/panel/commissions/CommissionLeadersPage", icon: Users, permissions: ["budget.leader.view"], navOnly: true },
       { id: "wish-list", title: "Wish List", description: "Solicitudes de clientes, catálogo y coincidencias.", href: "/panel/CatalogMatchPage", icon: Star, permissions: ["wishlist.view"], keywords: "deseos catalogo" },
-      { id: "cajeros", title: "Cajeros", description: "Premios y comisiones de cajeros.", href: "/panel/CashierAwards", icon: Wallet, permissions: ["budget.cashier.view"], navOnly: true },
       { id: "categorias-comision", title: "Categorías", description: "Comisiones por categoría.", href: "/panel/commissions/categories", icon: Scale, permissions: ["budget.commissions.manage"], navOnly: true },
       { id: "comisionables", title: "Comisionables", description: "Personas que comisionan por perfil.", href: "/panel/commissions/profile-earners", icon: Users, permissions: ["budget.commissions.view", "commission_profiles.view"], navOnly: true },
       { id: "especializados-admin", title: "Especializados", description: "Comisión dual de especializados.", href: "/panel/commissions/DualCommissionAdmin", icon: BadgePercent, permissions: ["budget.commissions.manage"], navOnly: true },
@@ -110,7 +108,9 @@ const AREAS: PortalArea[] = [
     icon: BarChart3,
     modules: [
       { id: "tableros-ejecutivos", title: "Tableros ejecutivos", description: "Ventas, caja e indicadores diarios.", href: "/panel/visualizaciones", icon: BarChart3, roles: ["super_admin", "lider"], keywords: "hub visualizaciones" },
+      { id: "cierre-caja", title: "Daily sales", description: "Ventas, cumplimiento y movimiento diario.", href: "/panel/visualizaciones/cierre-caja", icon: Receipt, permissions: ["visualizations.view"], roles: ["super_admin", "lider"], keywords: "caja cierre ventas daily sales", aliases: ["/visualizaciones/daily-sales"] },
       { id: "ventas-tienda", title: "Ventas por tienda", description: "Desempeño por sede y periodo.", href: "/panel/visualizaciones/ventas-tiendas", icon: Store, permissions: ["visualizations.view"], roles: ["super_admin", "lider"], keywords: "sedes" },
+      { id: "analitica-categorias", title: "Analítica por categorías", description: "Meta y cumplimiento proyectado por categoría y tienda.", href: "/panel/visualizaciones/categorias-analytics", icon: BarChart3, permissions: ["visualizations.view"], roles: ["super_admin", "lider"], keywords: "proyeccion categorias metas tiendas" },
       { id: "pasajeros-mde", title: "Pasajeros MDE", description: "Flujo internacional y composición colombiano/extranjero.", href: "/panel/passenger-intelligence", icon: Plane, permissions: ["passenger-intelligence.view"], keywords: "passenger intelligence aeropuerto" },
       { id: "ventas-asesores", title: "Ventas por asesor", description: "Ventas por asesor y periodo.", href: "/panel/visualizaciones/ventas-asesores", icon: TrendingUp, permissions: ["visualizations.view"], roles: ["super_admin", "lider"], navOnly: true },
     ],
@@ -121,7 +121,6 @@ const AREAS: PortalArea[] = [
     description: "Caja, bancos y archivos contables.",
     icon: Landmark,
     modules: [
-      { id: "cierre-caja", title: "Cierre de caja", description: "Revisión de cierres y movimiento diario.", href: "/panel/visualizaciones/cierre-caja", icon: Receipt, permissions: ["visualizations.view"], roles: ["super_admin", "lider"], keywords: "caja", aliases: ["/visualizaciones/daily-sales"] },
       { id: "convertir-extractos", title: "Convertir extractos", description: "Carga extractos bancarios y conviértelos al formato operativo.", href: "/panel/davibank-converter", icon: FileSpreadsheet, permissions: ["accounting.bank-imports.create", "imports.create"], keywords: "importar bancos davivienda" },
       { id: "historial-bancos", title: "Historial de cargas bancarias", description: "Lotes y archivos bancarios procesados.", href: "/panel/BankImportsManagerPage", icon: Building2, permissions: ["accounting.bank-imports.view", "imports.create"], keywords: "bancos lotes" },
       { id: "movimientos-bancarios", title: "Movimientos bancarios", description: "Movimientos normalizados, filtros y exportes contables.", href: "/panel/BankMovementsPage", icon: ListChecks, permissions: ["accounting.bank-imports.view", "imports.create"], keywords: "contabilidad" },

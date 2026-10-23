@@ -38,7 +38,6 @@ export default function HomePage() {
       items: [
         { title: "Presupuesto", to: "/budget", description: "Crea, configura y edita presupuestos por periodo.", Icon: FileSpreadsheet, permissions: ["budget.admin.view"] },
         { title: "Seguimiento asesores", to: "/CommissionCardsPage", description: "Resumen de ventas, KPI y comisiones.", Icon: Target, permissions: ["budget.commissions.view"] },
-        { title: "Seguimiento cajeros", to: "/CashierAwards", description: "Premios y comisiones por cajero.", Icon: WalletCards, permissions: ["budget.cashier.view"] },
         { title: "Perfiles de comision", to: "/commissions/profiles", description: "Reglas flexibles por proveedor, categoria y persona.", Icon: Users, permissions: ["budget.commissions.manage"] },
         { title: "Perfiles", to: "/commissions/my-profiles", description: "Mis perfiles y comisiones por presupuesto.", Icon: BadgeDollarSign, permissions: ["commission_profiles.my.view"] },
         { title: "Quienes comisionan", to: "/commissions/profile-earners", description: "Personas con comision calculada y exportable.", Icon: BadgeDollarSign, permissions: ["budget.commissions.view"] },

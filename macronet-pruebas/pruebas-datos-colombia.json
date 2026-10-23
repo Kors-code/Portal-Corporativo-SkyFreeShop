@@ -1,0 +1,41 @@
+[
+  {
+    "method": "POST",
+    "path": "/login",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 66,
+    "keys": [
+      "mensaje",
+      "estatus",
+      "ruta"
+    ],
+    "message": {
+      "mensaje": "Autenticado con éxito",
+      "estatus": 200
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/tareas-asincronas/477?timeout-ms=1000&esperar-cambio=false",
+    "tenant": "COLOMBIA",
+    "status": 500,
+    "bytes": 61,
+    "keys": [
+      "mensaje",
+      "estatus"
+    ],
+    "message": {
+      "mensaje": "No existe una tarea con el ID 477",
+      "estatus": 500
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=1&offset=0",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 1760,
+    "count": 1
+  }
+]

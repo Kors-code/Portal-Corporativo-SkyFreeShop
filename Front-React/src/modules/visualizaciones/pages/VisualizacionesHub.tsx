@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const dashboards = [
   {
-    title: "Daily Sales",
+    title: "Daily sales",
     description: "Budget tracking, store filters, date ranges, daily compliance, and WhatsApp delivery.",
     to: "/visualizaciones/daily-sales",
     icon: BarChart3,
@@ -33,6 +33,14 @@ const dashboards = [
     icon: Users,
     status: "New",
     type: "Analytics",
+  },
+  {
+    title: "Analítica por categorías",
+    description: "Venta acumulada, meta y porcentaje de cumplimiento proyectado de cada categoría por tienda.",
+    to: "/visualizaciones/categorias-analytics",
+    icon: BarChart3,
+    status: "Nuevo",
+    type: "Analítica",
   },
   {
     title: "Inventory Monitoring",

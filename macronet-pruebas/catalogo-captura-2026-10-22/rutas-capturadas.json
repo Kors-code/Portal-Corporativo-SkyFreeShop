@@ -1,0 +1,210 @@
+{
+  "responses": 87,
+  "distinct_routes": 51,
+  "routes": [
+    {
+      "uri": "/api/server/version",
+      "responses": 2
+    },
+    {
+      "uri": "/api/server/licencia/expiracion",
+      "responses": 1
+    },
+    {
+      "uri": "/api/server/logo.png",
+      "responses": 1
+    },
+    {
+      "uri": "/api/server/aplicacion/nombre",
+      "responses": 1
+    },
+    {
+      "uri": "/api/server/aplicacion/copyright",
+      "responses": 2
+    },
+    {
+      "uri": "/api/v1/app/usuarios/publico/AZPMDE",
+      "responses": 3
+    },
+    {
+      "uri": "/api/server/aplicacion/login-huella",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/app/usuarios/publico/123/imagen",
+      "responses": 1
+    },
+    {
+      "uri": "/login",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/app/usuarios/propio",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/app/macro-empresas/disponibles?usuario-id=123",
+      "responses": 2
+    },
+    {
+      "uri": "/sesiones/",
+      "responses": 1
+    },
+    {
+      "uri": "/sesion/version",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/sistema/tareas/por-usuario?fechaInicio=2026-10-22T00:00:00&idUsuario=123",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/generales/datos/timbrados",
+      "responses": 2
+    },
+    {
+      "uri": "/widgets/?empresa-id=3",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/sistema/chat/no-leidos",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/generales/notificaciones/popup-config/inicio",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/generales/perfil-operativo/resumen",
+      "responses": 1
+    },
+    {
+      "uri": "/api/server/licencia/",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/generales/datos/empresas/empresa/1",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/ventas/ventas-vendedor/resumen?mes-anterior=false",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/app/contenedores/frecuentes?empresa-id=3",
+      "responses": 3
+    },
+    {
+      "uri": "/api/v1/app/contenedores/recientes?empresa-id=3",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/sistema/mensajes/no-leidos",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/app/contenedores/consultas-disponibles",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/generales/notificaciones/contador/no-leidos",
+      "responses": 1
+    },
+    {
+      "uri": "/connect/info",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/sistema/colores-modulo",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/app/contenedores/reportes-disponibles",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/generales/notificaciones/no-leidos",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/sistema/accesos-directos-configuracion/?tipo=CONSULTAS",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/sistema/accesos-directos-configuracion/?tipo=REPORTES",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/app/usuarios/123/perfiles/acceso",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/app/contenedores/disponibles",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/sistema/chat/usuario",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/reportes/plantillas/accesos?usuario-id=123&activo=true",
+      "responses": 1
+    },
+    {
+      "uri": "/api/server/manual/activado",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/app/parametros?modulo=",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/sistema/avisos/disponibles",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/inventarios/parametros/clasificaciones",
+      "responses": 4
+    },
+    {
+      "uri": "/api/v1/app/contenedores/tiene-acceso/VenReportesModule",
+      "responses": 2
+    },
+    {
+      "uri": "/api/v1/sistema/historial-accesos/sumar-acceso?empresaId=3&contenedor=VenReportesModule",
+      "responses": 2
+    },
+    {
+      "uri": "/api/v1/reportes/plantillas/accesos?modulo=VENTAS&usuario-id=123&activo=true",
+      "responses": 2
+    },
+    {
+      "uri": "/api/v1/sistema/parametros-catalogo-metadata",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/autorizaciones/configuracion/reglas/montos?activa=true&incluir-almacenes=true",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/autorizaciones/configuracion/reglas/niveles?activa=true&incluir-almacenes=true",
+      "responses": 1
+    },
+    {
+      "uri": "/api/v1/generales/adicionales?visible-en-reportes=true&gen-clasificacion=ALMACEN&activo=true",
+      "responses": 1
+    },
+    {
+      "uri": "/gen/configuracion-campos/CatalogoClienteVentas",
+      "responses": 1
+    },
+    {
+      "uri": "/gen/configuracion-campos/FormularioContactosCliente",
+      "responses": 1
+    },
+    {
+      "uri": "/",
+      "responses": 23
+    }
+  ]
+}

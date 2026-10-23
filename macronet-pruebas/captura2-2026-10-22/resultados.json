@@ -1,0 +1,41 @@
+[
+  {
+    "method": "POST",
+    "path": "/login",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 66,
+    "keys": [
+      "mensaje",
+      "estatus",
+      "ruta"
+    ],
+    "message": {
+      "mensaje": "Autenticado con éxito",
+      "estatus": 200
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/recursos/fuentes-datos?fuente=REPORTES_VEN_ARTICULOS",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 112894,
+    "keys": [
+      "entidad",
+      "ordenado",
+      "agrupado",
+      "grupos",
+      "manejaFechas"
+    ],
+    "message": {}
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=2&offset=0&fecha%5Bgte%5D=2026-10-01T00%3A00%3A00&fecha%5Blte%5D=2026-10-03T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 3898,
+    "count": 2
+  }
+]

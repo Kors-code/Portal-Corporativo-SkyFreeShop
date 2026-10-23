@@ -384,7 +384,7 @@ Route::middleware('auth')->group(function () {
 
         // Lista de roles usada por el frontend
         Route::get('/roles', [RoleController::class, 'index'])
-            ->middleware('permission:users.manage');
+            ->middleware('permission:budget.advisors.view');
 
         // Si necesitas exponer el catálogo de permisos, no lo mezcles con /roles
         Route::get('/permissions/roles', [PermissionController::class, 'roles'])
@@ -444,15 +444,18 @@ Route::middleware('auth')->group(function () {
             ->middleware('permission:visualizations.view');
 
         Route::post('visualizaciones/ventas-tiendas/whatsapp/send', [VisualizationController::class, 'sendStoreSalesWhatsappReport'])
-            ->middleware('permission:visualizations.view');
+            ->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);
 
         Route::post('visualizaciones/ventas-tiendas/whatsapp/queue', [VisualizationController::class, 'queueStoreSalesWhatsappReport'])
-            ->middleware('permission:visualizations.view');
+            ->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);
 
         Route::get('visualizaciones/ventas-asesores', [VisualizationController::class, 'advisorSalesSummary'])
             ->middleware('permission:visualizations.view');
 
         Route::get('visualizaciones/asesores-analytics', [VisualizationController::class, 'advisorAnalytics'])
+            ->middleware('permission:visualizations.view');
+
+        Route::get('visualizaciones/categorias-analytics', [VisualizationController::class, 'categoryAnalytics'])
             ->middleware('permission:visualizations.view');
 
         Route::get('visualizaciones/inventario', [VisualizationController::class, 'inventoryMonitoring'])
@@ -465,22 +468,22 @@ Route::middleware('auth')->group(function () {
             ->middleware('permission:visualizations.view');
 
         Route::post('visualizaciones/ventas-asesores/whatsapp/send', [VisualizationController::class, 'sendAdvisorSalesWhatsappReport'])
-            ->middleware('permission:visualizations.view');
+            ->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);
 
         Route::post('visualizaciones/ventas-asesores/whatsapp/queue', [VisualizationController::class, 'queueAdvisorSalesWhatsappReport'])
-            ->middleware('permission:visualizations.view');
+            ->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);
 
         Route::get('visualizaciones/daily-whatsapp/preview', [VisualizationController::class, 'whatsappDailyReportPreview'])
             ->middleware('permission:visualizations.view');
 
         Route::post('visualizaciones/daily-whatsapp/send', [VisualizationController::class, 'sendWhatsappDailyReport'])
-            ->middleware('permission:visualizations.view');
+            ->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);
 
         Route::post('visualizaciones/daily-whatsapp/queue', [VisualizationController::class, 'queueWhatsappDailyReport'])
-            ->middleware('permission:visualizations.view');
+            ->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);
 
         Route::post('visualizaciones/daily-whatsapp/send-to-recipients', [VisualizationController::class, 'sendWhatsappDailyNumberReport'])
-            ->middleware('permission:visualizations.view');
+            ->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);
 
         /* ------------------------------ Entregas --------------------------- */
         Route::middleware(['permission:entregas.view'])->group(function () {
@@ -864,6 +867,9 @@ Route::middleware('auth')->group(function () {
         ->middleware(['permission:visualizations.view']);
 
     Route::get('/panel/visualizaciones/asesores-analytics', fn () => view('panel'))
+        ->middleware(['permission:visualizations.view']);
+
+    Route::get('/panel/visualizaciones/categorias-analytics', fn () => view('panel'))
         ->middleware(['permission:visualizations.view']);
 
     Route::get('/panel/visualizaciones/inventario', fn () => view('panel'))

@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "clave": "001",
+    "nombre": "PESOS COLOMBIANOS",
+    "tipo_cambio": 1.0,
+    "clave_moneda_sat": "COP",
+    "moneda_default": true,
+    "activo": true,
+    "abreviatura": "COP",
+    "gen_moneda_por_modulos": [
+      "CUENTAS_POR_COBRAR",
+      "COMPRAS",
+      "CUENTAS_POR_PAGAR",
+      "GASTOS",
+      "INSUMOS"
+    ],
+    "restringir_por_usuarios": false,
+    "usuarios_permitidos": [],
+    "tipo_cambio_comercial": 1.0,
+    "actualizacion_automatica": false
+  },
+  {
+    "id": 2,
+    "clave": "002",
+    "nombre": "DOLAR AMERICANO",
+    "tipo_cambio": 3191.47,
+    "clave_moneda_sat": "USD",
+    "moneda_default": false,
+    "activo": true,
+    "abreviatura": "",
+    "gen_moneda_por_modulos": [
+      "VENTAS",
+      "CUENTAS_POR_COBRAR",
+      "COMPRAS",
+      "CUENTAS_POR_PAGAR",
+      "GASTOS",
+      "INSUMOS",
+      "SERVICIOS",
+      "FLOTILLAS"
+    ],
+    "restringir_por_usuarios": false,
+    "usuarios_permitidos": [],
+    "tipo_cambio_comercial": 3191.47,
+    "actualizacion_automatica": false
+  },
+  {
+    "id": 3,
+    "clave": "003",
+    "nombre": "EURO",
+    "tipo_cambio": 3700.0,
+    "clave_moneda_sat": "EUR",
+    "moneda_default": false,
+    "activo": true,
+    "abreviatura": "EUR",
+    "gen_moneda_por_modulos": [
+      "VENTAS",
+      "CUENTAS_POR_COBRAR",
+      "COMPRAS",
+      "CUENTAS_POR_PAGAR",
+      "GASTOS",
+      "INSUMOS",
+      "SERVICIOS"
+    ],
+    "restringir_por_usuarios": false,
+    "usuarios_permitidos": [],
+    "tipo_cambio_comercial": 3700.0,
+    "actualizacion_automatica": false
+  }
+]

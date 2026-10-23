@@ -1,0 +1,475 @@
+{
+    "budget": {
+        "id": 23,
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "target_usd": 1000000,
+        "commission_target_usd": 933250,
+        "excluded_category25_usd": 66750,
+        "total_turns": 335
+    },
+    "seller": {
+        "id": 22,
+        "name": "DIEGO ALEJANDRO OSORIO LOAIZA",
+        "assigned_turn_rows": [
+            {
+                "assigned_turns": 15
+            }
+        ]
+    },
+    "stored": {
+        "totals": [
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "total_sales_usd": "57640.93",
+                "total_sales_cop": "185093857.64",
+                "total_commission_cop": "2742396.46",
+                "updated_at": "2026-10-23",
+                "created_at": null
+            }
+        ],
+        "categories": [
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "13",
+                "sales_usd": "1261.20",
+                "sales_cop": "4054388.88",
+                "commission_cop": "101359.72",
+                "applied_pct": "2.50",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "14",
+                "sales_usd": "209.12",
+                "sales_cop": "670538.67",
+                "commission_cop": "0.00",
+                "applied_pct": "0.00",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "15",
+                "sales_usd": "676.02",
+                "sales_cop": "2175072.79",
+                "commission_cop": "54376.82",
+                "applied_pct": "2.50",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "16",
+                "sales_usd": "0.00",
+                "sales_cop": "0.00",
+                "commission_cop": "0.00",
+                "applied_pct": "0.00",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "17",
+                "sales_usd": "6354.00",
+                "sales_cop": "20401376.70",
+                "commission_cop": "469231.66",
+                "applied_pct": "2.30",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "18",
+                "sales_usd": "25324.26",
+                "sales_cop": "81486621.54",
+                "commission_cop": "651892.97",
+                "applied_pct": "0.80",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "19",
+                "sales_usd": "2557.14",
+                "sales_cop": "8178852.01",
+                "commission_cop": "163577.04",
+                "applied_pct": "2.00",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "21",
+                "sales_usd": "88.06",
+                "sales_cop": "282731.82",
+                "commission_cop": "0.00",
+                "applied_pct": "0.00",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "22",
+                "sales_usd": "3628.80",
+                "sales_cop": "11611644.13",
+                "commission_cop": "290291.10",
+                "applied_pct": "2.50",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "25",
+                "sales_usd": "0.00",
+                "sales_cop": "0.00",
+                "commission_cop": "0.00",
+                "applied_pct": "0.00",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "98",
+                "sales_usd": "9.00",
+                "sales_cop": "28900.74",
+                "commission_cop": "0.00",
+                "applied_pct": "0.00",
+                "updated_at": "2026-10-23 12:45:55"
+            },
+            {
+                "budget_id": 23,
+                "user_id": 22,
+                "category_group": "fragancias",
+                "sales_usd": "17533.33",
+                "sales_cop": "56203730.36",
+                "commission_cop": "1011667.15",
+                "applied_pct": "1.80",
+                "updated_at": "2026-10-23 12:45:55"
+            }
+        ]
+    },
+    "generator_full_period": {
+        "generation": {
+            "status": "ok",
+            "users_processed": 1,
+            "total_sales_usd": 671023.98,
+            "total_sales_cop": 2151425493.18,
+            "pct": 71.9,
+            "is_provisional": true
+        },
+        "totals": {
+            "22": {
+                "total_sales_usd": 57640.93,
+                "total_sales_cop": 185093857.64000002,
+                "total_commission_cop": 2742396.46
+            }
+        },
+        "categories": {
+            "22": {
+                "sales_usd": 3628.8,
+                "sales_cop": 11611644.13,
+                "commission_cop": 290291.1,
+                "applied_pct": "2.50"
+            },
+            "13": {
+                "sales_usd": 1261.2,
+                "sales_cop": 4054388.88,
+                "commission_cop": 101359.72,
+                "applied_pct": "2.50"
+            },
+            "21": {
+                "sales_usd": 88.06,
+                "sales_cop": 282731.82,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "fragancias": {
+                "sales_usd": 17533.33,
+                "sales_cop": 56203730.36,
+                "commission_cop": 1011667.15,
+                "applied_pct": "1.80"
+            },
+            "19": {
+                "sales_usd": 2557.14,
+                "sales_cop": 8178852.01,
+                "commission_cop": 163577.04,
+                "applied_pct": "2.00"
+            },
+            "15": {
+                "sales_usd": 676.02,
+                "sales_cop": 2175072.79,
+                "commission_cop": 54376.82,
+                "applied_pct": "2.50"
+            },
+            "18": {
+                "sales_usd": 25324.26,
+                "sales_cop": 81486621.54,
+                "commission_cop": 651892.97,
+                "applied_pct": "0.80"
+            },
+            "16": {
+                "sales_usd": 0,
+                "sales_cop": 0,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "17": {
+                "sales_usd": 6354,
+                "sales_cop": 20401376.7,
+                "commission_cop": 469231.66,
+                "applied_pct": "2.30"
+            },
+            "14": {
+                "sales_usd": 209.12,
+                "sales_cop": 670538.67,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "25": {
+                "sales_usd": 0,
+                "sales_cop": 0,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "98": {
+                "sales_usd": 9,
+                "sales_cop": 28900.74,
+                "commission_cop": 0,
+                "applied_pct": 0
+            }
+        }
+    },
+    "generator_cutoff19_monthly_target": {
+        "generation": {
+            "status": "ok",
+            "users_processed": 1,
+            "total_sales_usd": 569895.32,
+            "total_sales_cop": 1830465420.27,
+            "pct": 61.07,
+            "is_provisional": true
+        },
+        "totals": {
+            "22": {
+                "total_sales_usd": 55178.57,
+                "total_sales_cop": 177278028.66999996,
+                "total_commission_cop": 2636782.3100000005
+            }
+        },
+        "categories": {
+            "22": {
+                "sales_usd": 2893.8,
+                "sales_cop": 9277535.9,
+                "commission_cop": 231938.4,
+                "applied_pct": "2.50"
+            },
+            "13": {
+                "sales_usd": 1261.2,
+                "sales_cop": 4054388.88,
+                "commission_cop": 101359.72,
+                "applied_pct": "2.50"
+            },
+            "21": {
+                "sales_usd": 88.06,
+                "sales_cop": 282731.82,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "fragancias": {
+                "sales_usd": 17425.32,
+                "sales_cop": 55862049.37,
+                "commission_cop": 1005516.89,
+                "applied_pct": "1.80"
+            },
+            "19": {
+                "sales_usd": 2557.14,
+                "sales_cop": 8178852.01,
+                "commission_cop": 163577.04,
+                "applied_pct": "2.00"
+            },
+            "15": {
+                "sales_usd": 676.02,
+                "sales_cop": 2175072.79,
+                "commission_cop": 54376.82,
+                "applied_pct": "2.50"
+            },
+            "18": {
+                "sales_usd": 23705.27,
+                "sales_cop": 76347723.11,
+                "commission_cop": 610781.78,
+                "applied_pct": "0.80"
+            },
+            "16": {
+                "sales_usd": 0,
+                "sales_cop": 0,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "17": {
+                "sales_usd": 6354,
+                "sales_cop": 20401376.7,
+                "commission_cop": 469231.66,
+                "applied_pct": "2.30"
+            },
+            "14": {
+                "sales_usd": 209.12,
+                "sales_cop": 670538.67,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "25": {
+                "sales_usd": 0,
+                "sales_cop": 0,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "98": {
+                "sales_usd": 8.64,
+                "sales_cop": 27759.42,
+                "commission_cop": 0,
+                "applied_pct": 0
+            }
+        }
+    },
+    "generator_cutoff19_prorated_target": {
+        "generation": {
+            "status": "ok",
+            "users_processed": 1,
+            "total_sales_usd": 569895.32,
+            "total_sales_cop": 1830465420.27,
+            "pct": 99.63,
+            "is_provisional": false
+        },
+        "totals": {
+            "22": {
+                "total_sales_usd": 55178.57,
+                "total_sales_cop": 177278028.66999996,
+                "total_commission_cop": 2793718.74
+            }
+        },
+        "categories": {
+            "22": {
+                "sales_usd": 2893.8,
+                "sales_cop": 9277535.9,
+                "commission_cop": 231938.4,
+                "applied_pct": "2.50"
+            },
+            "13": {
+                "sales_usd": 1261.2,
+                "sales_cop": 4054388.88,
+                "commission_cop": 101359.72,
+                "applied_pct": "2.50"
+            },
+            "21": {
+                "sales_usd": 88.06,
+                "sales_cop": 282731.82,
+                "commission_cop": 4240.98,
+                "applied_pct": "1.50"
+            },
+            "fragancias": {
+                "sales_usd": 17425.32,
+                "sales_cop": 55862049.37,
+                "commission_cop": 1005516.89,
+                "applied_pct": "1.80"
+            },
+            "19": {
+                "sales_usd": 2557.14,
+                "sales_cop": 8178852.01,
+                "commission_cop": 163577.04,
+                "applied_pct": "2.00"
+            },
+            "15": {
+                "sales_usd": 676.02,
+                "sales_cop": 2175072.79,
+                "commission_cop": 54376.82,
+                "applied_pct": "2.50"
+            },
+            "18": {
+                "sales_usd": 23705.27,
+                "sales_cop": 76347723.11,
+                "commission_cop": 763477.23,
+                "applied_pct": "1.00"
+            },
+            "16": {
+                "sales_usd": 0,
+                "sales_cop": 0,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "17": {
+                "sales_usd": 6354,
+                "sales_cop": 20401376.7,
+                "commission_cop": 469231.66,
+                "applied_pct": "2.30"
+            },
+            "14": {
+                "sales_usd": 209.12,
+                "sales_cop": 670538.67,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "25": {
+                "sales_usd": 0,
+                "sales_cop": 0,
+                "commission_cop": 0,
+                "applied_pct": 0
+            },
+            "98": {
+                "sales_usd": 8.64,
+                "sales_cop": 27759.42,
+                "commission_cop": 0,
+                "applied_pct": 0
+            }
+        }
+    },
+    "current_filtered_report": {
+        "budget": {
+            "ids": [
+                23
+            ],
+            "name": "Presupuesto Octubre 2026",
+            "start_date": "2026-10-01",
+            "end_date": "2026-10-19",
+            "budget_start_date": "2026-10-01",
+            "budget_end_date": "2026-10-31",
+            "has_date_filter": true,
+            "target_amount": 612903.23,
+            "budget_target_amount": 1000000,
+            "target_is_prorated": true,
+            "min_pct_to_qualify": 80,
+            "total_turns": 335
+        },
+        "seller": {
+            "user_id": 22,
+            "seller": "DIEGO ALEJANDRO OSORIO LOAIZA",
+            "seller_code": 1536,
+            "assignedTurns": "15",
+            "total_sales_cop": "177278028.67",
+            "total_sales_usd": "55178.57",
+            "total_commission_cop": 2793718.74,
+            "tickets": {
+                "tickets_count": 814,
+                "max_ticket_usd": 1081.05,
+                "max_ticket_cop": 3453349.36,
+                "min_ticket_usd": 5,
+                "min_ticket_cop": 15852.3,
+                "avg_ticket_usd": 67.79,
+                "avg_ticket_cop": 217786.28,
+                "avg_units_per_ticket": 3
+            },
+            "target_usd": 25611.58,
+            "pct_cumplimiento": 215.44,
+            "cumplimiento": 215.44,
+            "total_commission_usd": 870.09,
+            "avg_trm": 3218.6
+        }
+    },
+    "checks": {
+        "stored_records_unchanged": true,
+        "writes_intercepted": true,
+        "database_session_read_only": true
+    }
+}

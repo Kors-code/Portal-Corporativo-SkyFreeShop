@@ -1,0 +1,2404 @@
+Compiled from "FiltroVenArticulosConsultaGenerica.java"
+public class com.macnt.v2.ven.consulta.FiltroVenArticulosConsultaGenerica extends javax.swing.JPanel implements com.macnt.consulta.FiltroConsultaGenerica {
+  private final com.macnt.rest.ConsumidorRestful<com.macnt.gen.dto.GenMonedaDTO> consumidorMoneda;
+
+  private final com.macnt.rest.ConsumidorRestful<com.macnt.inv.dto.InvParametroClasificacionDTO> consumidorParamsClasif;
+
+  private final com.macnt.inv.RestriccionAlmacenesService restriccionAlmacenesService;
+
+  private final com.macnt.v2.ven.RestriccionVendedorService restriccionVendedorService;
+
+  private com.macropro.swing.JCheckComboBox cmbEstatus;
+
+  private com.macropro.swing.JCheckComboBox cmbMoneda;
+
+  private com.macnt.v2.personalizados.PJXDatePicker dpAFecha;
+
+  private com.macnt.v2.personalizados.PJXDatePicker dpDeFecha;
+
+  private javax.swing.JLabel jLabel12;
+
+  private javax.swing.JPanel jPanel1;
+
+  private javax.swing.JPanel jPanel2;
+
+  private javax.swing.JPanel jPanel3;
+
+  private com.macnt.v2.ven.busqueda.JBuscadorClientes jbAlCliente;
+
+  private com.macnt.v2.inv.busqueda.JBuscadorAlmacenes jbAlmacen;
+
+  private com.macnt.v2.inv.busqueda.JBuscadorArticulos jbArticulo;
+
+  private com.macnt.v2.inv.busqueda.JBuscadorInvClasificacion jbClasificacion;
+
+  private com.macnt.v2.ven.busqueda.JBuscadorClientes jbDelCliente;
+
+  private com.macnt.v2.ven.busqueda.JBuscadorDocumentosVenta jbFolio;
+
+  private com.macnt.v2.inv.busqueda.JBuscadorInvMarca jbMarca;
+
+  private com.macnt.v2.ven.busqueda.JBuscadorVendedores jbVendedor;
+
+  private com.macnt.v2.ven.busqueda.JBuscadorVendedores jbVendedorDetalle;
+
+  private com.macnt.v2.personalizados.PJLabel lblAFecha;
+
+  private com.macnt.v2.personalizados.PJLabel lblAlCliente;
+
+  private com.macnt.v2.personalizados.PJLabel lblAlmacen;
+
+  private com.macnt.v2.personalizados.PJLabel lblArticulo;
+
+  private com.macnt.v2.personalizados.PJLabel lblComentarios;
+
+  private com.macnt.v2.personalizados.PJLabel lblDeFecha;
+
+  private com.macnt.v2.personalizados.PJLabel lblDelCliente;
+
+  private com.macnt.v2.personalizados.PJLabel lblFolio;
+
+  private com.macnt.v2.personalizados.PJLabel lblMarca;
+
+  private com.macnt.v2.personalizados.PJLabel lblMoneda;
+
+  private com.macnt.v2.personalizados.PJLabel lblStatus;
+
+  private com.macnt.v2.personalizados.PJLabel lblVendedor;
+
+  private com.macnt.v2.personalizados.PJLabel lblVendedorDetalle;
+
+  private javax.swing.JPanel pnlFiltros;
+
+  private com.macnt.v2.personalizados.PJPanelFondo pnlOperacion;
+
+  private com.macnt.v2.consultas.GenTipoOperacionCheckPanel pnlOperaciones;
+
+  private com.macnt.v2.personalizados.PJTextField txtComentarios;
+
+  public com.macnt.v2.ven.consulta.FiltroVenArticulosConsultaGenerica(com.macnt.inv.RestriccionAlmacenesService, com.macnt.v2.ven.RestriccionVendedorService);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method javax/swing/JPanel."<init>":()V
+       4: aload_0
+       5: new           #7                  // class com/macnt/rest/ConsumidorRestful
+       8: dup
+       9: ldc           #9                  // class com/macnt/gen/dto/GenMonedaDTO
+      11: invokespecial #11                 // Method com/macnt/rest/ConsumidorRestful."<init>":(Ljava/lang/Class;)V
+      14: putfield      #14                 // Field consumidorMoneda:Lcom/macnt/rest/ConsumidorRestful;
+      17: aload_0
+      18: new           #7                  // class com/macnt/rest/ConsumidorRestful
+      21: dup
+      22: ldc           #20                 // class com/macnt/inv/dto/InvParametroClasificacionDTO
+      24: invokespecial #11                 // Method com/macnt/rest/ConsumidorRestful."<init>":(Ljava/lang/Class;)V
+      27: putfield      #22                 // Field consumidorParamsClasif:Lcom/macnt/rest/ConsumidorRestful;
+      30: aload_0
+      31: invokevirtual #25                 // Method initComponents:()V
+      34: aload_0
+      35: aload_1
+      36: putfield      #28                 // Field restriccionAlmacenesService:Lcom/macnt/inv/RestriccionAlmacenesService;
+      39: aload_0
+      40: aload_2
+      41: putfield      #32                 // Field restriccionVendedorService:Lcom/macnt/v2/ven/RestriccionVendedorService;
+      44: return
+
+  private void initComponents();
+    Code:
+       0: aload_0
+       1: new           #36                 // class com/macnt/v2/personalizados/PJPanelFondo
+       4: dup
+       5: invokespecial #38                 // Method com/macnt/v2/personalizados/PJPanelFondo."<init>":()V
+       8: putfield      #39                 // Field pnlOperacion:Lcom/macnt/v2/personalizados/PJPanelFondo;
+      11: aload_0
+      12: new           #43                 // class com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$1
+      15: dup
+      16: aload_0
+      17: invokespecial #45                 // Method com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$1."<init>":(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V
+      20: putfield      #48                 // Field pnlOperaciones:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;
+      23: aload_0
+      24: new           #2                  // class javax/swing/JPanel
+      27: dup
+      28: invokespecial #1                  // Method javax/swing/JPanel."<init>":()V
+      31: putfield      #52                 // Field jPanel3:Ljavax/swing/JPanel;
+      34: aload_0
+      35: new           #2                  // class javax/swing/JPanel
+      38: dup
+      39: invokespecial #1                  // Method javax/swing/JPanel."<init>":()V
+      42: putfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+      45: aload_0
+      46: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+      49: dup
+      50: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+      53: putfield      #62                 // Field lblDelCliente:Lcom/macnt/v2/personalizados/PJLabel;
+      56: aload_0
+      57: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+      60: dup
+      61: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+      64: putfield      #66                 // Field lblAlCliente:Lcom/macnt/v2/personalizados/PJLabel;
+      67: aload_0
+      68: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+      71: dup
+      72: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+      75: putfield      #69                 // Field lblAlmacen:Lcom/macnt/v2/personalizados/PJLabel;
+      78: aload_0
+      79: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+      82: dup
+      83: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+      86: putfield      #72                 // Field lblStatus:Lcom/macnt/v2/personalizados/PJLabel;
+      89: aload_0
+      90: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+      93: dup
+      94: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+      97: putfield      #75                 // Field lblDeFecha:Lcom/macnt/v2/personalizados/PJLabel;
+     100: aload_0
+     101: new           #78                 // class com/macnt/v2/personalizados/PJXDatePicker
+     104: dup
+     105: invokespecial #80                 // Method com/macnt/v2/personalizados/PJXDatePicker."<init>":()V
+     108: putfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+     111: aload_0
+     112: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+     115: dup
+     116: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+     119: putfield      #85                 // Field lblAFecha:Lcom/macnt/v2/personalizados/PJLabel;
+     122: aload_0
+     123: new           #78                 // class com/macnt/v2/personalizados/PJXDatePicker
+     126: dup
+     127: invokespecial #80                 // Method com/macnt/v2/personalizados/PJXDatePicker."<init>":()V
+     130: putfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+     133: aload_0
+     134: new           #91                 // class com/macropro/swing/JCheckComboBox
+     137: dup
+     138: invokespecial #93                 // Method com/macropro/swing/JCheckComboBox."<init>":()V
+     141: putfield      #94                 // Field cmbEstatus:Lcom/macropro/swing/JCheckComboBox;
+     144: aload_0
+     145: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+     148: dup
+     149: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+     152: putfield      #98                 // Field lblArticulo:Lcom/macnt/v2/personalizados/PJLabel;
+     155: aload_0
+     156: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+     159: dup
+     160: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+     163: putfield      #101                // Field lblFolio:Lcom/macnt/v2/personalizados/PJLabel;
+     166: aload_0
+     167: new           #2                  // class javax/swing/JPanel
+     170: dup
+     171: invokespecial #1                  // Method javax/swing/JPanel."<init>":()V
+     174: putfield      #104                // Field jPanel1:Ljavax/swing/JPanel;
+     177: aload_0
+     178: new           #2                  // class javax/swing/JPanel
+     181: dup
+     182: invokespecial #1                  // Method javax/swing/JPanel."<init>":()V
+     185: putfield      #107                // Field jPanel2:Ljavax/swing/JPanel;
+     188: aload_0
+     189: new           #91                 // class com/macropro/swing/JCheckComboBox
+     192: dup
+     193: invokespecial #93                 // Method com/macropro/swing/JCheckComboBox."<init>":()V
+     196: putfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+     199: aload_0
+     200: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+     203: dup
+     204: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+     207: putfield      #113                // Field lblMoneda:Lcom/macnt/v2/personalizados/PJLabel;
+     210: aload_0
+     211: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+     214: dup
+     215: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+     218: putfield      #116                // Field lblComentarios:Lcom/macnt/v2/personalizados/PJLabel;
+     221: aload_0
+     222: new           #119                // class com/macnt/v2/personalizados/PJTextField
+     225: dup
+     226: invokespecial #121                // Method com/macnt/v2/personalizados/PJTextField."<init>":()V
+     229: putfield      #122                // Field txtComentarios:Lcom/macnt/v2/personalizados/PJTextField;
+     232: aload_0
+     233: new           #126                // class com/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta
+     236: dup
+     237: invokespecial #128                // Method com/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta."<init>":()V
+     240: putfield      #129                // Field jbFolio:Lcom/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta;
+     243: aload_0
+     244: new           #133                // class com/macnt/v2/ven/busqueda/JBuscadorClientes
+     247: dup
+     248: invokespecial #135                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes."<init>":()V
+     251: putfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     254: aload_0
+     255: new           #133                // class com/macnt/v2/ven/busqueda/JBuscadorClientes
+     258: dup
+     259: invokespecial #135                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes."<init>":()V
+     262: putfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     265: aload_0
+     266: new           #143                // class com/macnt/v2/inv/busqueda/JBuscadorAlmacenes
+     269: dup
+     270: invokespecial #145                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes."<init>":()V
+     273: putfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+     276: aload_0
+     277: new           #150                // class com/macnt/v2/inv/busqueda/JBuscadorArticulos
+     280: dup
+     281: invokespecial #152                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos."<init>":()V
+     284: putfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+     287: aload_0
+     288: new           #157                // class com/macnt/v2/inv/busqueda/JBuscadorInvClasificacion
+     291: dup
+     292: invokespecial #159                // Method com/macnt/v2/inv/busqueda/JBuscadorInvClasificacion."<init>":()V
+     295: putfield      #160                // Field jbClasificacion:Lcom/macnt/v2/inv/busqueda/JBuscadorInvClasificacion;
+     298: aload_0
+     299: new           #164                // class javax/swing/JLabel
+     302: dup
+     303: invokespecial #166                // Method javax/swing/JLabel."<init>":()V
+     306: putfield      #167                // Field jLabel12:Ljavax/swing/JLabel;
+     309: aload_0
+     310: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+     313: dup
+     314: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+     317: putfield      #171                // Field lblVendedorDetalle:Lcom/macnt/v2/personalizados/PJLabel;
+     320: aload_0
+     321: new           #174                // class com/macnt/v2/ven/busqueda/JBuscadorVendedores
+     324: dup
+     325: invokespecial #176                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores."<init>":()V
+     328: putfield      #177                // Field jbVendedorDetalle:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     331: aload_0
+     332: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+     335: dup
+     336: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+     339: putfield      #181                // Field lblMarca:Lcom/macnt/v2/personalizados/PJLabel;
+     342: aload_0
+     343: new           #184                // class com/macnt/v2/inv/busqueda/JBuscadorInvMarca
+     346: dup
+     347: invokespecial #186                // Method com/macnt/v2/inv/busqueda/JBuscadorInvMarca."<init>":()V
+     350: putfield      #187                // Field jbMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorInvMarca;
+     353: aload_0
+     354: new           #59                 // class com/macnt/v2/personalizados/PJLabel
+     357: dup
+     358: invokespecial #61                 // Method com/macnt/v2/personalizados/PJLabel."<init>":()V
+     361: putfield      #191                // Field lblVendedor:Lcom/macnt/v2/personalizados/PJLabel;
+     364: aload_0
+     365: new           #174                // class com/macnt/v2/ven/busqueda/JBuscadorVendedores
+     368: dup
+     369: invokespecial #176                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores."<init>":()V
+     372: putfield      #194                // Field jbVendedor:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     375: aload_0
+     376: bipush        10
+     378: bipush        10
+     380: bipush        10
+     382: bipush        10
+     384: invokestatic  #197                // Method javax/swing/BorderFactory.createEmptyBorder:(IIII)Ljavax/swing/border/Border;
+     387: invokevirtual #203                // Method setBorder:(Ljavax/swing/border/Border;)V
+     390: aload_0
+     391: new           #207                // class java/awt/BorderLayout
+     394: dup
+     395: invokespecial #209                // Method java/awt/BorderLayout."<init>":()V
+     398: invokevirtual #210                // Method setLayout:(Ljava/awt/LayoutManager;)V
+     401: aload_0
+     402: getfield      #39                 // Field pnlOperacion:Lcom/macnt/v2/personalizados/PJPanelFondo;
+     405: new           #214                // class java/awt/GridBagLayout
+     408: dup
+     409: invokespecial #216                // Method java/awt/GridBagLayout."<init>":()V
+     412: invokevirtual #217                // Method com/macnt/v2/personalizados/PJPanelFondo.setLayout:(Ljava/awt/LayoutManager;)V
+     415: aload_0
+     416: getfield      #48                 // Field pnlOperaciones:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;
+     419: new           #218                // class java/awt/Dimension
+     422: dup
+     423: sipush        490
+     426: sipush        161
+     429: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+     432: invokevirtual #223                // Method com/macnt/v2/consultas/GenTipoOperacionCheckPanel.setPreferredSize:(Ljava/awt/Dimension;)V
+     435: new           #229                // class java/awt/GridBagConstraints
+     438: dup
+     439: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+     442: astore_1
+     443: aload_1
+     444: iconst_0
+     445: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+     448: aload_1
+     449: iconst_0
+     450: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+     453: aload_1
+     454: bipush        17
+     456: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+     459: aload_0
+     460: getfield      #39                 // Field pnlOperacion:Lcom/macnt/v2/personalizados/PJPanelFondo;
+     463: aload_0
+     464: getfield      #48                 // Field pnlOperaciones:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;
+     467: aload_1
+     468: invokevirtual #242                // Method com/macnt/v2/personalizados/PJPanelFondo.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+     471: new           #246                // class javax/swing/GroupLayout
+     474: dup
+     475: aload_0
+     476: getfield      #52                 // Field jPanel3:Ljavax/swing/JPanel;
+     479: invokespecial #248                // Method javax/swing/GroupLayout."<init>":(Ljava/awt/Container;)V
+     482: astore_2
+     483: aload_0
+     484: getfield      #52                 // Field jPanel3:Ljavax/swing/JPanel;
+     487: aload_2
+     488: invokevirtual #251                // Method javax/swing/JPanel.setLayout:(Ljava/awt/LayoutManager;)V
+     491: aload_2
+     492: aload_2
+     493: getstatic     #252                // Field javax/swing/GroupLayout$Alignment.LEADING:Ljavax/swing/GroupLayout$Alignment;
+     496: invokevirtual #258                // Method javax/swing/GroupLayout.createParallelGroup:(Ljavax/swing/GroupLayout$Alignment;)Ljavax/swing/GroupLayout$ParallelGroup;
+     499: iconst_0
+     500: bipush        10
+     502: sipush        32767
+     505: invokevirtual #264                // Method javax/swing/GroupLayout$ParallelGroup.addGap:(III)Ljavax/swing/GroupLayout$ParallelGroup;
+     508: invokevirtual #270                // Method javax/swing/GroupLayout.setHorizontalGroup:(Ljavax/swing/GroupLayout$Group;)V
+     511: aload_2
+     512: aload_2
+     513: getstatic     #252                // Field javax/swing/GroupLayout$Alignment.LEADING:Ljavax/swing/GroupLayout$Alignment;
+     516: invokevirtual #258                // Method javax/swing/GroupLayout.createParallelGroup:(Ljavax/swing/GroupLayout$Alignment;)Ljavax/swing/GroupLayout$ParallelGroup;
+     519: iconst_0
+     520: bipush        10
+     522: sipush        32767
+     525: invokevirtual #264                // Method javax/swing/GroupLayout$ParallelGroup.addGap:(III)Ljavax/swing/GroupLayout$ParallelGroup;
+     528: invokevirtual #274                // Method javax/swing/GroupLayout.setVerticalGroup:(Ljavax/swing/GroupLayout$Group;)V
+     531: new           #229                // class java/awt/GridBagConstraints
+     534: dup
+     535: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+     538: astore_1
+     539: aload_1
+     540: iconst_1
+     541: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+     544: aload_1
+     545: iconst_0
+     546: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+     549: aload_1
+     550: dconst_1
+     551: putfield      #277                // Field java/awt/GridBagConstraints.weightx:D
+     554: aload_0
+     555: getfield      #39                 // Field pnlOperacion:Lcom/macnt/v2/personalizados/PJPanelFondo;
+     558: aload_0
+     559: getfield      #52                 // Field jPanel3:Ljavax/swing/JPanel;
+     562: aload_1
+     563: invokevirtual #242                // Method com/macnt/v2/personalizados/PJPanelFondo.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+     566: aload_0
+     567: aload_0
+     568: getfield      #39                 // Field pnlOperacion:Lcom/macnt/v2/personalizados/PJPanelFondo;
+     571: ldc_w         #281                // String First
+     574: invokevirtual #283                // Method add:(Ljava/awt/Component;Ljava/lang/Object;)V
+     577: aload_0
+     578: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+     581: bipush        10
+     583: bipush        10
+     585: bipush        10
+     587: bipush        10
+     589: invokestatic  #197                // Method javax/swing/BorderFactory.createEmptyBorder:(IIII)Ljavax/swing/border/Border;
+     592: invokevirtual #284                // Method javax/swing/JPanel.setBorder:(Ljavax/swing/border/Border;)V
+     595: new           #214                // class java/awt/GridBagLayout
+     598: dup
+     599: invokespecial #216                // Method java/awt/GridBagLayout."<init>":()V
+     602: astore_3
+     603: aload_3
+     604: bipush        27
+     606: newarray       int
+     608: dup
+     609: iconst_0
+     610: iconst_0
+     611: iastore
+     612: dup
+     613: iconst_1
+     614: iconst_5
+     615: iastore
+     616: dup
+     617: iconst_2
+     618: iconst_0
+     619: iastore
+     620: dup
+     621: iconst_3
+     622: iconst_5
+     623: iastore
+     624: dup
+     625: iconst_4
+     626: iconst_0
+     627: iastore
+     628: dup
+     629: iconst_5
+     630: iconst_5
+     631: iastore
+     632: dup
+     633: bipush        6
+     635: iconst_0
+     636: iastore
+     637: dup
+     638: bipush        7
+     640: iconst_5
+     641: iastore
+     642: dup
+     643: bipush        8
+     645: iconst_0
+     646: iastore
+     647: dup
+     648: bipush        9
+     650: iconst_5
+     651: iastore
+     652: dup
+     653: bipush        10
+     655: iconst_0
+     656: iastore
+     657: dup
+     658: bipush        11
+     660: iconst_5
+     661: iastore
+     662: dup
+     663: bipush        12
+     665: iconst_0
+     666: iastore
+     667: dup
+     668: bipush        13
+     670: iconst_5
+     671: iastore
+     672: dup
+     673: bipush        14
+     675: iconst_0
+     676: iastore
+     677: dup
+     678: bipush        15
+     680: iconst_5
+     681: iastore
+     682: dup
+     683: bipush        16
+     685: iconst_0
+     686: iastore
+     687: dup
+     688: bipush        17
+     690: iconst_5
+     691: iastore
+     692: dup
+     693: bipush        18
+     695: iconst_0
+     696: iastore
+     697: dup
+     698: bipush        19
+     700: iconst_5
+     701: iastore
+     702: dup
+     703: bipush        20
+     705: iconst_0
+     706: iastore
+     707: dup
+     708: bipush        21
+     710: iconst_5
+     711: iastore
+     712: dup
+     713: bipush        22
+     715: iconst_0
+     716: iastore
+     717: dup
+     718: bipush        23
+     720: iconst_5
+     721: iastore
+     722: dup
+     723: bipush        24
+     725: iconst_0
+     726: iastore
+     727: dup
+     728: bipush        25
+     730: iconst_5
+     731: iastore
+     732: dup
+     733: bipush        26
+     735: iconst_0
+     736: iastore
+     737: putfield      #285                // Field java/awt/GridBagLayout.columnWidths:[I
+     740: aload_3
+     741: bipush        11
+     743: newarray       int
+     745: dup
+     746: iconst_0
+     747: iconst_0
+     748: iastore
+     749: dup
+     750: iconst_1
+     751: iconst_5
+     752: iastore
+     753: dup
+     754: iconst_2
+     755: iconst_0
+     756: iastore
+     757: dup
+     758: iconst_3
+     759: iconst_5
+     760: iastore
+     761: dup
+     762: iconst_4
+     763: iconst_0
+     764: iastore
+     765: dup
+     766: iconst_5
+     767: iconst_5
+     768: iastore
+     769: dup
+     770: bipush        6
+     772: iconst_0
+     773: iastore
+     774: dup
+     775: bipush        7
+     777: iconst_5
+     778: iastore
+     779: dup
+     780: bipush        8
+     782: iconst_0
+     783: iastore
+     784: dup
+     785: bipush        9
+     787: iconst_5
+     788: iastore
+     789: dup
+     790: bipush        10
+     792: iconst_0
+     793: iastore
+     794: putfield      #289                // Field java/awt/GridBagLayout.rowHeights:[I
+     797: aload_0
+     798: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+     801: aload_3
+     802: invokevirtual #251                // Method javax/swing/JPanel.setLayout:(Ljava/awt/LayoutManager;)V
+     805: aload_0
+     806: getfield      #62                 // Field lblDelCliente:Lcom/macnt/v2/personalizados/PJLabel;
+     809: ldc_w         #292                // String Del cliente
+     812: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+     815: aload_0
+     816: getfield      #62                 // Field lblDelCliente:Lcom/macnt/v2/personalizados/PJLabel;
+     819: ldc_w         #298                // String FiltrosConsultaVentasJceDelCliente
+     822: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+     825: aload_0
+     826: getfield      #62                 // Field lblDelCliente:Lcom/macnt/v2/personalizados/PJLabel;
+     829: ldc_w         #303                // String <Not Set>
+     832: invokevirtual #305                // Method com/macnt/v2/personalizados/PJLabel.setNuevoNombre:(Ljava/lang/String;)V
+     835: new           #229                // class java/awt/GridBagConstraints
+     838: dup
+     839: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+     842: astore_1
+     843: aload_1
+     844: iconst_0
+     845: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+     848: aload_1
+     849: iconst_0
+     850: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+     853: aload_1
+     854: bipush        17
+     856: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+     859: aload_0
+     860: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+     863: aload_0
+     864: getfield      #62                 // Field lblDelCliente:Lcom/macnt/v2/personalizados/PJLabel;
+     867: aload_1
+     868: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+     871: aload_0
+     872: getfield      #66                 // Field lblAlCliente:Lcom/macnt/v2/personalizados/PJLabel;
+     875: ldc_w         #309                // String Al cliente
+     878: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+     881: aload_0
+     882: getfield      #66                 // Field lblAlCliente:Lcom/macnt/v2/personalizados/PJLabel;
+     885: ldc_w         #311                // String FiltrosConsultaVentasJceAlCliente
+     888: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+     891: aload_0
+     892: getfield      #66                 // Field lblAlCliente:Lcom/macnt/v2/personalizados/PJLabel;
+     895: ldc_w         #303                // String <Not Set>
+     898: invokevirtual #305                // Method com/macnt/v2/personalizados/PJLabel.setNuevoNombre:(Ljava/lang/String;)V
+     901: new           #229                // class java/awt/GridBagConstraints
+     904: dup
+     905: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+     908: astore_1
+     909: aload_1
+     910: iconst_0
+     911: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+     914: aload_1
+     915: iconst_2
+     916: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+     919: aload_1
+     920: bipush        17
+     922: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+     925: aload_0
+     926: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+     929: aload_0
+     930: getfield      #66                 // Field lblAlCliente:Lcom/macnt/v2/personalizados/PJLabel;
+     933: aload_1
+     934: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+     937: aload_0
+     938: getfield      #69                 // Field lblAlmacen:Lcom/macnt/v2/personalizados/PJLabel;
+     941: ldc_w         #313                // String Almacen
+     944: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+     947: aload_0
+     948: getfield      #69                 // Field lblAlmacen:Lcom/macnt/v2/personalizados/PJLabel;
+     951: ldc_w         #315                // String FiltrosConsultaComprasJcbAlmacen
+     954: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+     957: aload_0
+     958: getfield      #69                 // Field lblAlmacen:Lcom/macnt/v2/personalizados/PJLabel;
+     961: ldc_w         #303                // String <Not Set>
+     964: invokevirtual #305                // Method com/macnt/v2/personalizados/PJLabel.setNuevoNombre:(Ljava/lang/String;)V
+     967: new           #229                // class java/awt/GridBagConstraints
+     970: dup
+     971: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+     974: astore_1
+     975: aload_1
+     976: iconst_4
+     977: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+     980: aload_1
+     981: iconst_2
+     982: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+     985: aload_1
+     986: bipush        17
+     988: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+     991: aload_1
+     992: new           #317                // class java/awt/Insets
+     995: dup
+     996: iconst_0
+     997: bipush        10
+     999: iconst_0
+    1000: iconst_0
+    1001: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    1004: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    1007: aload_0
+    1008: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1011: aload_0
+    1012: getfield      #69                 // Field lblAlmacen:Lcom/macnt/v2/personalizados/PJLabel;
+    1015: aload_1
+    1016: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1019: aload_0
+    1020: getfield      #72                 // Field lblStatus:Lcom/macnt/v2/personalizados/PJLabel;
+    1023: ldc_w         #326                // String Estatus
+    1026: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    1029: aload_0
+    1030: getfield      #72                 // Field lblStatus:Lcom/macnt/v2/personalizados/PJLabel;
+    1033: ldc_w         #328                // String FiltrosConsultaComprasCbxStatus
+    1036: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+    1039: aload_0
+    1040: getfield      #72                 // Field lblStatus:Lcom/macnt/v2/personalizados/PJLabel;
+    1043: ldc_w         #303                // String <Not Set>
+    1046: invokevirtual #305                // Method com/macnt/v2/personalizados/PJLabel.setNuevoNombre:(Ljava/lang/String;)V
+    1049: new           #229                // class java/awt/GridBagConstraints
+    1052: dup
+    1053: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1056: astore_1
+    1057: aload_1
+    1058: iconst_4
+    1059: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1062: aload_1
+    1063: iconst_0
+    1064: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1067: aload_1
+    1068: bipush        17
+    1070: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1073: aload_1
+    1074: new           #317                // class java/awt/Insets
+    1077: dup
+    1078: iconst_0
+    1079: bipush        10
+    1081: iconst_0
+    1082: iconst_0
+    1083: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    1086: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    1089: aload_0
+    1090: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1093: aload_0
+    1094: getfield      #72                 // Field lblStatus:Lcom/macnt/v2/personalizados/PJLabel;
+    1097: aload_1
+    1098: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1101: aload_0
+    1102: getfield      #75                 // Field lblDeFecha:Lcom/macnt/v2/personalizados/PJLabel;
+    1105: ldc_w         #330                // String De la fecha
+    1108: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    1111: aload_0
+    1112: getfield      #75                 // Field lblDeFecha:Lcom/macnt/v2/personalizados/PJLabel;
+    1115: ldc_w         #332                // String FiltrosConsultaComprasDpkDeFecha
+    1118: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+    1121: aload_0
+    1122: getfield      #75                 // Field lblDeFecha:Lcom/macnt/v2/personalizados/PJLabel;
+    1125: ldc_w         #303                // String <Not Set>
+    1128: invokevirtual #305                // Method com/macnt/v2/personalizados/PJLabel.setNuevoNombre:(Ljava/lang/String;)V
+    1131: new           #229                // class java/awt/GridBagConstraints
+    1134: dup
+    1135: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1138: astore_1
+    1139: aload_1
+    1140: bipush        16
+    1142: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1145: aload_1
+    1146: iconst_0
+    1147: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1150: aload_1
+    1151: bipush        17
+    1153: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1156: aload_1
+    1157: new           #317                // class java/awt/Insets
+    1160: dup
+    1161: iconst_0
+    1162: bipush        10
+    1164: iconst_0
+    1165: iconst_0
+    1166: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    1169: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    1172: aload_0
+    1173: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1176: aload_0
+    1177: getfield      #75                 // Field lblDeFecha:Lcom/macnt/v2/personalizados/PJLabel;
+    1180: aload_1
+    1181: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1184: aload_0
+    1185: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1188: new           #218                // class java/awt/Dimension
+    1191: dup
+    1192: sipush        150
+    1195: bipush        22
+    1197: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    1200: invokevirtual #334                // Method com/macnt/v2/personalizados/PJXDatePicker.setMaximumSize:(Ljava/awt/Dimension;)V
+    1203: aload_0
+    1204: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1207: new           #218                // class java/awt/Dimension
+    1210: dup
+    1211: sipush        150
+    1214: bipush        22
+    1216: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    1219: invokevirtual #337                // Method com/macnt/v2/personalizados/PJXDatePicker.setMinimumSize:(Ljava/awt/Dimension;)V
+    1222: aload_0
+    1223: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1226: ldc_w         #332                // String FiltrosConsultaComprasDpkDeFecha
+    1229: invokevirtual #340                // Method com/macnt/v2/personalizados/PJXDatePicker.setName:(Ljava/lang/String;)V
+    1232: aload_0
+    1233: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1236: new           #218                // class java/awt/Dimension
+    1239: dup
+    1240: bipush        100
+    1242: bipush        22
+    1244: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    1247: invokevirtual #341                // Method com/macnt/v2/personalizados/PJXDatePicker.setPreferredSize:(Ljava/awt/Dimension;)V
+    1250: new           #229                // class java/awt/GridBagConstraints
+    1253: dup
+    1254: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1257: astore_1
+    1258: aload_1
+    1259: bipush        18
+    1261: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1264: aload_1
+    1265: iconst_0
+    1266: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1269: aload_1
+    1270: bipush        18
+    1272: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1275: aload_0
+    1276: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1279: aload_0
+    1280: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1283: aload_1
+    1284: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1287: aload_0
+    1288: getfield      #85                 // Field lblAFecha:Lcom/macnt/v2/personalizados/PJLabel;
+    1291: ldc_w         #342                // String A la fecha
+    1294: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    1297: aload_0
+    1298: getfield      #85                 // Field lblAFecha:Lcom/macnt/v2/personalizados/PJLabel;
+    1301: ldc_w         #344                // String FiltrosConsultaComprasDpkAFecha
+    1304: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+    1307: aload_0
+    1308: getfield      #85                 // Field lblAFecha:Lcom/macnt/v2/personalizados/PJLabel;
+    1311: ldc_w         #303                // String <Not Set>
+    1314: invokevirtual #305                // Method com/macnt/v2/personalizados/PJLabel.setNuevoNombre:(Ljava/lang/String;)V
+    1317: new           #229                // class java/awt/GridBagConstraints
+    1320: dup
+    1321: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1324: astore_1
+    1325: aload_1
+    1326: bipush        16
+    1328: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1331: aload_1
+    1332: iconst_2
+    1333: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1336: aload_1
+    1337: bipush        17
+    1339: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1342: aload_1
+    1343: new           #317                // class java/awt/Insets
+    1346: dup
+    1347: iconst_0
+    1348: bipush        10
+    1350: iconst_0
+    1351: iconst_0
+    1352: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    1355: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    1358: aload_0
+    1359: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1362: aload_0
+    1363: getfield      #85                 // Field lblAFecha:Lcom/macnt/v2/personalizados/PJLabel;
+    1366: aload_1
+    1367: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1370: aload_0
+    1371: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1374: new           #218                // class java/awt/Dimension
+    1377: dup
+    1378: sipush        150
+    1381: bipush        22
+    1383: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    1386: invokevirtual #334                // Method com/macnt/v2/personalizados/PJXDatePicker.setMaximumSize:(Ljava/awt/Dimension;)V
+    1389: aload_0
+    1390: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1393: new           #218                // class java/awt/Dimension
+    1396: dup
+    1397: sipush        150
+    1400: bipush        22
+    1402: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    1405: invokevirtual #337                // Method com/macnt/v2/personalizados/PJXDatePicker.setMinimumSize:(Ljava/awt/Dimension;)V
+    1408: aload_0
+    1409: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1412: ldc_w         #344                // String FiltrosConsultaComprasDpkAFecha
+    1415: invokevirtual #340                // Method com/macnt/v2/personalizados/PJXDatePicker.setName:(Ljava/lang/String;)V
+    1418: aload_0
+    1419: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1422: new           #218                // class java/awt/Dimension
+    1425: dup
+    1426: bipush        100
+    1428: bipush        22
+    1430: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    1433: invokevirtual #341                // Method com/macnt/v2/personalizados/PJXDatePicker.setPreferredSize:(Ljava/awt/Dimension;)V
+    1436: new           #229                // class java/awt/GridBagConstraints
+    1439: dup
+    1440: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1443: astore_1
+    1444: aload_1
+    1445: bipush        18
+    1447: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1450: aload_1
+    1451: iconst_2
+    1452: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1455: aload_1
+    1456: bipush        18
+    1458: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1461: aload_0
+    1462: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1465: aload_0
+    1466: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+    1469: aload_1
+    1470: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1473: aload_0
+    1474: getfield      #94                 // Field cmbEstatus:Lcom/macropro/swing/JCheckComboBox;
+    1477: ldc_w         #346                // String FiltrosConsultaVentasCmbStatus
+    1480: invokevirtual #348                // Method com/macropro/swing/JCheckComboBox.setName:(Ljava/lang/String;)V
+    1483: new           #229                // class java/awt/GridBagConstraints
+    1486: dup
+    1487: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1490: astore_1
+    1491: aload_1
+    1492: bipush        6
+    1494: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1497: aload_1
+    1498: iconst_0
+    1499: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1502: aload_1
+    1503: iconst_3
+    1504: putfield      #349                // Field java/awt/GridBagConstraints.gridwidth:I
+    1507: aload_1
+    1508: bipush        17
+    1510: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1513: aload_0
+    1514: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1517: aload_0
+    1518: getfield      #94                 // Field cmbEstatus:Lcom/macropro/swing/JCheckComboBox;
+    1521: aload_1
+    1522: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1525: aload_0
+    1526: getfield      #98                 // Field lblArticulo:Lcom/macnt/v2/personalizados/PJLabel;
+    1529: ldc_w         #352                // String Articulo
+    1532: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    1535: aload_0
+    1536: getfield      #98                 // Field lblArticulo:Lcom/macnt/v2/personalizados/PJLabel;
+    1539: ldc_w         #354                // String FiltrosConsultaComprasJceArticulo
+    1542: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+    1545: new           #229                // class java/awt/GridBagConstraints
+    1548: dup
+    1549: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1552: astore_1
+    1553: aload_1
+    1554: bipush        20
+    1556: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1559: aload_1
+    1560: iconst_2
+    1561: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1564: aload_1
+    1565: bipush        17
+    1567: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1570: aload_1
+    1571: new           #317                // class java/awt/Insets
+    1574: dup
+    1575: iconst_0
+    1576: bipush        10
+    1578: iconst_0
+    1579: iconst_0
+    1580: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    1583: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    1586: aload_0
+    1587: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1590: aload_0
+    1591: getfield      #98                 // Field lblArticulo:Lcom/macnt/v2/personalizados/PJLabel;
+    1594: aload_1
+    1595: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1598: aload_0
+    1599: getfield      #101                // Field lblFolio:Lcom/macnt/v2/personalizados/PJLabel;
+    1602: ldc_w         #356                // String Folio
+    1605: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    1608: aload_0
+    1609: getfield      #101                // Field lblFolio:Lcom/macnt/v2/personalizados/PJLabel;
+    1612: ldc_w         #358                // String FiltrosConsultaVentasJcbFolio
+    1615: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+    1618: new           #229                // class java/awt/GridBagConstraints
+    1621: dup
+    1622: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1625: astore_1
+    1626: aload_1
+    1627: bipush        20
+    1629: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1632: aload_1
+    1633: bipush        6
+    1635: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1638: aload_1
+    1639: bipush        17
+    1641: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1644: aload_1
+    1645: new           #317                // class java/awt/Insets
+    1648: dup
+    1649: iconst_0
+    1650: bipush        10
+    1652: iconst_0
+    1653: iconst_0
+    1654: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    1657: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    1660: aload_0
+    1661: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1664: aload_0
+    1665: getfield      #101                // Field lblFolio:Lcom/macnt/v2/personalizados/PJLabel;
+    1668: aload_1
+    1669: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1672: new           #229                // class java/awt/GridBagConstraints
+    1675: dup
+    1676: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1679: astore_1
+    1680: aload_1
+    1681: bipush        26
+    1683: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1686: aload_1
+    1687: iconst_0
+    1688: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1691: aload_1
+    1692: bipush        7
+    1694: putfield      #360                // Field java/awt/GridBagConstraints.gridheight:I
+    1697: aload_1
+    1698: dconst_1
+    1699: putfield      #277                // Field java/awt/GridBagConstraints.weightx:D
+    1702: aload_0
+    1703: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1706: aload_0
+    1707: getfield      #104                // Field jPanel1:Ljavax/swing/JPanel;
+    1710: aload_1
+    1711: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1714: new           #229                // class java/awt/GridBagConstraints
+    1717: dup
+    1718: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1721: astore_1
+    1722: aload_1
+    1723: iconst_0
+    1724: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1727: aload_1
+    1728: bipush        8
+    1730: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1733: aload_1
+    1734: bipush        21
+    1736: putfield      #349                // Field java/awt/GridBagConstraints.gridwidth:I
+    1739: aload_1
+    1740: dconst_1
+    1741: putfield      #363                // Field java/awt/GridBagConstraints.weighty:D
+    1744: aload_0
+    1745: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1748: aload_0
+    1749: getfield      #107                // Field jPanel2:Ljavax/swing/JPanel;
+    1752: aload_1
+    1753: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1756: aload_0
+    1757: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+    1760: new           #218                // class java/awt/Dimension
+    1763: dup
+    1764: bipush        100
+    1766: bipush        20
+    1768: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    1771: invokevirtual #366                // Method com/macropro/swing/JCheckComboBox.setMinimumSize:(Ljava/awt/Dimension;)V
+    1774: aload_0
+    1775: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+    1778: ldc_w         #367                // String FiltrosConsultaVentasCmbMoneda
+    1781: invokevirtual #348                // Method com/macropro/swing/JCheckComboBox.setName:(Ljava/lang/String;)V
+    1784: aload_0
+    1785: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+    1788: new           #218                // class java/awt/Dimension
+    1791: dup
+    1792: bipush        100
+    1794: bipush        20
+    1796: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    1799: invokevirtual #369                // Method com/macropro/swing/JCheckComboBox.setPreferredSize:(Ljava/awt/Dimension;)V
+    1802: new           #229                // class java/awt/GridBagConstraints
+    1805: dup
+    1806: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1809: astore_1
+    1810: aload_1
+    1811: bipush        14
+    1813: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1816: aload_1
+    1817: iconst_0
+    1818: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1821: aload_1
+    1822: bipush        17
+    1824: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1827: aload_0
+    1828: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1831: aload_0
+    1832: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+    1835: aload_1
+    1836: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1839: aload_0
+    1840: getfield      #113                // Field lblMoneda:Lcom/macnt/v2/personalizados/PJLabel;
+    1843: ldc_w         #370                // String Moneda
+    1846: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    1849: aload_0
+    1850: getfield      #113                // Field lblMoneda:Lcom/macnt/v2/personalizados/PJLabel;
+    1853: ldc_w         #372                // String FiltrosConsultaComprasCbxMoneda
+    1856: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+    1859: aload_0
+    1860: getfield      #113                // Field lblMoneda:Lcom/macnt/v2/personalizados/PJLabel;
+    1863: ldc_w         #303                // String <Not Set>
+    1866: invokevirtual #305                // Method com/macnt/v2/personalizados/PJLabel.setNuevoNombre:(Ljava/lang/String;)V
+    1869: new           #229                // class java/awt/GridBagConstraints
+    1872: dup
+    1873: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1876: astore_1
+    1877: aload_1
+    1878: bipush        10
+    1880: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1883: aload_1
+    1884: iconst_0
+    1885: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1888: aload_1
+    1889: bipush        17
+    1891: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1894: aload_1
+    1895: new           #317                // class java/awt/Insets
+    1898: dup
+    1899: iconst_0
+    1900: bipush        10
+    1902: iconst_0
+    1903: iconst_0
+    1904: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    1907: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    1910: aload_0
+    1911: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1914: aload_0
+    1915: getfield      #113                // Field lblMoneda:Lcom/macnt/v2/personalizados/PJLabel;
+    1918: aload_1
+    1919: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1922: aload_0
+    1923: getfield      #116                // Field lblComentarios:Lcom/macnt/v2/personalizados/PJLabel;
+    1926: ldc_w         #374                // String Comentario detalle
+    1929: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    1932: new           #229                // class java/awt/GridBagConstraints
+    1935: dup
+    1936: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    1939: astore_1
+    1940: aload_1
+    1941: iconst_4
+    1942: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    1945: aload_1
+    1946: iconst_4
+    1947: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    1950: aload_1
+    1951: iconst_5
+    1952: putfield      #349                // Field java/awt/GridBagConstraints.gridwidth:I
+    1955: aload_1
+    1956: bipush        17
+    1958: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    1961: aload_1
+    1962: new           #317                // class java/awt/Insets
+    1965: dup
+    1966: iconst_0
+    1967: bipush        10
+    1969: iconst_0
+    1970: iconst_0
+    1971: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    1974: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    1977: aload_0
+    1978: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    1981: aload_0
+    1982: getfield      #116                // Field lblComentarios:Lcom/macnt/v2/personalizados/PJLabel;
+    1985: aload_1
+    1986: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    1989: aload_0
+    1990: getfield      #122                // Field txtComentarios:Lcom/macnt/v2/personalizados/PJTextField;
+    1993: new           #218                // class java/awt/Dimension
+    1996: dup
+    1997: sipush        400
+    2000: bipush        24
+    2002: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    2005: invokevirtual #376                // Method com/macnt/v2/personalizados/PJTextField.setPreferredSize:(Ljava/awt/Dimension;)V
+    2008: aload_0
+    2009: getfield      #122                // Field txtComentarios:Lcom/macnt/v2/personalizados/PJTextField;
+    2012: iconst_1
+    2013: invokevirtual #377                // Method com/macnt/v2/personalizados/PJTextField.setSoloTextoLibre:(Z)V
+    2016: new           #229                // class java/awt/GridBagConstraints
+    2019: dup
+    2020: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2023: astore_1
+    2024: aload_1
+    2025: bipush        6
+    2027: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2030: aload_1
+    2031: iconst_4
+    2032: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2035: aload_1
+    2036: bipush        13
+    2038: putfield      #349                // Field java/awt/GridBagConstraints.gridwidth:I
+    2041: aload_1
+    2042: bipush        17
+    2044: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2047: aload_1
+    2048: new           #317                // class java/awt/Insets
+    2051: dup
+    2052: iconst_0
+    2053: bipush        50
+    2055: iconst_0
+    2056: iconst_0
+    2057: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    2060: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    2063: aload_0
+    2064: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2067: aload_0
+    2068: getfield      #122                // Field txtComentarios:Lcom/macnt/v2/personalizados/PJTextField;
+    2071: aload_1
+    2072: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2075: new           #229                // class java/awt/GridBagConstraints
+    2078: dup
+    2079: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2082: astore_1
+    2083: aload_1
+    2084: bipush        24
+    2086: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2089: aload_1
+    2090: bipush        6
+    2092: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2095: aload_1
+    2096: bipush        18
+    2098: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2101: aload_0
+    2102: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2105: aload_0
+    2106: getfield      #129                // Field jbFolio:Lcom/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta;
+    2109: aload_1
+    2110: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2113: aload_0
+    2114: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+    2117: bipush        16
+    2119: invokevirtual #381                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.setColumnasTextoClave:(I)V
+    2122: aload_0
+    2123: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+    2126: iconst_0
+    2127: invokevirtual #385                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.setColumnasTextoDescripcion:(I)V
+    2130: aload_0
+    2131: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+    2134: new           #218                // class java/awt/Dimension
+    2137: dup
+    2138: sipush        200
+    2141: bipush        22
+    2143: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    2146: invokevirtual #388                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.setPreferredSize:(Ljava/awt/Dimension;)V
+    2149: new           #229                // class java/awt/GridBagConstraints
+    2152: dup
+    2153: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2156: astore_1
+    2157: aload_1
+    2158: iconst_2
+    2159: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2162: aload_1
+    2163: iconst_0
+    2164: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2167: aload_1
+    2168: bipush        21
+    2170: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2173: aload_0
+    2174: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2177: aload_0
+    2178: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+    2181: aload_1
+    2182: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2185: aload_0
+    2186: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+    2189: bipush        16
+    2191: invokevirtual #381                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.setColumnasTextoClave:(I)V
+    2194: aload_0
+    2195: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+    2198: iconst_0
+    2199: invokevirtual #385                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.setColumnasTextoDescripcion:(I)V
+    2202: aload_0
+    2203: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+    2206: new           #218                // class java/awt/Dimension
+    2209: dup
+    2210: sipush        170
+    2213: bipush        22
+    2215: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    2218: invokevirtual #389                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.setMinimumSize:(Ljava/awt/Dimension;)V
+    2221: aload_0
+    2222: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+    2225: new           #218                // class java/awt/Dimension
+    2228: dup
+    2229: sipush        200
+    2232: bipush        22
+    2234: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    2237: invokevirtual #388                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.setPreferredSize:(Ljava/awt/Dimension;)V
+    2240: new           #229                // class java/awt/GridBagConstraints
+    2243: dup
+    2244: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2247: astore_1
+    2248: aload_1
+    2249: iconst_2
+    2250: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2253: aload_1
+    2254: iconst_2
+    2255: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2258: aload_1
+    2259: bipush        21
+    2261: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2264: aload_0
+    2265: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2268: aload_0
+    2269: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+    2272: aload_1
+    2273: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2276: aload_0
+    2277: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+    2280: bipush        25
+    2282: invokevirtual #390                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.setColumnasTextoDescripcion:(I)V
+    2285: aload_0
+    2286: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+    2289: new           #391                // class java/awt/Cursor
+    2292: dup
+    2293: iconst_0
+    2294: invokespecial #393                // Method java/awt/Cursor."<init>":(I)V
+    2297: invokevirtual #395                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.setCursor:(Ljava/awt/Cursor;)V
+    2300: aload_0
+    2301: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+    2304: new           #218                // class java/awt/Dimension
+    2307: dup
+    2308: sipush        350
+    2311: bipush        22
+    2313: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    2316: invokevirtual #399                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.setMaximumSize:(Ljava/awt/Dimension;)V
+    2319: aload_0
+    2320: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+    2323: new           #218                // class java/awt/Dimension
+    2326: dup
+    2327: sipush        350
+    2330: bipush        22
+    2332: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    2335: invokevirtual #400                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.setMinimumSize:(Ljava/awt/Dimension;)V
+    2338: aload_0
+    2339: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+    2342: new           #218                // class java/awt/Dimension
+    2345: dup
+    2346: sipush        350
+    2349: bipush        22
+    2351: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    2354: invokevirtual #401                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.setPreferredSize:(Ljava/awt/Dimension;)V
+    2357: aload_0
+    2358: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+    2361: iconst_0
+    2362: invokevirtual #402                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.setVerifyInputWhenFocusTarget:(Z)V
+    2365: new           #229                // class java/awt/GridBagConstraints
+    2368: dup
+    2369: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2372: astore_1
+    2373: aload_1
+    2374: bipush        6
+    2376: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2379: aload_1
+    2380: iconst_2
+    2381: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2384: aload_1
+    2385: bipush        9
+    2387: putfield      #349                // Field java/awt/GridBagConstraints.gridwidth:I
+    2390: aload_1
+    2391: bipush        18
+    2393: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2396: aload_0
+    2397: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2400: aload_0
+    2401: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+    2404: aload_1
+    2405: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2408: aload_0
+    2409: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    2412: bipush        21
+    2414: invokevirtual #405                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.setColumnasTextoClave:(I)V
+    2417: aload_0
+    2418: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    2421: iconst_0
+    2422: invokevirtual #406                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.setColumnasTextoDescripcion:(I)V
+    2425: aload_0
+    2426: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    2429: new           #391                // class java/awt/Cursor
+    2432: dup
+    2433: iconst_0
+    2434: invokespecial #393                // Method java/awt/Cursor."<init>":(I)V
+    2437: invokevirtual #407                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.setCursor:(Ljava/awt/Cursor;)V
+    2440: aload_0
+    2441: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    2444: new           #218                // class java/awt/Dimension
+    2447: dup
+    2448: sipush        200
+    2451: bipush        22
+    2453: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    2456: invokevirtual #408                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.setMaximumSize:(Ljava/awt/Dimension;)V
+    2459: aload_0
+    2460: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    2463: new           #218                // class java/awt/Dimension
+    2466: dup
+    2467: sipush        200
+    2470: bipush        22
+    2472: invokespecial #220                // Method java/awt/Dimension."<init>":(II)V
+    2475: invokevirtual #409                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.setMinimumSize:(Ljava/awt/Dimension;)V
+    2478: aload_0
+    2479: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    2482: iconst_0
+    2483: invokevirtual #410                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.setVerifyInputWhenFocusTarget:(Z)V
+    2486: new           #229                // class java/awt/GridBagConstraints
+    2489: dup
+    2490: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2493: astore_1
+    2494: aload_1
+    2495: bipush        24
+    2497: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2500: aload_1
+    2501: iconst_2
+    2502: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2505: aload_1
+    2506: bipush        18
+    2508: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2511: aload_0
+    2512: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2515: aload_0
+    2516: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    2519: aload_1
+    2520: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2523: new           #229                // class java/awt/GridBagConstraints
+    2526: dup
+    2527: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2530: astore_1
+    2531: aload_1
+    2532: bipush        24
+    2534: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2537: aload_1
+    2538: iconst_0
+    2539: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2542: aload_1
+    2543: iconst_3
+    2544: putfield      #349                // Field java/awt/GridBagConstraints.gridwidth:I
+    2547: aload_1
+    2548: bipush        21
+    2550: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2553: aload_0
+    2554: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2557: aload_0
+    2558: getfield      #160                // Field jbClasificacion:Lcom/macnt/v2/inv/busqueda/JBuscadorInvClasificacion;
+    2561: aload_1
+    2562: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2565: aload_0
+    2566: getfield      #167                // Field jLabel12:Ljavax/swing/JLabel;
+    2569: ldc_w         #411                // String Clasificaci�n
+    2572: invokevirtual #413                // Method javax/swing/JLabel.setText:(Ljava/lang/String;)V
+    2575: aload_0
+    2576: getfield      #167                // Field jLabel12:Ljavax/swing/JLabel;
+    2579: ldc_w         #414                // String FiltroReporteVenArticulosClasificacion
+    2582: invokevirtual #416                // Method javax/swing/JLabel.setName:(Ljava/lang/String;)V
+    2585: new           #229                // class java/awt/GridBagConstraints
+    2588: dup
+    2589: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2592: astore_1
+    2593: aload_1
+    2594: bipush        20
+    2596: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2599: aload_1
+    2600: iconst_0
+    2601: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2604: aload_1
+    2605: bipush        17
+    2607: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2610: aload_1
+    2611: new           #317                // class java/awt/Insets
+    2614: dup
+    2615: iconst_0
+    2616: bipush        10
+    2618: iconst_0
+    2619: iconst_0
+    2620: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    2623: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    2626: aload_0
+    2627: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2630: aload_0
+    2631: getfield      #167                // Field jLabel12:Ljavax/swing/JLabel;
+    2634: aload_1
+    2635: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2638: aload_0
+    2639: getfield      #171                // Field lblVendedorDetalle:Lcom/macnt/v2/personalizados/PJLabel;
+    2642: ldc_w         #417                // String Vendedor detalle
+    2645: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    2648: new           #229                // class java/awt/GridBagConstraints
+    2651: dup
+    2652: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2655: astore_1
+    2656: aload_1
+    2657: iconst_0
+    2658: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2661: aload_1
+    2662: bipush        6
+    2664: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2667: aload_1
+    2668: bipush        17
+    2670: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2673: aload_0
+    2674: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2677: aload_0
+    2678: getfield      #171                // Field lblVendedorDetalle:Lcom/macnt/v2/personalizados/PJLabel;
+    2681: aload_1
+    2682: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2685: new           #229                // class java/awt/GridBagConstraints
+    2688: dup
+    2689: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2692: astore_1
+    2693: aload_1
+    2694: iconst_2
+    2695: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2698: aload_1
+    2699: bipush        6
+    2701: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2704: aload_1
+    2705: bipush        21
+    2707: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2710: aload_0
+    2711: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2714: aload_0
+    2715: getfield      #177                // Field jbVendedorDetalle:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+    2718: aload_1
+    2719: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2722: aload_0
+    2723: getfield      #181                // Field lblMarca:Lcom/macnt/v2/personalizados/PJLabel;
+    2726: ldc_w         #419                // String Marca
+    2729: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    2732: aload_0
+    2733: getfield      #181                // Field lblMarca:Lcom/macnt/v2/personalizados/PJLabel;
+    2736: ldc_w         #421                // String
+    2739: invokevirtual #300                // Method com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+    2742: new           #229                // class java/awt/GridBagConstraints
+    2745: dup
+    2746: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2749: astore_1
+    2750: aload_1
+    2751: bipush        20
+    2753: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2756: aload_1
+    2757: iconst_4
+    2758: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2761: aload_1
+    2762: bipush        17
+    2764: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2767: aload_1
+    2768: new           #317                // class java/awt/Insets
+    2771: dup
+    2772: iconst_0
+    2773: bipush        10
+    2775: iconst_0
+    2776: iconst_0
+    2777: invokespecial #319                // Method java/awt/Insets."<init>":(IIII)V
+    2780: putfield      #322                // Field java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+    2783: aload_0
+    2784: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2787: aload_0
+    2788: getfield      #181                // Field lblMarca:Lcom/macnt/v2/personalizados/PJLabel;
+    2791: aload_1
+    2792: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2795: new           #229                // class java/awt/GridBagConstraints
+    2798: dup
+    2799: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2802: astore_1
+    2803: aload_1
+    2804: bipush        24
+    2806: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2809: aload_1
+    2810: iconst_4
+    2811: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2814: aload_0
+    2815: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2818: aload_0
+    2819: getfield      #187                // Field jbMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorInvMarca;
+    2822: aload_1
+    2823: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2826: aload_0
+    2827: getfield      #191                // Field lblVendedor:Lcom/macnt/v2/personalizados/PJLabel;
+    2830: ldc_w         #423                // String Vendedor
+    2833: invokevirtual #294                // Method com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+    2836: new           #229                // class java/awt/GridBagConstraints
+    2839: dup
+    2840: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2843: astore_1
+    2844: aload_1
+    2845: iconst_0
+    2846: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2849: aload_1
+    2850: iconst_4
+    2851: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2854: aload_1
+    2855: bipush        17
+    2857: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2860: aload_0
+    2861: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2864: aload_0
+    2865: getfield      #191                // Field lblVendedor:Lcom/macnt/v2/personalizados/PJLabel;
+    2868: aload_1
+    2869: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2872: new           #229                // class java/awt/GridBagConstraints
+    2875: dup
+    2876: invokespecial #231                // Method java/awt/GridBagConstraints."<init>":()V
+    2879: astore_1
+    2880: aload_1
+    2881: iconst_2
+    2882: putfield      #232                // Field java/awt/GridBagConstraints.gridx:I
+    2885: aload_1
+    2886: iconst_4
+    2887: putfield      #236                // Field java/awt/GridBagConstraints.gridy:I
+    2890: aload_1
+    2891: bipush        21
+    2893: putfield      #239                // Field java/awt/GridBagConstraints.anchor:I
+    2896: aload_0
+    2897: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2900: aload_0
+    2901: getfield      #194                // Field jbVendedor:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+    2904: aload_1
+    2905: invokevirtual #308                // Method javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2908: aload_0
+    2909: aload_0
+    2910: getfield      #56                 // Field pnlFiltros:Ljavax/swing/JPanel;
+    2913: ldc_w         #425                // String Center
+    2916: invokevirtual #283                // Method add:(Ljava/awt/Component;Ljava/lang/Object;)V
+    2919: return
+
+  public void panelOperaciones(java.util.List);
+    Code:
+       0: aload_0
+       1: getfield      #48                 // Field pnlOperaciones:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;
+       4: aload_1
+       5: getstatic     #427                // Field com/macnt/v2/consultas/GenTipoOperacionCheckPanel$EnumTipoOperacion.TODO:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel$EnumTipoOperacion;
+       8: getstatic     #433                // Field com/macnt/ven/enums/VenTipoOperacionEnum.FACTURA:Lcom/macnt/ven/enums/VenTipoOperacionEnum;
+      11: invokevirtual #439                // Method com/macnt/ven/enums/VenTipoOperacionEnum.getId:()Ljava/lang/Long;
+      14: iconst_1
+      15: new           #443                // class com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$OperacionesCheckListener
+      18: dup
+      19: aload_0
+      20: invokespecial #445                // Method com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$OperacionesCheckListener."<init>":(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V
+      23: invokevirtual #446                // Method com/macnt/v2/consultas/GenTipoOperacionCheckPanel.inicializaTiposOperacion:(Ljava/util/List;Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel$EnumTipoOperacion;Ljava/lang/Long;ZLorg/japura/gui/event/ListCheckListener;)V
+      26: return
+
+  public java.util.List<javax.swing.JComponent> getFocusList();
+    Code:
+       0: new           #450                // class java/util/ArrayList
+       3: dup
+       4: aload_0
+       5: getfield      #48                 // Field pnlOperaciones:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;
+       8: invokevirtual #452                // Method com/macnt/v2/consultas/GenTipoOperacionCheckPanel.getFocusList:()Ljava/util/List;
+      11: invokespecial #456                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      14: astore_1
+      15: aload_1
+      16: aload_0
+      17: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+      20: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      25: pop
+      26: aload_1
+      27: aload_0
+      28: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+      31: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: aload_0
+      39: getfield      #94                 // Field cmbEstatus:Lcom/macropro/swing/JCheckComboBox;
+      42: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      47: pop
+      48: aload_1
+      49: aload_0
+      50: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+      53: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      58: pop
+      59: aload_1
+      60: aload_0
+      61: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+      64: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      69: pop
+      70: aload_1
+      71: aload_0
+      72: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+      75: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      80: pop
+      81: aload_1
+      82: aload_0
+      83: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+      86: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      91: pop
+      92: aload_1
+      93: aload_0
+      94: getfield      #160                // Field jbClasificacion:Lcom/macnt/v2/inv/busqueda/JBuscadorInvClasificacion;
+      97: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     102: pop
+     103: aload_1
+     104: aload_0
+     105: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+     108: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     113: pop
+     114: aload_1
+     115: aload_0
+     116: getfield      #187                // Field jbMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorInvMarca;
+     119: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     124: pop
+     125: aload_1
+     126: aload_0
+     127: getfield      #129                // Field jbFolio:Lcom/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta;
+     130: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     135: pop
+     136: aload_1
+     137: aload_0
+     138: getfield      #194                // Field jbVendedor:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     141: invokeinterface #459,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     146: pop
+     147: aload_1
+     148: areturn
+
+  public void limpiarComponentes();
+    Code:
+       0: aload_0
+       1: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+       4: invokevirtual #464                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.limpiar:()V
+       7: aload_0
+       8: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+      11: invokevirtual #464                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.limpiar:()V
+      14: aload_0
+      15: getfield      #94                 // Field cmbEstatus:Lcom/macropro/swing/JCheckComboBox;
+      18: invokevirtual #467                // Method com/macropro/swing/JCheckComboBox.getModel:()Lorg/japura/gui/model/ListCheckModel;
+      21: invokeinterface #471,  1          // InterfaceMethod org/japura/gui/model/ListCheckModel.checkAll:()V
+      26: aload_0
+      27: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+      30: invokevirtual #467                // Method com/macropro/swing/JCheckComboBox.getModel:()Lorg/japura/gui/model/ListCheckModel;
+      33: invokeinterface #471,  1          // InterfaceMethod org/japura/gui/model/ListCheckModel.checkAll:()V
+      38: aload_0
+      39: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+      42: invokevirtual #476                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.limpiar:()V
+      45: invokestatic  #477                // Method java/util/Calendar.getInstance:()Ljava/util/Calendar;
+      48: astore_1
+      49: aload_0
+      50: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+      53: aload_1
+      54: invokevirtual #483                // Method java/util/Calendar.getTime:()Ljava/util/Date;
+      57: invokevirtual #487                // Method com/macnt/v2/personalizados/PJXDatePicker.setDate:(Ljava/util/Date;)V
+      60: aload_1
+      61: iconst_5
+      62: iconst_1
+      63: invokevirtual #491                // Method java/util/Calendar.set:(II)V
+      66: aload_0
+      67: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+      70: aload_1
+      71: invokevirtual #483                // Method java/util/Calendar.getTime:()Ljava/util/Date;
+      74: invokevirtual #487                // Method com/macnt/v2/personalizados/PJXDatePicker.setDate:(Ljava/util/Date;)V
+      77: aload_0
+      78: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+      81: invokevirtual #494                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.limpiar:()V
+      84: aload_0
+      85: getfield      #129                // Field jbFolio:Lcom/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta;
+      88: invokevirtual #495                // Method com/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta.limpiar:()V
+      91: aload_0
+      92: getfield      #187                // Field jbMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorInvMarca;
+      95: invokevirtual #496                // Method com/macnt/v2/inv/busqueda/JBuscadorInvMarca.limpiar:()V
+      98: aload_0
+      99: getfield      #194                // Field jbVendedor:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     102: invokevirtual #497                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores.limpiar:()V
+     105: aload_0
+     106: getfield      #122                // Field txtComentarios:Lcom/macnt/v2/personalizados/PJTextField;
+     109: ldc_w         #421                // String
+     112: invokevirtual #498                // Method com/macnt/v2/personalizados/PJTextField.setText:(Ljava/lang/String;)V
+     115: aload_0
+     116: getfield      #160                // Field jbClasificacion:Lcom/macnt/v2/inv/busqueda/JBuscadorInvClasificacion;
+     119: invokevirtual #499                // Method com/macnt/v2/inv/busqueda/JBuscadorInvClasificacion.limpiar:()V
+     122: aload_0
+     123: invokevirtual #500                // Method actualizarFiltrosBusquedaAvanzadaFolio:()V
+     126: return
+
+  public java.util.Map<java.lang.String, java.lang.Object> getParametros();
+    Code:
+       0: aload_0
+       1: getfield      #28                 // Field restriccionAlmacenesService:Lcom/macnt/inv/RestriccionAlmacenesService;
+       4: getstatic     #503                // Field com/macnt/app/ContextoAplicacion.usuarioActual:Lcom/macnt/app/dto/UsuarioDTO;
+       7: getfield      #509                // Field com/macnt/app/dto/UsuarioDTO.id:Ljava/lang/Long;
+      10: getstatic     #515                // Field com/macnt/gen/enums/RestringirConsultaReporte.CONSULTA:Lcom/macnt/gen/enums/RestringirConsultaReporte;
+      13: invokevirtual #521                // Method com/macnt/inv/RestriccionAlmacenesService.isRestriccionActiva:(Ljava/lang/Long;Lcom/macnt/gen/enums/RestringirConsultaReporte;)Z
+      16: istore_1
+      17: iload_1
+      18: ifeq          42
+      21: aload_0
+      22: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+      25: invokevirtual #527                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.isVacio:()Z
+      28: ifeq          42
+      31: new           #531                // class java/lang/RuntimeException
+      34: dup
+      35: ldc_w         #533                // String Selecciona un almacen
+      38: invokespecial #535                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+      41: athrow
+      42: new           #537                // class java/util/HashMap
+      45: dup
+      46: invokespecial #539                // Method java/util/HashMap."<init>":()V
+      49: astore_2
+      50: aload_2
+      51: ldc_w         #540                // String tiposOperacionIds
+      54: aload_0
+      55: getfield      #48                 // Field pnlOperaciones:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;
+      58: invokevirtual #542                // Method com/macnt/v2/consultas/GenTipoOperacionCheckPanel.getTiposOperacionSeleccionadosId:()Ljava/util/List;
+      61: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      66: pop
+      67: aload_2
+      68: ldc_w         #551                // String tiposDocumentoIds
+      71: aload_0
+      72: getfield      #48                 // Field pnlOperaciones:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;
+      75: invokevirtual #553                // Method com/macnt/v2/consultas/GenTipoOperacionCheckPanel.getTiposDocumentosSeleccionadosId:()Ljava/util/List;
+      78: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      83: pop
+      84: aload_2
+      85: ldc_w         #556                // String monedasIds
+      88: aload_0
+      89: invokevirtual #558                // Method getMonedasSeleccionadasIds:()Ljava/util/List;
+      92: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      97: pop
+      98: aload_2
+      99: ldc_w         #561                // String estatus
+     102: aload_0
+     103: invokevirtual #563                // Method getEstatusSeleccionados:()Ljava/util/List;
+     106: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     111: pop
+     112: aload_0
+     113: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     116: invokevirtual #566                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.isVacio:()Z
+     119: ifne          149
+     122: aload_2
+     123: ldc_w         #567                // String desdeCliente
+     126: aload_0
+     127: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     130: invokevirtual #569                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.getValorSeleccionado:()Ljava/util/Optional;
+     133: aconst_null
+     134: invokevirtual #573                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     137: checkcast     #579                // class com/macnt/ven/dto/VenClienteDTO
+     140: getfield      #581                // Field com/macnt/ven/dto/VenClienteDTO.clave:Ljava/lang/String;
+     143: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     148: pop
+     149: aload_0
+     150: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     153: invokevirtual #566                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.isVacio:()Z
+     156: ifne          186
+     159: aload_2
+     160: ldc_w         #585                // String hastaCliente
+     163: aload_0
+     164: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     167: invokevirtual #569                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.getValorSeleccionado:()Ljava/util/Optional;
+     170: aconst_null
+     171: invokevirtual #573                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     174: checkcast     #579                // class com/macnt/ven/dto/VenClienteDTO
+     177: getfield      #581                // Field com/macnt/ven/dto/VenClienteDTO.clave:Ljava/lang/String;
+     180: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     185: pop
+     186: aload_2
+     187: ldc_w         #587                // String almacenId
+     190: aload_0
+     191: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+     194: invokevirtual #589                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.getValorID:()Ljava/lang/Long;
+     197: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     202: pop
+     203: aload_2
+     204: ldc_w         #592                // String clasificacionId
+     207: aload_0
+     208: getfield      #160                // Field jbClasificacion:Lcom/macnt/v2/inv/busqueda/JBuscadorInvClasificacion;
+     211: invokevirtual #594                // Method com/macnt/v2/inv/busqueda/JBuscadorInvClasificacion.getValorID:()Ljava/lang/Long;
+     214: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     219: pop
+     220: aload_2
+     221: ldc_w         #595                // String articuloId
+     224: aload_0
+     225: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+     228: invokevirtual #597                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.getValorID:()Ljava/lang/Long;
+     231: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     236: pop
+     237: aload_2
+     238: ldc_w         #598                // String marcaId
+     241: aload_0
+     242: getfield      #187                // Field jbMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorInvMarca;
+     245: invokevirtual #600                // Method com/macnt/v2/inv/busqueda/JBuscadorInvMarca.getValorID:()Ljava/lang/Long;
+     248: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     253: pop
+     254: aload_2
+     255: ldc_w         #601                // String vendedorId
+     258: aload_0
+     259: getfield      #177                // Field jbVendedorDetalle:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     262: invokevirtual #603                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores.getValorID:()Ljava/lang/Long;
+     265: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     270: pop
+     271: aload_2
+     272: ldc_w         #604                // String vendedorEncabezadoId
+     275: aload_0
+     276: getfield      #194                // Field jbVendedor:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     279: invokevirtual #603                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores.getValorID:()Ljava/lang/Long;
+     282: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     287: pop
+     288: aload_2
+     289: ldc_w         #606                // String desdeFecha
+     292: aload_0
+     293: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+     296: invokevirtual #608                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+     299: invokestatic  #611                // Method com/macnt/v2/app/utileria/Utilerias.getDateInicioDia:(Ljava/util/Date;)Ljava/util/Date;
+     302: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     307: pop
+     308: aload_2
+     309: ldc_w         #617                // String hastaFecha
+     312: aload_0
+     313: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+     316: invokevirtual #608                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+     319: invokestatic  #619                // Method com/macnt/v2/app/utileria/Utilerias.getDateFinDia:(Ljava/util/Date;)Ljava/util/Date;
+     322: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     327: pop
+     328: aload_2
+     329: ldc_w         #622                // String comentario
+     332: aload_0
+     333: getfield      #122                // Field txtComentarios:Lcom/macnt/v2/personalizados/PJTextField;
+     336: invokevirtual #624                // Method com/macnt/v2/personalizados/PJTextField.getText:()Ljava/lang/String;
+     339: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     344: pop
+     345: aload_0
+     346: getfield      #129                // Field jbFolio:Lcom/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta;
+     349: invokevirtual #628                // Method com/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta.getValorSeleccionado:()Ljava/util/Optional;
+     352: invokevirtual #629                // Method java/util/Optional.isPresent:()Z
+     355: ifeq          386
+     358: aload_0
+     359: getfield      #129                // Field jbFolio:Lcom/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta;
+     362: invokevirtual #628                // Method com/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta.getValorSeleccionado:()Ljava/util/Optional;
+     365: invokevirtual #632                // Method java/util/Optional.get:()Ljava/lang/Object;
+     368: checkcast     #636                // class com/macnt/ven/dto/VenEncabezadoDTO
+     371: astore_3
+     372: aload_2
+     373: ldc_w         #638                // String folio
+     376: aload_3
+     377: getfield      #640                // Field com/macnt/ven/dto/VenEncabezadoDTO.folio:Ljava/lang/String;
+     380: invokeinterface #545,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     385: pop
+     386: aload_2
+     387: areturn
+     388: astore_1
+     389: new           #531                // class java/lang/RuntimeException
+     392: dup
+     393: aload_1
+     394: invokevirtual #644                // Method com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+     397: aload_1
+     398: invokespecial #647                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     401: athrow
+    Exception table:
+       from    to  target type
+           0   387   388   Class com/macnt/exception/MacronnectServerException
+
+  private java.util.List<java.lang.Long> getMonedasSeleccionadasIds();
+    Code:
+       0: aload_0
+       1: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+       4: invokevirtual #467                // Method com/macropro/swing/JCheckComboBox.getModel:()Lorg/japura/gui/model/ListCheckModel;
+       7: invokeinterface #650,  1          // InterfaceMethod org/japura/gui/model/ListCheckModel.getCheckeds:()Ljava/util/List;
+      12: astore_1
+      13: aload_1
+      14: invokeinterface #653,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+      19: invokedynamic #657,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      24: invokeinterface #661,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      29: invokestatic  #667                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+      32: invokeinterface #673,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+      37: checkcast     #460                // class java/util/List
+      40: areturn
+
+  private java.util.List<com.macnt.gen.enums.GenEstatusFiltrado> getEstatusSeleccionados();
+    Code:
+       0: aload_0
+       1: getfield      #94                 // Field cmbEstatus:Lcom/macropro/swing/JCheckComboBox;
+       4: invokevirtual #467                // Method com/macropro/swing/JCheckComboBox.getModel:()Lorg/japura/gui/model/ListCheckModel;
+       7: invokeinterface #650,  1          // InterfaceMethod org/japura/gui/model/ListCheckModel.getCheckeds:()Ljava/util/List;
+      12: areturn
+
+  public java.util.List<javax.swing.JComponent> getCamposNecesarios();
+    Code:
+       0: new           #450                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #677                // Method java/util/ArrayList."<init>":()V
+       7: areturn
+
+  public void filtroEstatus();
+    Code:
+       0: new           #678                // class org/japura/gui/model/DefaultListCheckModel
+       3: dup
+       4: invokespecial #680                // Method org/japura/gui/model/DefaultListCheckModel."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: getfield      #48                 // Field pnlOperaciones:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;
+      12: invokevirtual #542                // Method com/macnt/v2/consultas/GenTipoOperacionCheckPanel.getTiposOperacionSeleccionadosId:()Ljava/util/List;
+      15: astore_2
+      16: aload_2
+      17: invokestatic  #681                // Method com/macnt/gen/enums/GenEstatusFiltrado.getOpcionesEstatus:(Ljava/util/List;)Ljava/util/List;
+      20: astore_3
+      21: aload_3
+      22: invokeinterface #687,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      27: astore        4
+      29: aload         4
+      31: invokeinterface #691,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      36: ifeq          67
+      39: aload         4
+      41: invokeinterface #696,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      46: checkcast     #682                // class com/macnt/gen/enums/GenEstatusFiltrado
+      49: astore        5
+      51: aload_1
+      52: iconst_1
+      53: anewarray     #699                // class java/lang/Object
+      56: dup
+      57: iconst_0
+      58: aload         5
+      60: aastore
+      61: invokevirtual #701                // Method org/japura/gui/model/DefaultListCheckModel.addElement:([Ljava/lang/Object;)V
+      64: goto          29
+      67: aload_0
+      68: getfield      #94                 // Field cmbEstatus:Lcom/macropro/swing/JCheckComboBox;
+      71: aload_1
+      72: invokevirtual #705                // Method com/macropro/swing/JCheckComboBox.setModel:(Lorg/japura/gui/model/ListCheckModel;)V
+      75: aload_0
+      76: getfield      #94                 // Field cmbEstatus:Lcom/macropro/swing/JCheckComboBox;
+      79: invokevirtual #467                // Method com/macropro/swing/JCheckComboBox.getModel:()Lorg/japura/gui/model/ListCheckModel;
+      82: invokeinterface #471,  1          // InterfaceMethod org/japura/gui/model/ListCheckModel.checkAll:()V
+      87: return
+
+  public void configurarCmbMoneda();
+    Code:
+       0: aload_0
+       1: getfield      #14                 // Field consumidorMoneda:Lcom/macnt/rest/ConsumidorRestful;
+       4: ldc_w         #709                // String activo
+       7: iconst_1
+       8: invokestatic  #711                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      11: invokevirtual #717                // Method com/macnt/rest/ConsumidorRestful.getAll:(Ljava/lang/String;Ljava/lang/Object;)[Ljava/lang/Object;
+      14: checkcast     #721                // class "[Lcom/macnt/gen/dto/GenMonedaDTO;"
+      17: astore_1
+      18: new           #678                // class org/japura/gui/model/DefaultListCheckModel
+      21: dup
+      22: invokespecial #680                // Method org/japura/gui/model/DefaultListCheckModel."<init>":()V
+      25: astore_2
+      26: aload_1
+      27: astore_3
+      28: aload_3
+      29: arraylength
+      30: istore        4
+      32: iconst_0
+      33: istore        5
+      35: iload         5
+      37: iload         4
+      39: if_icmpge     67
+      42: aload_3
+      43: iload         5
+      45: aaload
+      46: astore        6
+      48: aload_2
+      49: iconst_1
+      50: anewarray     #699                // class java/lang/Object
+      53: dup
+      54: iconst_0
+      55: aload         6
+      57: aastore
+      58: invokevirtual #701                // Method org/japura/gui/model/DefaultListCheckModel.addElement:([Ljava/lang/Object;)V
+      61: iinc          5, 1
+      64: goto          35
+      67: aload_0
+      68: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+      71: new           #723                // class com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$MonedaRenderer
+      74: dup
+      75: aload_0
+      76: invokespecial #725                // Method com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$MonedaRenderer."<init>":(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V
+      79: invokevirtual #726                // Method com/macropro/swing/JCheckComboBox.setRenderer:(Lorg/japura/gui/renderer/CheckListRenderer;)V
+      82: aload_0
+      83: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+      86: aload_2
+      87: invokevirtual #705                // Method com/macropro/swing/JCheckComboBox.setModel:(Lorg/japura/gui/model/ListCheckModel;)V
+      90: aload_0
+      91: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+      94: invokevirtual #467                // Method com/macropro/swing/JCheckComboBox.getModel:()Lorg/japura/gui/model/ListCheckModel;
+      97: invokeinterface #471,  1          // InterfaceMethod org/japura/gui/model/ListCheckModel.checkAll:()V
+     102: goto          118
+     105: astore_1
+     106: new           #531                // class java/lang/RuntimeException
+     109: dup
+     110: aload_1
+     111: invokevirtual #644                // Method com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+     114: invokespecial #535                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+     117: athrow
+     118: return
+    Exception table:
+       from    to  target type
+           0   102   105   Class com/macnt/exception/MacronnectServerException
+
+  public void inicializar();
+    Code:
+       0: aload_0
+       1: invokevirtual #730                // Method consultarParametrosUsuario:()V
+       4: aload_0
+       5: getfield      #22                 // Field consumidorParamsClasif:Lcom/macnt/rest/ConsumidorRestful;
+       8: invokevirtual #733                // Method com/macnt/rest/ConsumidorRestful.getAll:()[Ljava/lang/Object;
+      11: checkcast     #736                // class "[Lcom/macnt/inv/dto/InvParametroClasificacionDTO;"
+      14: astore_1
+      15: aload_0
+      16: getfield      #160                // Field jbClasificacion:Lcom/macnt/v2/inv/busqueda/JBuscadorInvClasificacion;
+      19: aload_1
+      20: invokevirtual #738                // Method com/macnt/v2/inv/busqueda/JBuscadorInvClasificacion.setConfiguracion:([Lcom/macnt/inv/dto/InvParametroClasificacionDTO;)V
+      23: aload_0
+      24: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+      27: aload_0
+      28: invokedynamic #742,  0            // InvokeDynamic #1:onCambio:(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Lcom/macnt/busqueda/BuscadorCambioListener;
+      33: invokevirtual #746                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.addCambioListener:(Lcom/macnt/busqueda/BuscadorCambioListener;)V
+      36: aload_0
+      37: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+      40: aload_0
+      41: invokedynamic #750,  0            // InvokeDynamic #2:onCambio:(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Lcom/macnt/busqueda/BuscadorCambioListener;
+      46: invokevirtual #746                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.addCambioListener:(Lcom/macnt/busqueda/BuscadorCambioListener;)V
+      49: aload_0
+      50: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+      53: aload_0
+      54: invokedynamic #742,  0            // InvokeDynamic #1:onCambio:(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Lcom/macnt/busqueda/BuscadorCambioListener;
+      59: invokevirtual #746                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.addCambioListener:(Lcom/macnt/busqueda/BuscadorCambioListener;)V
+      62: aload_0
+      63: getfield      #110                // Field cmbMoneda:Lcom/macropro/swing/JCheckComboBox;
+      66: invokevirtual #467                // Method com/macropro/swing/JCheckComboBox.getModel:()Lorg/japura/gui/model/ListCheckModel;
+      69: new           #751                // class com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$FiltrosListCheckListener
+      72: dup
+      73: aload_0
+      74: invokespecial #753                // Method com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$FiltrosListCheckListener."<init>":(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V
+      77: invokeinterface #754,  2          // InterfaceMethod org/japura/gui/model/ListCheckModel.addListCheckListener:(Lorg/japura/gui/event/ListCheckListener;)V
+      82: aload_0
+      83: getfield      #94                 // Field cmbEstatus:Lcom/macropro/swing/JCheckComboBox;
+      86: invokevirtual #467                // Method com/macropro/swing/JCheckComboBox.getModel:()Lorg/japura/gui/model/ListCheckModel;
+      89: new           #751                // class com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$FiltrosListCheckListener
+      92: dup
+      93: aload_0
+      94: invokespecial #753                // Method com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$FiltrosListCheckListener."<init>":(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V
+      97: invokeinterface #754,  2          // InterfaceMethod org/japura/gui/model/ListCheckModel.addListCheckListener:(Lorg/japura/gui/event/ListCheckListener;)V
+     102: aload_0
+     103: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+     106: aload_0
+     107: invokedynamic #742,  0            // InvokeDynamic #1:onCambio:(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Lcom/macnt/busqueda/BuscadorCambioListener;
+     112: invokevirtual #758                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.addCambioListener:(Lcom/macnt/busqueda/BuscadorCambioListener;)V
+     115: aload_0
+     116: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+     119: aload_0
+     120: invokedynamic #759,  0            // InvokeDynamic #3:propertyChange:(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Ljava/beans/PropertyChangeListener;
+     125: invokevirtual #763                // Method com/macnt/v2/personalizados/PJXDatePicker.addPropertyChangeListener:(Ljava/beans/PropertyChangeListener;)V
+     128: aload_0
+     129: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+     132: aload_0
+     133: invokedynamic #767,  0            // InvokeDynamic #4:propertyChange:(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Ljava/beans/PropertyChangeListener;
+     138: invokevirtual #763                // Method com/macnt/v2/personalizados/PJXDatePicker.addPropertyChangeListener:(Ljava/beans/PropertyChangeListener;)V
+     141: aload_0
+     142: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+     145: aload_0
+     146: invokedynamic #767,  0            // InvokeDynamic #4:propertyChange:(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Ljava/beans/PropertyChangeListener;
+     151: invokevirtual #763                // Method com/macnt/v2/personalizados/PJXDatePicker.addPropertyChangeListener:(Ljava/beans/PropertyChangeListener;)V
+     154: aload_0
+     155: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+     158: aload_0
+     159: invokedynamic #742,  0            // InvokeDynamic #1:onCambio:(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Lcom/macnt/busqueda/BuscadorCambioListener;
+     164: invokevirtual #768                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.addCambioListener:(Lcom/macnt/busqueda/BuscadorCambioListener;)V
+     167: aload_0
+     168: getfield      #160                // Field jbClasificacion:Lcom/macnt/v2/inv/busqueda/JBuscadorInvClasificacion;
+     171: aload_0
+     172: invokedynamic #742,  0            // InvokeDynamic #1:onCambio:(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Lcom/macnt/busqueda/BuscadorCambioListener;
+     177: invokevirtual #769                // Method com/macnt/v2/inv/busqueda/JBuscadorInvClasificacion.addCambioListener:(Lcom/macnt/busqueda/BuscadorCambioListener;)V
+     180: goto          197
+     183: astore_1
+     184: new           #531                // class java/lang/RuntimeException
+     187: dup
+     188: aload_1
+     189: invokevirtual #644                // Method com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+     192: aload_1
+     193: invokespecial #647                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     196: athrow
+     197: return
+    Exception table:
+       from    to  target type
+           0   180   183   Class com/macnt/exception/MacronnectServerException
+
+  private void onDeFechaCambio(java.beans.PropertyChangeEvent);
+    Code:
+       0: aload_0
+       1: getfield      #129                // Field jbFolio:Lcom/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta;
+       4: aload_0
+       5: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+       8: invokevirtual #608                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+      11: invokevirtual #770                // Method com/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta.setFiltroFecha:(Ljava/util/Date;)V
+      14: return
+
+  private void onFechaCambio(java.beans.PropertyChangeEvent);
+    Code:
+       0: aload_0
+       1: invokevirtual #500                // Method actualizarFiltrosBusquedaAvanzadaFolio:()V
+       4: return
+
+  private void onValorCambio(com.macnt.busqueda.BuscadorCambioEvent);
+    Code:
+       0: aload_0
+       1: invokevirtual #500                // Method actualizarFiltrosBusquedaAvanzadaFolio:()V
+       4: return
+
+  private void onDelClienteCambio(com.macnt.busqueda.BuscadorCambioEvent);
+    Code:
+       0: aload_0
+       1: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+       4: invokevirtual #569                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.getValorSeleccionado:()Ljava/util/Optional;
+       7: aconst_null
+       8: invokevirtual #573                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      11: checkcast     #579                // class com/macnt/ven/dto/VenClienteDTO
+      14: astore_2
+      15: aload_0
+      16: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+      19: aload_2
+      20: invokevirtual #773                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.setValorSeleccionado:(Ljava/lang/Object;)V
+      23: return
+
+  private void consultarParametrosUsuario();
+    Code:
+       0: aload_0
+       1: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+       4: invokevirtual #777                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.getFiltros:()Lcom/macnt/busqueda/Filtros;
+       7: ldc_w         #781                // String id
+      10: getstatic     #782                // Field com/macnt/busqueda/avanzada/enums/FiltroBusqueda.IN:Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;
+      13: invokevirtual #788                // Method com/macnt/busqueda/Filtros.remove:(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;)V
+      16: aload_0
+      17: getfield      #177                // Field jbVendedorDetalle:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+      20: iconst_1
+      21: invokevirtual #794                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores.setEnabled:(Z)V
+      24: aload_0
+      25: getfield      #28                 // Field restriccionAlmacenesService:Lcom/macnt/inv/RestriccionAlmacenesService;
+      28: getstatic     #503                // Field com/macnt/app/ContextoAplicacion.usuarioActual:Lcom/macnt/app/dto/UsuarioDTO;
+      31: getfield      #509                // Field com/macnt/app/dto/UsuarioDTO.id:Ljava/lang/Long;
+      34: getstatic     #515                // Field com/macnt/gen/enums/RestringirConsultaReporte.CONSULTA:Lcom/macnt/gen/enums/RestringirConsultaReporte;
+      37: invokevirtual #521                // Method com/macnt/inv/RestriccionAlmacenesService.isRestriccionActiva:(Ljava/lang/Long;Lcom/macnt/gen/enums/RestringirConsultaReporte;)Z
+      40: istore_1
+      41: iload_1
+      42: ifeq          81
+      45: aload_0
+      46: getfield      #28                 // Field restriccionAlmacenesService:Lcom/macnt/inv/RestriccionAlmacenesService;
+      49: getstatic     #503                // Field com/macnt/app/ContextoAplicacion.usuarioActual:Lcom/macnt/app/dto/UsuarioDTO;
+      52: getfield      #509                // Field com/macnt/app/dto/UsuarioDTO.id:Ljava/lang/Long;
+      55: invokevirtual #797                // Method com/macnt/inv/RestriccionAlmacenesService.getIdsAlmacenesDisponiblesReportesConsultas:(Ljava/lang/Long;)[Ljava/lang/Long;
+      58: astore_2
+      59: aload_2
+      60: arraylength
+      61: ifle          81
+      64: aload_0
+      65: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+      68: invokevirtual #777                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.getFiltros:()Lcom/macnt/busqueda/Filtros;
+      71: ldc_w         #781                // String id
+      74: getstatic     #782                // Field com/macnt/busqueda/avanzada/enums/FiltroBusqueda.IN:Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;
+      77: aload_2
+      78: invokevirtual #801                // Method com/macnt/busqueda/Filtros.put:(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;Ljava/lang/Object;)V
+      81: aload_0
+      82: getfield      #32                 // Field restriccionVendedorService:Lcom/macnt/v2/ven/RestriccionVendedorService;
+      85: getstatic     #503                // Field com/macnt/app/ContextoAplicacion.usuarioActual:Lcom/macnt/app/dto/UsuarioDTO;
+      88: getfield      #509                // Field com/macnt/app/dto/UsuarioDTO.id:Ljava/lang/Long;
+      91: invokevirtual #804                // Method com/macnt/v2/ven/RestriccionVendedorService.isRestriccionActiva:(Ljava/lang/Long;)Z
+      94: istore_2
+      95: iload_2
+      96: ifeq          142
+      99: aload_0
+     100: getfield      #32                 // Field restriccionVendedorService:Lcom/macnt/v2/ven/RestriccionVendedorService;
+     103: getstatic     #503                // Field com/macnt/app/ContextoAplicacion.usuarioActual:Lcom/macnt/app/dto/UsuarioDTO;
+     106: getfield      #509                // Field com/macnt/app/dto/UsuarioDTO.id:Ljava/lang/Long;
+     109: invokevirtual #809                // Method com/macnt/v2/ven/RestriccionVendedorService.findVendedor:(Ljava/lang/Long;)Ljava/util/Optional;
+     112: astore_3
+     113: aload_3
+     114: invokevirtual #629                // Method java/util/Optional.isPresent:()Z
+     117: ifeq          142
+     120: aload_0
+     121: getfield      #177                // Field jbVendedorDetalle:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     124: aload_3
+     125: invokevirtual #632                // Method java/util/Optional.get:()Ljava/lang/Object;
+     128: checkcast     #813                // class com/macnt/ven/dto/VenVendedorDTO
+     131: invokevirtual #815                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores.setValorSeleccionado:(Ljava/lang/Object;)V
+     134: aload_0
+     135: getfield      #177                // Field jbVendedorDetalle:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     138: iconst_0
+     139: invokevirtual #794                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores.setEnabled:(Z)V
+     142: goto          155
+     145: astore_1
+     146: new           #531                // class java/lang/RuntimeException
+     149: dup
+     150: aload_1
+     151: invokespecial #816                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+     154: athrow
+     155: return
+    Exception table:
+       from    to  target type
+           0   142   145   Class com/macnt/exception/MacronnectServerException
+
+  private void actualizarFiltrosBusquedaAvanzadaFolio();
+    Code:
+       0: new           #537                // class java/util/HashMap
+       3: dup
+       4: invokespecial #539                // Method java/util/HashMap."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+      12: invokevirtual #819                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.getValorSeleccionado:()Ljava/util/Optional;
+      15: invokevirtual #629                // Method java/util/Optional.isPresent:()Z
+      18: ifeq          48
+      21: aload_0
+      22: getfield      #146                // Field jbAlmacen:Lcom/macnt/v2/inv/busqueda/JBuscadorAlmacenes;
+      25: invokevirtual #589                // Method com/macnt/v2/inv/busqueda/JBuscadorAlmacenes.getValorID:()Ljava/lang/Long;
+      28: astore_2
+      29: aload_1
+      30: ldc_w         #820                // String almacenes
+      33: iconst_1
+      34: anewarray     #822                // class java/lang/Long
+      37: dup
+      38: iconst_0
+      39: aload_2
+      40: aastore
+      41: invokestatic  #824                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      44: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      47: pop
+      48: aload_0
+      49: getfield      #48                 // Field pnlOperaciones:Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;
+      52: invokevirtual #542                // Method com/macnt/v2/consultas/GenTipoOperacionCheckPanel.getTiposOperacionSeleccionadosId:()Ljava/util/List;
+      55: astore_2
+      56: aload_2
+      57: invokeinterface #831,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      62: ifne          74
+      65: aload_1
+      66: ldc_w         #834                // String tipo-operacion
+      69: aload_2
+      70: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      73: pop
+      74: aload_0
+      75: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+      78: invokevirtual #608                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+      81: ifnull        104
+      84: aload_0
+      85: getfield      #81                 // Field dpDeFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+      88: invokevirtual #608                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+      91: invokestatic  #611                // Method com/macnt/v2/app/utileria/Utilerias.getDateInicioDia:(Ljava/util/Date;)Ljava/util/Date;
+      94: astore_3
+      95: aload_1
+      96: ldc_w         #836                // String fecha-inicial
+      99: aload_3
+     100: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     103: pop
+     104: aload_0
+     105: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+     108: invokevirtual #608                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+     111: ifnull        134
+     114: aload_0
+     115: getfield      #88                 // Field dpAFecha:Lcom/macnt/v2/personalizados/PJXDatePicker;
+     118: invokevirtual #608                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+     121: invokestatic  #619                // Method com/macnt/v2/app/utileria/Utilerias.getDateFinDia:(Ljava/util/Date;)Ljava/util/Date;
+     124: astore_3
+     125: aload_1
+     126: ldc_w         #838                // String fecha-final
+     129: aload_3
+     130: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     133: pop
+     134: aload_0
+     135: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     138: invokevirtual #569                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.getValorSeleccionado:()Ljava/util/Optional;
+     141: invokevirtual #629                // Method java/util/Optional.isPresent:()Z
+     144: ifeq          162
+     147: aload_1
+     148: ldc_w         #840                // String desde-cliente
+     151: aload_0
+     152: getfield      #136                // Field jbDelCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     155: invokevirtual #842                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.getValorID:()Ljava/lang/Long;
+     158: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     161: pop
+     162: aload_0
+     163: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     166: invokevirtual #569                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.getValorSeleccionado:()Ljava/util/Optional;
+     169: invokevirtual #629                // Method java/util/Optional.isPresent:()Z
+     172: ifeq          190
+     175: aload_1
+     176: ldc_w         #843                // String hasta-cliente
+     179: aload_0
+     180: getfield      #140                // Field jbAlCliente:Lcom/macnt/v2/ven/busqueda/JBuscadorClientes;
+     183: invokevirtual #842                // Method com/macnt/v2/ven/busqueda/JBuscadorClientes.getValorID:()Ljava/lang/Long;
+     186: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     189: pop
+     190: aload_0
+     191: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+     194: invokevirtual #845                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.getValorSeleccionado:()Ljava/util/Optional;
+     197: invokevirtual #629                // Method java/util/Optional.isPresent:()Z
+     200: ifeq          218
+     203: aload_1
+     204: ldc_w         #846                // String articulo
+     207: aload_0
+     208: getfield      #153                // Field jbArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+     211: invokevirtual #597                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.getValorID:()Ljava/lang/Long;
+     214: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     217: pop
+     218: aload_0
+     219: invokevirtual #563                // Method getEstatusSeleccionados:()Ljava/util/List;
+     222: astore_3
+     223: aload_3
+     224: invokedynamic #848,  0            // InvokeDynamic #5:test:()Ljava/util/function/Predicate;
+     229: invokeinterface #852,  2          // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+     234: pop
+     235: aload_1
+     236: ldc_w         #856                // String estatus-filtrados
+     239: aload_0
+     240: invokevirtual #563                // Method getEstatusSeleccionados:()Ljava/util/List;
+     243: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     246: pop
+     247: aload_1
+     248: ldc_w         #858                // String monedas
+     251: aload_0
+     252: invokevirtual #558                // Method getMonedasSeleccionadasIds:()Ljava/util/List;
+     255: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     258: pop
+     259: aload_0
+     260: getfield      #160                // Field jbClasificacion:Lcom/macnt/v2/inv/busqueda/JBuscadorInvClasificacion;
+     263: invokevirtual #860                // Method com/macnt/v2/inv/busqueda/JBuscadorInvClasificacion.getValorSeleccionado:()Ljava/util/Optional;
+     266: invokevirtual #629                // Method java/util/Optional.isPresent:()Z
+     269: ifeq          287
+     272: aload_1
+     273: ldc_w         #861                // String articulo-clasificacion
+     276: aload_0
+     277: getfield      #160                // Field jbClasificacion:Lcom/macnt/v2/inv/busqueda/JBuscadorInvClasificacion;
+     280: invokevirtual #594                // Method com/macnt/v2/inv/busqueda/JBuscadorInvClasificacion.getValorID:()Ljava/lang/Long;
+     283: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     286: pop
+     287: aload_0
+     288: getfield      #177                // Field jbVendedorDetalle:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     291: invokevirtual #863                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores.getValorSeleccionado:()Ljava/util/Optional;
+     294: invokevirtual #629                // Method java/util/Optional.isPresent:()Z
+     297: ifeq          315
+     300: aload_1
+     301: ldc_w         #864                // String vendedor
+     304: aload_0
+     305: getfield      #177                // Field jbVendedorDetalle:Lcom/macnt/v2/ven/busqueda/JBuscadorVendedores;
+     308: invokevirtual #603                // Method com/macnt/v2/ven/busqueda/JBuscadorVendedores.getValorID:()Ljava/lang/Long;
+     311: invokevirtual #830                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     314: pop
+     315: aload_0
+     316: getfield      #129                // Field jbFolio:Lcom/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta;
+     319: aload_1
+     320: invokevirtual #866                // Method com/macnt/v2/ven/busqueda/JBuscadorDocumentosVenta.setParametrosGlobales:(Ljava/util/Map;)V
+     323: return
+
+  private static boolean lambda$actualizarFiltrosBusquedaAvanzadaFolio$1(com.macnt.gen.enums.GenEstatusFiltrado);
+    Code:
+       0: aload_0
+       1: getstatic     #870                // Field com/macnt/gen/enums/GenEstatusFiltrado.FECHA_CANCELACION:Lcom/macnt/gen/enums/GenEstatusFiltrado;
+       4: invokevirtual #874                // Method com/macnt/gen/enums/GenEstatusFiltrado.equals:(Ljava/lang/Object;)Z
+       7: ireturn
+
+  private static java.lang.Long lambda$getMonedasSeleccionadasIds$0(com.macnt.gen.dto.GenMonedaDTO);
+    Code:
+       0: aload_0
+       1: getfield      #877                // Field com/macnt/gen/dto/GenMonedaDTO.id:Ljava/lang/Long;
+       4: areturn
+}

@@ -324,6 +324,11 @@ const ticketsPorDia = useMemo(() => {
                 {budgetInfo.start_date && budgetInfo.end_date ? ` — ${budgetInfo.start_date} → ${budgetInfo.end_date}` : null}
               </div>
             )}
+            {budgetInfo?.has_date_filter && (
+              <div className="text-xs text-amber-700 mt-1">
+                Comisión provisional con las ventas de este rango, la meta mensual y los turnos asignados. Mismo cálculo que Generar comisiones.
+              </div>
+            )}
             {!budgetInfo && (
               <div className="text-xs text-gray-400 mt-1">Presupuestos: {budgetIds.join(', ')}</div>
             )}

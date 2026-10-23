@@ -1,0 +1,33 @@
+[
+  {
+    "method": "POST",
+    "path": "/login",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 66,
+    "keys": [
+      "mensaje",
+      "estatus",
+      "ruta"
+    ],
+    "message": {
+      "mensaje": "Autenticado con éxito",
+      "estatus": 200
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/consulta/ventas/articulos",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 2366,
+    "keys": [
+      "clases_java",
+      "encabezados",
+      "valores",
+      "valoresSecundarios",
+      "informacion_adicional"
+    ],
+    "message": {}
+  }
+]

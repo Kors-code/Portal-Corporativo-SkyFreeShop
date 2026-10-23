@@ -1,0 +1,129 @@
+{
+  "parametros_reporte": {
+    "fecha": "2026-10-21T16:04:18",
+    "reimpreso": true,
+    "usuarioId": 123,
+    "configuracionAgrupacionAutomatica": {
+      "respetarPlantilla": false,
+      "resumidas": false,
+      "agrupaciones": []
+    },
+    "filtros_integrados": [],
+    "orden_integrados": [],
+    "leyenda": "",
+    "numero_copias": 1
+  },
+  "parametros_query": {
+    "camposMostrar": [],
+    "camposOrden": [],
+    "camposWhere": [
+      "|com.macnt.ven.domain.VenDetalle.venEncabezado.genMoneda.claveMonedaSat|IN",
+      "|com.macnt.ven.domain.VenDetalle.venEncabezado.fecha|>=",
+      "|com.macnt.ven.domain.VenDetalle.venEncabezado.fecha|<="
+    ],
+    "valoresWhere": [
+      [
+        "COP",
+        "USD",
+        "EUR"
+      ],
+      "2026-10-01T00:00:00",
+      "2026-10-03T23:59:59"
+    ],
+    "filtrosCalculados": [],
+    "camposWhereExtras": [],
+    "whereRaiz": {
+      "nodos": [
+        {
+          "@type": "WhereNodoRamaje",
+          "and": true,
+          "ramas": [
+            {
+              "@type": "WhereNodoRamaje",
+              "and": false,
+              "ramas": [
+                {
+                  "@type": "WhereNodoComparacion",
+                  "and": true,
+                  "nodoA": {
+                    "@type": "WhereNodoValor",
+                    "valor": "com.macnt.ven.domain.VenDetalle.venEncabezado.venTipoOperacion.id",
+                    "esCampo": true
+                  },
+                  "operador": "IGUAL",
+                  "nodoB": {
+                    "@type": "WhereNodoValor",
+                    "valor": 4,
+                    "esCampo": false
+                  }
+                },
+                {
+                  "@type": "WhereNodoComparacion",
+                  "and": true,
+                  "nodoA": {
+                    "@type": "WhereNodoValor",
+                    "valor": "com.macnt.ven.domain.VenDetalle.venEncabezado.statusFiltrado",
+                    "esCampo": true
+                  },
+                  "operador": "IN",
+                  "nodoB": {
+                    "@type": "WhereNodoValor",
+                    "valor": [
+                      "ACTIVO"
+                    ],
+                    "esCampo": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "nodosCampo": [
+        {
+          "@type": "WhereNodoValor",
+          "valor": "com.macnt.ven.domain.VenDetalle.venEncabezado.venTipoOperacion.id",
+          "esCampo": true
+        },
+        {
+          "@type": "WhereNodoValor",
+          "valor": "com.macnt.ven.domain.VenDetalle.venEncabezado.statusFiltrado",
+          "esCampo": true
+        }
+      ],
+      "valorNodosCampo": [
+        "com.macnt.ven.domain.VenDetalle.venEncabezado.venTipoOperacion.id",
+        "com.macnt.ven.domain.VenDetalle.venEncabezado.statusFiltrado"
+      ],
+      "fragmentoWhereQuery": "(((com.macnt.ven.domain.VenDetalle.venEncabezado.venTipoOperacion.id = 4) AND (com.macnt.ven.domain.VenDetalle.venEncabezado.statusFiltrado IN ('ACTIVO'))))"
+    },
+    "camposAgrupar": [],
+    "filtros": [],
+    "filtrosVisibles": [],
+    "entidadesDinamicas": [],
+    "camposSubquery": [],
+    "consecutivoAscendente": true,
+    "camposSubwhere": [],
+    "valoresSubwhere": [],
+    "mapFuncionesParametros": {},
+    "usaDistinct": false,
+    "agruparSelect": false,
+    "camposHaving": [],
+    "propiedades": {
+      "tipos-documentos": [],
+      "estatus": [
+        "ACTIVO"
+      ],
+      "isAnalisisClienteEntrega": false,
+      "tipos-operaciones": [
+        "NOTA DE VENTA"
+      ]
+    },
+    "maxResultados": 0,
+    "filtrosExpresion": []
+  },
+  "tipo_archivo": "EXCEL",
+  "configuracion_zpl": {},
+  "propiedades": {},
+  "numero_registros_por_archivo": 0
+}

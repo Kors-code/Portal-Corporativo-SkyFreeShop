@@ -1,0 +1,5 @@
+{
+  "COMPRAS": "ComReportesModule",
+  "VENTAS": "VenReportesModule",
+  "INVENTARIO": "InvReportesModule"
+}

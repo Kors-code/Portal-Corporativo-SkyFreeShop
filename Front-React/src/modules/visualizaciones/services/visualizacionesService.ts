@@ -12,6 +12,36 @@ export type CashClosureSummary = {
   avg_ticket_usd: number;
 };
 
+export type CategoryProjection = {
+    start_date: string | null;
+    as_of: string | null;
+    end_date: string | null;
+    elapsed_days: number;
+    period_days: number;
+    uses_default_split: boolean;
+    rows: Array<{
+      pdv: string;
+      store: string;
+      category_code: string;
+      category: string;
+      sales_usd: number;
+      target_usd: number | null;
+      projected_sales_usd: number | null;
+      projected_compliance_pct: number | null;
+    }>;
+};
+
+export type CategoryAnalyticsResponse = {
+  budgets: Array<{ id: number; name: string; start_date: string; end_date: string }>;
+  filters: { budget_id: number | null; pdvs: string[] };
+  projection: CategoryProjection;
+};
+
+export async function getCategoryAnalytics(params: { budget_id?: number; as_of?: string; pdvs?: string[] }, signal?: AbortSignal) {
+  const { data } = await api.get<CategoryAnalyticsResponse>("/visualizaciones/categorias-analytics", { params, signal });
+  return data;
+}
+
 export type CashClosureResponse = {
   date: string;
   pdvs: string[];

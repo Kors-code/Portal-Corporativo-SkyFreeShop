@@ -34,7 +34,7 @@ def request(path, data=None, tenant=None):
     if response.code == 200 and req.get_method() == 'GET':
         name = path.strip('/').replace('/', '_').replace('?', '_').replace('&', '_').replace('=', '-') or 'root'
         name = re.sub(r'[<>:"\\|*]', '_', name)
-        if len(name) > 110: name = name[:90] + '_' + hashlib.sha256(path.encode()).hexdigest()[:12]
+        if len(name) > 60: name = name[:40] + '_' + hashlib.sha256(path.encode()).hexdigest()[:12]
         (OUT / (name + '.json')).write_text(json.dumps(body, ensure_ascii=False, indent=2), encoding='utf-8')
     return response.code, body
 

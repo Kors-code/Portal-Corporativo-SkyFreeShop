@@ -1,0 +1,34 @@
+[
+  {
+    "method": "POST",
+    "path": "/login",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 66,
+    "keys": [
+      "mensaje",
+      "estatus",
+      "ruta"
+    ],
+    "message": {
+      "mensaje": "Autenticado con éxito",
+      "estatus": 200
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/partidas?limit=20&offset=0&venta-id=513902",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 4288,
+    "count": 3
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/partidas?limit=20&offset=0&venta-id%5Bin%5D=513902%2C513901",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 7139,
+    "count": 5
+  }
+]

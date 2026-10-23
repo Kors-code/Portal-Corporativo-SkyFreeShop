@@ -1,0 +1,666 @@
+Compiled from "ResultadoConsultaDTO.java"
+public class com.macnt.dto.ResultadoConsultaDTO implements java.lang.Iterable<java.util.Map<java.lang.String, java.lang.Object>> {
+  public java.lang.Class[] clases_java;
+
+  public java.lang.String[] encabezados;
+
+  public java.util.List<java.lang.Object[]> valores;
+
+  public java.util.List<java.lang.Object[]> valoresSecundarios;
+
+  public java.lang.Integer pagina;
+
+  public java.lang.Integer paginas_disponibles;
+
+  public java.util.Map<java.lang.String, java.lang.Object> informacion_adicional;
+
+  public static final java.text.SimpleDateFormat formatoFecha;
+
+  private static final java.text.SimpleDateFormat DATETIME_FORMAT;
+
+  private static final java.text.SimpleDateFormat DATE_FORMAT;
+
+  public com.macnt.dto.ResultadoConsultaDTO();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: anewarray     #7                  // class java/lang/Class
+       9: putfield      #9                  // Field clases_java:[Ljava/lang/Class;
+      12: aload_0
+      13: iconst_0
+      14: anewarray     #15                 // class java/lang/String
+      17: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+      20: aload_0
+      21: new           #21                 // class java/util/ArrayList
+      24: dup
+      25: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+      28: putfield      #24                 // Field valores:Ljava/util/List;
+      31: aload_0
+      32: new           #21                 // class java/util/ArrayList
+      35: dup
+      36: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+      39: putfield      #28                 // Field valoresSecundarios:Ljava/util/List;
+      42: aload_0
+      43: new           #31                 // class java/util/LinkedHashMap
+      46: dup
+      47: invokespecial #33                 // Method java/util/LinkedHashMap."<init>":()V
+      50: putfield      #34                 // Field informacion_adicional:Ljava/util/Map;
+      53: return
+
+  public com.macnt.dto.ResultadoConsultaDTO(java.util.List<java.lang.Object[]>);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: anewarray     #7                  // class java/lang/Class
+       9: putfield      #9                  // Field clases_java:[Ljava/lang/Class;
+      12: aload_0
+      13: iconst_0
+      14: anewarray     #15                 // class java/lang/String
+      17: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+      20: aload_0
+      21: new           #21                 // class java/util/ArrayList
+      24: dup
+      25: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+      28: putfield      #24                 // Field valores:Ljava/util/List;
+      31: aload_0
+      32: new           #21                 // class java/util/ArrayList
+      35: dup
+      36: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+      39: putfield      #28                 // Field valoresSecundarios:Ljava/util/List;
+      42: aload_0
+      43: new           #31                 // class java/util/LinkedHashMap
+      46: dup
+      47: invokespecial #33                 // Method java/util/LinkedHashMap."<init>":()V
+      50: putfield      #34                 // Field informacion_adicional:Ljava/util/Map;
+      53: aload_0
+      54: aload_0
+      55: getfield      #17                 // Field encabezados:[Ljava/lang/String;
+      58: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+      61: aload_0
+      62: aload_1
+      63: putfield      #24                 // Field valores:Ljava/util/List;
+      66: return
+
+  public com.macnt.dto.ResultadoConsultaDTO(java.lang.String[], java.util.List<java.lang.Object[]>);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: anewarray     #7                  // class java/lang/Class
+       9: putfield      #9                  // Field clases_java:[Ljava/lang/Class;
+      12: aload_0
+      13: iconst_0
+      14: anewarray     #15                 // class java/lang/String
+      17: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+      20: aload_0
+      21: new           #21                 // class java/util/ArrayList
+      24: dup
+      25: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+      28: putfield      #24                 // Field valores:Ljava/util/List;
+      31: aload_0
+      32: new           #21                 // class java/util/ArrayList
+      35: dup
+      36: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+      39: putfield      #28                 // Field valoresSecundarios:Ljava/util/List;
+      42: aload_0
+      43: new           #31                 // class java/util/LinkedHashMap
+      46: dup
+      47: invokespecial #33                 // Method java/util/LinkedHashMap."<init>":()V
+      50: putfield      #34                 // Field informacion_adicional:Ljava/util/Map;
+      53: aload_0
+      54: aload_1
+      55: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+      58: aload_0
+      59: aload_2
+      60: putfield      #24                 // Field valores:Ljava/util/List;
+      63: return
+
+  public com.macnt.dto.ResultadoConsultaDTO(java.lang.String[], java.util.List<java.lang.Object[]>, int, int);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: anewarray     #7                  // class java/lang/Class
+       9: putfield      #9                  // Field clases_java:[Ljava/lang/Class;
+      12: aload_0
+      13: iconst_0
+      14: anewarray     #15                 // class java/lang/String
+      17: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+      20: aload_0
+      21: new           #21                 // class java/util/ArrayList
+      24: dup
+      25: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+      28: putfield      #24                 // Field valores:Ljava/util/List;
+      31: aload_0
+      32: new           #21                 // class java/util/ArrayList
+      35: dup
+      36: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+      39: putfield      #28                 // Field valoresSecundarios:Ljava/util/List;
+      42: aload_0
+      43: new           #31                 // class java/util/LinkedHashMap
+      46: dup
+      47: invokespecial #33                 // Method java/util/LinkedHashMap."<init>":()V
+      50: putfield      #34                 // Field informacion_adicional:Ljava/util/Map;
+      53: aload_0
+      54: aload_1
+      55: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+      58: aload_0
+      59: aload_2
+      60: putfield      #24                 // Field valores:Ljava/util/List;
+      63: aload_0
+      64: iload_3
+      65: invokestatic  #38                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      68: putfield      #44                 // Field pagina:Ljava/lang/Integer;
+      71: aload_0
+      72: iload         4
+      74: invokestatic  #38                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      77: putfield      #48                 // Field paginas_disponibles:Ljava/lang/Integer;
+      80: return
+
+  public java.lang.Object get(int, java.lang.String);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_0
+       3: aload_2
+       4: invokevirtual #51                 // Method getIndiceColumna:(Ljava/lang/String;)I
+       7: invokevirtual #55                 // Method get:(II)Ljava/lang/Object;
+      10: areturn
+
+  public java.lang.Object get(int, int);
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field valores:Ljava/util/List;
+       4: iload_1
+       5: invokeinterface #59,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      10: checkcast     #64                 // class "[Ljava/lang/Object;"
+      13: iload_2
+      14: aaload
+      15: areturn
+
+  public int getIndiceColumna(java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field encabezados:[Ljava/lang/String;
+       4: invokestatic  #66                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+       7: aload_1
+       8: invokeinterface #72,  2           // InterfaceMethod java/util/List.indexOf:(Ljava/lang/Object;)I
+      13: ireturn
+
+  public <T> java.util.List<T> getValoresColumna(java.lang.String);
+    Code:
+       0: new           #21                 // class java/util/ArrayList
+       3: dup
+       4: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+       7: astore_2
+       8: aload_0
+       9: invokevirtual #76                 // Method iterator:()Ljava/util/Iterator;
+      12: astore_3
+      13: aload_3
+      14: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      19: ifeq          51
+      22: aload_3
+      23: invokeinterface #86,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #90                 // class java/util/Map
+      31: astore        4
+      33: aload_2
+      34: aload         4
+      36: aload_1
+      37: invokeinterface #92,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      42: invokeinterface #95,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      47: pop
+      48: goto          13
+      51: aload_2
+      52: areturn
+
+  public void generarListaClasesJava();
+    Code:
+       0: new           #21                 // class java/util/ArrayList
+       3: dup
+       4: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: getfield      #24                 // Field valores:Ljava/util/List;
+      12: invokeinterface #99,  1           // InterfaceMethod java/util/List.size:()I
+      17: ifle          90
+      20: aload_0
+      21: getfield      #24                 // Field valores:Ljava/util/List;
+      24: iconst_0
+      25: invokeinterface #59,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      30: checkcast     #64                 // class "[Ljava/lang/Object;"
+      33: astore_2
+      34: aload_2
+      35: arraylength
+      36: istore_3
+      37: iconst_0
+      38: istore        4
+      40: iload         4
+      42: iload_3
+      43: if_icmpge     90
+      46: aload_2
+      47: iload         4
+      49: aaload
+      50: astore        5
+      52: aload         5
+      54: instanceof    #103                // class java/sql/Timestamp
+      57: ifeq          72
+      60: aload_1
+      61: ldc           #105                // class java/util/Date
+      63: invokeinterface #95,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      68: pop
+      69: goto          84
+      72: aload_1
+      73: aload         5
+      75: invokevirtual #107                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      78: invokeinterface #95,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      83: pop
+      84: iinc          4, 1
+      87: goto          40
+      90: aload_0
+      91: aload_1
+      92: iconst_0
+      93: anewarray     #7                  // class java/lang/Class
+      96: invokeinterface #111,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+     101: checkcast     #115                // class "[Ljava/lang/Class;"
+     104: putfield      #9                  // Field clases_java:[Ljava/lang/Class;
+     107: return
+
+  public void convertirValores();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field valores:Ljava/util/List;
+       4: invokeinterface #99,  1           // InterfaceMethod java/util/List.size:()I
+       9: ifle          185
+      12: aload_0
+      13: getfield      #24                 // Field valores:Ljava/util/List;
+      16: iconst_0
+      17: invokeinterface #59,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      22: checkcast     #64                 // class "[Ljava/lang/Object;"
+      25: arraylength
+      26: aload_0
+      27: getfield      #9                  // Field clases_java:[Ljava/lang/Class;
+      30: arraylength
+      31: if_icmpeq     44
+      34: new           #116                // class java/lang/IllegalArgumentException
+      37: dup
+      38: ldc           #118                // String No es posible convertir los valores recibidos debido a que el numero de columnas recibido no concuerda con el numero de clases de Java recibidas
+      40: invokespecial #120                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      43: athrow
+      44: new           #123                // class com/fasterxml/jackson/databind/ObjectMapper
+      47: dup
+      48: invokespecial #125                // Method com/fasterxml/jackson/databind/ObjectMapper."<init>":()V
+      51: astore_1
+      52: aload_0
+      53: getfield      #24                 // Field valores:Ljava/util/List;
+      56: invokeinterface #126,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      61: astore_2
+      62: aload_2
+      63: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      68: ifeq          185
+      71: aload_2
+      72: invokeinterface #86,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      77: checkcast     #64                 // class "[Ljava/lang/Object;"
+      80: astore_3
+      81: iconst_0
+      82: istore        4
+      84: iload         4
+      86: aload_3
+      87: arraylength
+      88: if_icmpge     182
+      91: aload_3
+      92: iload         4
+      94: aaload
+      95: ifnull        157
+      98: aload_0
+      99: getfield      #9                  // Field clases_java:[Ljava/lang/Class;
+     102: iload         4
+     104: aaload
+     105: ldc           #105                // class java/util/Date
+     107: invokevirtual #127                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     110: ifeq          157
+     113: aload_3
+     114: iload         4
+     116: getstatic     #131                // Field formatoFecha:Ljava/text/SimpleDateFormat;
+     119: aload_3
+     120: iload         4
+     122: aaload
+     123: invokevirtual #135                // Method java/lang/Object.toString:()Ljava/lang/String;
+     126: invokevirtual #139                // Method java/text/SimpleDateFormat.parse:(Ljava/lang/String;)Ljava/util/Date;
+     129: aastore
+     130: goto          176
+     133: astore        5
+     135: aload_3
+     136: iload         4
+     138: aload_1
+     139: aload_3
+     140: iload         4
+     142: aaload
+     143: aload_0
+     144: getfield      #9                  // Field clases_java:[Ljava/lang/Class;
+     147: iload         4
+     149: aaload
+     150: invokevirtual #147                // Method com/fasterxml/jackson/databind/ObjectMapper.convertValue:(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+     153: aastore
+     154: goto          176
+     157: aload_3
+     158: iload         4
+     160: aload_1
+     161: aload_3
+     162: iload         4
+     164: aaload
+     165: aload_0
+     166: getfield      #9                  // Field clases_java:[Ljava/lang/Class;
+     169: iload         4
+     171: aaload
+     172: invokevirtual #147                // Method com/fasterxml/jackson/databind/ObjectMapper.convertValue:(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+     175: aastore
+     176: iinc          4, 1
+     179: goto          84
+     182: goto          62
+     185: return
+    Exception table:
+       from    to  target type
+         113   130   133   Class java/text/ParseException
+
+  public void convertirFechas();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field valores:Ljava/util/List;
+       4: invokeinterface #126,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_1
+      10: aload_1
+      11: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          122
+      19: aload_1
+      20: invokeinterface #86,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #64                 // class "[Ljava/lang/Object;"
+      28: astore_2
+      29: iconst_0
+      30: istore_3
+      31: iload_3
+      32: aload_2
+      33: arraylength
+      34: if_icmpge     119
+      37: aload_2
+      38: iload_3
+      39: aaload
+      40: astore        4
+      42: aload         4
+      44: instanceof    #15                 // class java/lang/String
+      47: ifeq          113
+      50: aload_0
+      51: getfield      #9                  // Field clases_java:[Ljava/lang/Class;
+      54: ifnull        79
+      57: iload_3
+      58: aload_0
+      59: getfield      #9                  // Field clases_java:[Ljava/lang/Class;
+      62: arraylength
+      63: iconst_1
+      64: isub
+      65: if_icmpgt     79
+      68: aload_0
+      69: getfield      #9                  // Field clases_java:[Ljava/lang/Class;
+      72: iload_3
+      73: aaload
+      74: ldc           #105                // class java/util/Date
+      76: if_acmpne     83
+      79: iconst_1
+      80: goto          84
+      83: iconst_0
+      84: istore        5
+      86: iload         5
+      88: ifeq          113
+      91: aload         4
+      93: checkcast     #15                 // class java/lang/String
+      96: invokestatic  #151                // Method com/macnt/util/DateUtils.esFecha:(Ljava/lang/String;)Z
+      99: ifeq          113
+     102: aload_2
+     103: iload_3
+     104: aload         4
+     106: checkcast     #15                 // class java/lang/String
+     109: invokestatic  #157                // Method com/macnt/util/DateUtils.parsear:(Ljava/lang/String;)Ljava/util/Date;
+     112: aastore
+     113: iinc          3, 1
+     116: goto          31
+     119: goto          10
+     122: return
+
+  public void inyectarColumna(java.lang.String, com.macnt.dto.ResultadoConsultaDTO$Calculador);
+    Code:
+       0: iconst_0
+       1: istore_3
+       2: iload_3
+       3: aload_0
+       4: getfield      #24                 // Field valores:Ljava/util/List;
+       7: invokeinterface #99,  1           // InterfaceMethod java/util/List.size:()I
+      12: if_icmpge     84
+      15: aload_0
+      16: getfield      #24                 // Field valores:Ljava/util/List;
+      19: iload_3
+      20: invokeinterface #59,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      25: checkcast     #64                 // class "[Ljava/lang/Object;"
+      28: astore        4
+      30: new           #21                 // class java/util/ArrayList
+      33: dup
+      34: aload         4
+      36: invokestatic  #66                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      39: invokespecial #160                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      42: astore        5
+      44: aload         5
+      46: aload_2
+      47: aload         4
+      49: invokeinterface #163,  2          // InterfaceMethod com/macnt/dto/ResultadoConsultaDTO$Calculador.calcular:([Ljava/lang/Object;)Ljava/lang/Object;
+      54: invokeinterface #95,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      59: pop
+      60: aload_0
+      61: getfield      #24                 // Field valores:Ljava/util/List;
+      64: iload_3
+      65: aload         5
+      67: invokeinterface #169,  1          // InterfaceMethod java/util/List.toArray:()[Ljava/lang/Object;
+      72: invokeinterface #172,  3          // InterfaceMethod java/util/List.set:(ILjava/lang/Object;)Ljava/lang/Object;
+      77: pop
+      78: iinc          3, 1
+      81: goto          2
+      84: new           #21                 // class java/util/ArrayList
+      87: dup
+      88: aload_0
+      89: getfield      #17                 // Field encabezados:[Ljava/lang/String;
+      92: invokestatic  #66                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      95: invokespecial #160                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      98: astore_3
+      99: aload_3
+     100: aload_1
+     101: invokeinterface #95,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     106: pop
+     107: aload_0
+     108: aload_3
+     109: iconst_0
+     110: anewarray     #15                 // class java/lang/String
+     113: invokeinterface #111,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+     118: checkcast     #176                // class "[Ljava/lang/String;"
+     121: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+     124: return
+
+  public void agregarColumna(java.lang.String, com.macnt.dto.ResultadoConsultaDTO$CalculadorColumna);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_0
+       3: getfield      #17                 // Field encabezados:[Ljava/lang/String;
+       6: arraylength
+       7: aload_2
+       8: invokevirtual #177                // Method agregarColumna:(Ljava/lang/String;ILcom/macnt/dto/ResultadoConsultaDTO$CalculadorColumna;)V
+      11: return
+
+  public void agregarColumna(java.lang.String, int, com.macnt.dto.ResultadoConsultaDTO$CalculadorColumna);
+    Code:
+       0: iconst_0
+       1: istore        4
+       3: iload         4
+       5: aload_0
+       6: getfield      #24                 // Field valores:Ljava/util/List;
+       9: invokeinterface #99,  1           // InterfaceMethod java/util/List.size:()I
+      14: if_icmpge     73
+      17: aload_3
+      18: iload         4
+      20: invokeinterface #181,  2          // InterfaceMethod com/macnt/dto/ResultadoConsultaDTO$CalculadorColumna.calcular:(I)Ljava/lang/Object;
+      25: astore        5
+      27: aload_0
+      28: getfield      #24                 // Field valores:Ljava/util/List;
+      31: iload         4
+      33: invokeinterface #59,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      38: checkcast     #64                 // class "[Ljava/lang/Object;"
+      41: astore        6
+      43: aload         6
+      45: iload_2
+      46: aload         5
+      48: invokestatic  #185                // Method org/apache/commons/lang3/ArrayUtils.add:([Ljava/lang/Object;ILjava/lang/Object;)[Ljava/lang/Object;
+      51: astore        6
+      53: aload_0
+      54: getfield      #24                 // Field valores:Ljava/util/List;
+      57: iload         4
+      59: aload         6
+      61: invokeinterface #172,  3          // InterfaceMethod java/util/List.set:(ILjava/lang/Object;)Ljava/lang/Object;
+      66: pop
+      67: iinc          4, 1
+      70: goto          3
+      73: aload_0
+      74: aload_0
+      75: getfield      #17                 // Field encabezados:[Ljava/lang/String;
+      78: iload_2
+      79: aload_1
+      80: invokestatic  #185                // Method org/apache/commons/lang3/ArrayUtils.add:([Ljava/lang/Object;ILjava/lang/Object;)[Ljava/lang/Object;
+      83: checkcast     #176                // class "[Ljava/lang/String;"
+      86: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+      89: return
+
+  public void eliminarColumna(int);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #17                 // Field encabezados:[Ljava/lang/String;
+       5: iload_1
+       6: invokestatic  #190                // Method org/apache/commons/lang3/ArrayUtils.remove:([Ljava/lang/Object;I)[Ljava/lang/Object;
+       9: checkcast     #176                // class "[Ljava/lang/String;"
+      12: putfield      #17                 // Field encabezados:[Ljava/lang/String;
+      15: iconst_0
+      16: istore_2
+      17: iload_2
+      18: aload_0
+      19: getfield      #24                 // Field valores:Ljava/util/List;
+      22: invokeinterface #99,  1           // InterfaceMethod java/util/List.size:()I
+      27: if_icmpge     66
+      30: aload_0
+      31: getfield      #24                 // Field valores:Ljava/util/List;
+      34: iload_2
+      35: invokeinterface #59,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      40: checkcast     #64                 // class "[Ljava/lang/Object;"
+      43: iload_1
+      44: invokestatic  #190                // Method org/apache/commons/lang3/ArrayUtils.remove:([Ljava/lang/Object;I)[Ljava/lang/Object;
+      47: astore_3
+      48: aload_0
+      49: getfield      #24                 // Field valores:Ljava/util/List;
+      52: iload_2
+      53: aload_3
+      54: invokeinterface #172,  3          // InterfaceMethod java/util/List.set:(ILjava/lang/Object;)Ljava/lang/Object;
+      59: pop
+      60: iinc          2, 1
+      63: goto          17
+      66: return
+
+  public void eliminarColumna(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: aload_1
+       3: invokevirtual #51                 // Method getIndiceColumna:(Ljava/lang/String;)I
+       6: invokevirtual #194                // Method eliminarColumna:(I)V
+       9: return
+
+  public java.util.Iterator<java.util.Map<java.lang.String, java.lang.Object>> iterator();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field valores:Ljava/util/List;
+       4: invokeinterface #99,  1           // InterfaceMethod java/util/List.size:()I
+       9: anewarray     #198                // class java/util/HashMap
+      12: astore_1
+      13: iconst_0
+      14: istore_2
+      15: iload_2
+      16: aload_1
+      17: arraylength
+      18: if_icmpge     75
+      21: aload_1
+      22: iload_2
+      23: new           #198                // class java/util/HashMap
+      26: dup
+      27: invokespecial #200                // Method java/util/HashMap."<init>":()V
+      30: aastore
+      31: iconst_0
+      32: istore_3
+      33: iload_3
+      34: aload_0
+      35: getfield      #17                 // Field encabezados:[Ljava/lang/String;
+      38: arraylength
+      39: if_icmpge     69
+      42: aload_1
+      43: iload_2
+      44: aaload
+      45: aload_0
+      46: getfield      #17                 // Field encabezados:[Ljava/lang/String;
+      49: iload_3
+      50: aaload
+      51: aload_0
+      52: iload_2
+      53: iload_3
+      54: invokevirtual #55                 // Method get:(II)Ljava/lang/Object;
+      57: invokeinterface #201,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      62: pop
+      63: iinc          3, 1
+      66: goto          33
+      69: iinc          2, 1
+      72: goto          15
+      75: aload_1
+      76: invokestatic  #66                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      79: invokeinterface #126,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      84: areturn
+
+  public boolean isEmpty();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field valores:Ljava/util/List;
+       4: ifnull        19
+       7: aload_0
+       8: getfield      #24                 // Field valores:Ljava/util/List;
+      11: invokeinterface #205,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      16: ifeq          23
+      19: iconst_1
+      20: goto          24
+      23: iconst_0
+      24: ireturn
+
+  static {};
+    Code:
+       0: new           #140                // class java/text/SimpleDateFormat
+       3: dup
+       4: ldc           #208                // String yyyy-MM-dd\'T\'HH:mm:ss
+       6: invokespecial #210                // Method java/text/SimpleDateFormat."<init>":(Ljava/lang/String;)V
+       9: putstatic     #131                // Field formatoFecha:Ljava/text/SimpleDateFormat;
+      12: new           #140                // class java/text/SimpleDateFormat
+      15: dup
+      16: ldc           #208                // String yyyy-MM-dd\'T\'HH:mm:ss
+      18: invokespecial #210                // Method java/text/SimpleDateFormat."<init>":(Ljava/lang/String;)V
+      21: putstatic     #211                // Field DATETIME_FORMAT:Ljava/text/SimpleDateFormat;
+      24: new           #140                // class java/text/SimpleDateFormat
+      27: dup
+      28: ldc           #214                // String dd/MM/yyyy
+      30: invokespecial #210                // Method java/text/SimpleDateFormat."<init>":(Ljava/lang/String;)V
+      33: putstatic     #216                // Field DATE_FORMAT:Ljava/text/SimpleDateFormat;
+      36: return
+}

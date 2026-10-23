@@ -1,0 +1,2094 @@
+[
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.com.dto.ComDetalleSurtidoVenDetalleDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/compras/detalles-surtido",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetallePromocionViejoDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/ventas/promociones/informacion"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleCartaPorteDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/ventas/carta-porte/detalle"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleMercanciaAsignadaDTO",
+    "strings": []
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleVentaAnticipada",
+    "strings": [
+      "fecha"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleTraspasoInfoVentasDTO",
+    "strings": []
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenEncabezadoPerdidoDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/ventas/perdidas",
+      "fecha",
+      "partidas"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.GuardarVenEncabezadoDTO",
+    "strings": []
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleProntoPagoDTO",
+    "strings": []
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleAdicionalesDTO",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetallePerdidoDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/ventas/detalles/perdidas"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleTraspasoInfoDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/inventarios/traspasos/informacion"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleSolicitudCotizacionDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/ventas/partidas/solicitud-cotizacion"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleMonedaCobroDTO",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenEncabezadoSolicitudCotizacionDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/ventas/documentos/solicitud-cotizacion",
+      "fecha_modificacion",
+      "fecha_cotizacion",
+      "fecha_confirmacion"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "partidaCargada",
+      "autorizo_descuento_partida",
+      "/api/v1/ventas/partidas",
+      "comercio_exterior_partida_id",
+      "partida_referenciada_id",
+      "fecha_entrega",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleCargoFETDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/ventas/partidas/cargo-fet"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenEncabezadoProntoPagoDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/ventas/descuentos/pronto-pago"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenDetalleTraspasoDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/inventarios/detalles/traspasos"
+    ]
+  },
+  {
+    "library": "cliente-dto-1.0.jar",
+    "class": "com.macnt.ven.dto.VenEncabezadoDTO",
+    "strings": [
+      "com/macnt/util/ConstantesApi",
+      "fecha_creacion",
+      "fecha_modificacion",
+      "dscto_partida",
+      "/api/v1/ventas/documentos",
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "fecha",
+      "fecha_cancelacion",
+      "fecha_promesa_entrega",
+      "fecha_liberacion_logistica",
+      "fecha_inicio_captura",
+      "fecha_fin_captura",
+      "descuento_partida",
+      "partidas",
+      "fecha_rechazo_logistica",
+      "()Lcom/macnt/gen/enums/ModuloConsulta;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.vis.componentes.VisEditoresVenEncabezado",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.vis.componentes.VisEditoresVenEncabezado$1",
+    "strings": []
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.gui.paneles.VenEncabezadoPanel",
+    "strings": [
+      "txtFecha",
+      "fecha",
+      "formatearFechaSinHora",
+      "Fecha",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.visor.VenEncabezadoVisor",
+    "strings": [
+      "(Lcom/macnt/ven/operaciones/VenTipoOperacionAPI;Lcom/macnt/inv/InventarioAPI;Lcom/macnt/gen/GenMonedaAPI;)V",
+      "(Lcom/macnt/v2/ven/visor/PanelSuperior;Lcom/macnt/gen/GenMonedaAPI;)V",
+      "genMonedaAPI",
+      "Lcom/macnt/gen/GenMonedaAPI;",
+      "consultarTimbre",
+      "consultarDetalles",
+      "consultarReferenciados",
+      "com/macnt/gen/GenMonedaAPI",
+      "Ocurrio un error al consultar el comprobante fiscal",
+      "com/macnt/query/ParametrosQuery",
+      "com/macnt/query/Operador",
+      "Lcom/macnt/query/Operador;",
+      "(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V",
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "com/macnt/v2/impresion/DatosGenerarReporte",
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/query/ParametrosQuery;Lcom/macnt/gen/enums/ModuloConsulta;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;)Lcom/macnt/v2/impresion/DatosGenerarReporte;",
+      "generarReporte",
+      "(Lcom/macnt/v2/impresion/DatosGenerarReporte;Z)V",
+      "parametrosManager",
+      "Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "com/macnt/gen/enums/CodigoParametro",
+      "Lcom/macnt/gen/enums/CodigoParametro;",
+      "com/macnt/v2/app/parametros/ParametrosManager",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Object;",
+      "consultarObjeto",
+      "com/macnt/rest/ParametrosRest",
+      "tipoOperacionAPI",
+      "Lcom/macnt/ven/operaciones/VenTipoOperacionAPI;",
+      "inventarioAPI",
+      "Lcom/macnt/inv/InventarioAPI;",
+      "MethodParameters",
+      "detallesConsultados",
+      "parametros",
+      "parametrosQuery",
+      "Lcom/macnt/query/ParametrosQuery;",
+      "Lcom/macnt/v2/impresion/DatosGenerarReporte;",
+      "lambda$consultarTimbre$7",
+      "lambda$consultarDetalles$6",
+      "lambda$consultarDetalles$5",
+      "(Ljava/lang/Long;Lcom/macnt/rest/ParametrosRest;)V",
+      "Lcom/macnt/rest/ParametrosRest;",
+      "(Ljava/util/Set;Lcom/macnt/rest/ParametrosRest;)V",
+      "(Lcom/macnt/ven/dto/VenEncabezadoDTO;Lcom/macnt/rest/ParametrosRest;)V",
+      "(Lcom/macnt/rest/ParametrosRest;)V",
+      "/global/\u0001/desglose-formas-pago",
+      "/referencia-ventas/\u0001",
+      "/api/v1/ventas/documentos/\u0001/digitalizaciones",
+      "/comentarios/visor/venta/\u0001"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.visor.VenEncabezadoVisor$2",
+    "strings": []
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.visor.VenEncabezadoVisor$DesgloseFormasPagoModel",
+    "strings": []
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.visor.VenEncabezadoVisor$1",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.reportes.VenReportesModule",
+    "strings": [
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "com/macnt/v2/rep/config/ReportesModule",
+      "(Lcom/macnt/gen/enums/ModuloConsulta;)V",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenClientes",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenDocumentos",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenArticulos",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenVendedores",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenPromociones",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenFormas",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenAnticipos",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenSurtimiento",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenVentasPerdidas",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenFacturaGlobal",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenCartaPorte",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenListadoCartaPorte",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenListaSurtimiento",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenArticulosComponentes",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenDireccionEnvio",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenArticulosPago",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenGestorCompras",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenEstadisticaClientes",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenTotalesPorVenta",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenClientePersonalAutorizado",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenClientePersonalAutorizadoListado",
+      "com/macnt/v2/ven/reportes/FiltroReporteVenSeriesPendientes",
+      "com/macnt/v2/ven/reportes/VenReportesModule",
+      "Lcom/macnt/gen/enums/TipoReporte;",
+      "com/macnt/v2/ven/reportes/VenPromocionesReportesModule",
+      "Lcom/macnt/v2/ven/reportes/VenReportesModule;",
+      "MethodParameters",
+      "getFiltrosDisponibles",
+      "VenReportesModule.java"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$2",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoAdicionalesHandler",
+    "strings": [
+      "/adicionales/viejo",
+      "consultarAdicionales",
+      "isValidaParaConsultar",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$34",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/HashMap<Ljava/lang/Long;Ljava/lang/Double;>;>;",
+      "consultarCostoPorMonedaArticulos"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$43",
+    "strings": [
+      "getParametrosGlobales",
+      "setParametrosGlobales",
+      "MethodParameters",
+      "parametrosGlobalesBusquedaAvanzada",
+      "filtros"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$5",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$7",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$9",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$15",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$DatoPrincipalVentaDTO$DatosDetalleDTO",
+    "strings": [
+      "mapIvas",
+      "mapIeps"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$4",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$27",
+    "strings": [
+      "inventarioExistenciaAPI",
+      "Lcom/macnt/inv/InvExistenciaAPI;",
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "com/macnt/inv/InvExistenciaAPI",
+      "(Ljava/util/List;Ljava/lang/Long;Lcom/macnt/gen/enums/ModuloConsulta;Ljava/util/List;)Ljava/util/Map;",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$35",
+    "strings": [
+      "MethodParameters",
+      "consultarParametroCliente",
+      "(Lcom/macnt/ven/dto/VenClienteDTO;)Lcom/macnt/ven/dto/VenCliParametroDTO;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$FacturacionTableModelListener$3",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$EditorTablaDetalles$1",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$12",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$42",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenDetalleAdicionalesHandler",
+    "strings": [
+      "consultarAdicionales",
+      "isValidaParaConsultar",
+      "MethodParameters",
+      "parametros",
+      "/\u0001/adicionales-transaccion"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$46",
+    "strings": []
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$16",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$44",
+    "strings": [
+      "MethodParameters",
+      "consultarTipoCambioPorDoc"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenSolicitudCotizacionModule$VenDetalleModel",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$TablaFacturasSeleccionListener",
+    "strings": [
+      "MethodParameters",
+      "partida"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$23",
+    "strings": [
+      "MethodParameters",
+      "consultarTipoCambioPorMoneda"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$DatoPrincipalVentaDTO$DatosReferenciaDTO",
+    "strings": [
+      "fecha"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$EditorTablaDetalles",
+    "strings": [
+      "(Lcom/macnt/v2/ven/module/VenEncabezadoModule;)Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "com/macnt/gen/enums/CodigoParametro",
+      "Lcom/macnt/gen/enums/CodigoParametro;",
+      "com/macnt/v2/app/parametros/ParametrosManager",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Object;",
+      "inv_parametros_articulo",
+      "Lcom/macnt/inv/dto/InvParametrosArticuloDTO;",
+      "consultarListaPrecios",
+      "MethodParameters",
+      "agregarFiltroExtraJComboEdit",
+      "paramModificarPrecios"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$ActualizarPreciosAction",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$6",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Lcom/macnt/dto/PageDTO<Lcom/macnt/ven/dto/VenFormaEntregaDTO;>;>;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$TablaDetallesCellRenderer",
+    "strings": [
+      "(Lcom/macnt/v2/ven/module/VenEncabezadoModule;)Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "com/macnt/gen/enums/CodigoParametro",
+      "Lcom/macnt/gen/enums/CodigoParametro;",
+      "com/macnt/v2/app/parametros/ParametrosManager",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Object;",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$validaFecha",
+    "strings": [
+      "com/macnt/v2/ven/module/VenEncabezadoModule$validaFecha",
+      "dtFecha",
+      "fechaAnterior",
+      "Lcom/macnt/v2/ven/module/VenEncabezadoModule$validaFecha;",
+      "MethodParameters",
+      "validaFecha"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$28",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$FacturacionTableModelListener",
+    "strings": [
+      "(Lcom/macnt/v2/ven/module/VenEncabezadoModule;)Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "com/macnt/gen/enums/CodigoParametro",
+      "Lcom/macnt/gen/enums/CodigoParametro;",
+      "com/macnt/v2/app/parametros/ParametrosManager",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Object;",
+      "inv_parametros_articulo",
+      "Lcom/macnt/inv/dto/InvParametrosArticuloDTO;",
+      "parametros",
+      "(Lcom/macnt/ven/dto/VenDetalleDTO;)Lcom/macnt/inv/dto/InvParametrosArticuloDTO;",
+      "fechaInicioCaptura",
+      "com/macnt/inv/dto/InvParametrosArticuloDTO",
+      "consultarExistencia",
+      "inventariosValidacionesAPI",
+      "Lcom/macnt/inv/InvValidacionesAPI;",
+      "com/macnt/inv/InvValidacionesAPI",
+      "(Lcom/macnt/v2/ven/module/VenEncabezadoModule;)Lcom/macnt/busqueda/Filtros;",
+      "setFiltros",
+      "(Lcom/macnt/busqueda/Filtros;)V",
+      "setParametrosGlobales",
+      "ven_cli_parametro",
+      "Lcom/macnt/ven/dto/VenCliParametroDTO;",
+      "com/macnt/ven/dto/VenCliParametroDTO",
+      "consultarDetallesKit",
+      "consultarIva",
+      "consultarIeps",
+      "/api/v1/inventarios/articulo-config-almacen",
+      "/api/v1/inventarios/articulo/config/ubicacion",
+      "consultarUltimoPrecioVenta",
+      "notasAPI",
+      "Lcom/macnt/v2/inv/catalog/GenNotasAPI;",
+      "com/macnt/v2/inv/catalog/GenNotasAPI",
+      "isModoConsulta",
+      "consultarListaPrecios",
+      "consultarPrecio",
+      "consultarPermisoAutorizarCambioDePrecios",
+      "consultarMenorPrecio",
+      "(Lcom/macnt/v2/ven/module/VenEncabezadoModule;)Lcom/macnt/v2/app/parametros/ParametrosUsuarioManager;",
+      "com/macnt/sys/enums/SysUsuarioParametroCodigo",
+      "Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;",
+      "com/macnt/v2/app/parametros/ParametrosUsuarioManager",
+      "(Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;)Ljava/lang/Object;",
+      "com/macnt/gen/enums/CodigoParametroVenConcepto",
+      "Lcom/macnt/gen/enums/CodigoParametroVenConcepto;",
+      "codigoParametroVenConcepto",
+      "/api/v1/ventas/conceptos/conceptos-por-codigo",
+      "(Lcom/macnt/gen/enums/CodigoParametroVenConcepto;Lcom/macnt/gen/enums/VenConceptoAutPreDesMarEnum;Lcom/macnt/ven/enums/VenTipoOperacionEnum;)Lcom/macnt/v2/ven/module/VenEncabezadoModule$RespuestaConceptosAutorizacion;",
+      "lst_inv_alm_param",
+      "com/macnt/inv/dto/InvAlmParamDTO",
+      "(Lcom/macnt/ven/dto/VenDetalleDTO;Lcom/macnt/v2/ven/autorizacion/SolicitudAutorizacion;Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;)Lcom/macnt/v2/autorizacion/ResultadoAutorizacion;",
+      "VENTAS_SOLICITAR_AUTENTICACION_DESCUENTO_POR_PARTIDA",
+      "solicitarAutorizacionDescuentoPorPartida",
+      "autorizo_descuento_partida",
+      "El usuario no tiene autorizacion para hacer descuentos por partida",
+      "fecha_entrega",
+      "dtFecha",
+      "inventarioExistenciaAPI",
+      "Lcom/macnt/inv/InvExistenciaAPI;",
+      "com/macnt/inv/InvExistenciaAPI",
+      "/api/v1/inventarios/parametro-articulos",
+      "(Lcom/macnt/v2/app/parametros/ParametrosUsuarioManager;)V",
+      "lotesAPI",
+      "Lcom/macnt/inv/InvLoteAPI;",
+      "com/macnt/inv/InvLoteAPI",
+      "consultarRetIva",
+      "consultarRetIsr",
+      "consultarParametroCliente",
+      "(Lcom/macnt/ven/dto/VenClienteDTO;)Lcom/macnt/ven/dto/VenCliParametroDTO;",
+      "param_retenciones",
+      "param_retencion_iva",
+      "param_retencion_isr",
+      "consultarPedimento",
+      "/api/v1/inventarios/pedimentos",
+      "tienePromocionesParaMostrar",
+      "consultarTipoCambioPorMoneda",
+      "descuentoPartida",
+      "AUTORIZA_DESCUENTOS_POR_PARTIDA",
+      "(Ljava/awt/Component;Lcom/macnt/v2/autorizacion/InformacionAutorizacion;Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;Lcom/macnt/v2/app/parametros/ParametrosUsuarioManager;)Lcom/macnt/v2/autorizacion/ResultadoAutorizacion;",
+      "PORCENTAJE_MAXIMO_DESCUENTOS_PARTIDA",
+      "(Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;Ljava/lang/Long;)Ljava/lang/Object;",
+      "codigo_parametro",
+      "Lcom/macnt/gen/enums/CodigoParametroAlmacen;",
+      "com/macnt/gen/enums/CodigoParametroAlmacen",
+      "MethodParameters",
+      "parametrosGlobalesMasArticulos",
+      "parametrosCasco",
+      "almParamDTO",
+      "Lcom/macnt/inv/dto/InvAlmParamDTO;",
+      "modificarPrecioParam",
+      "totalDescuentoPartida",
+      "paramCli",
+      "(Lcom/macnt/inv/dto/InvAlmParamDTO;)Z",
+      "No puede repetir el articulo, esta en la partida \u0001",
+      "El descuento maximo permitido por partida es de \u0001",
+      "/api/v1/inventarios/detalles/pedimentos/detalle-ventas/\u0001/true",
+      "/api/v1/inventarios/kardex/pedimentos/cantidad-kardex-por-detalle/\u0001/\u0001",
+      "/api/v1/inventarios/detalles/pedimentos/detalle-ventas-kits/\u0001/\u0001/true",
+      "/api/v1/inventarios/pedimentos/\u0001",
+      "/api/v1/inventarios/articulos/\u0001"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$FacturacionTableModelListener$4",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$20",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$29",
+    "strings": [
+      "fecha",
+      "dtFecha",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$8",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$1",
+    "strings": [
+      "MethodParameters",
+      "(Lorg/springframework/context/ApplicationEventPublisher;Lcom/macnt/v2/ven/catalog/VenPromocionAPI;)V"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$38",
+    "strings": [
+      "MethodParameters",
+      "consultarPrecios"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$DatoPrincipalVentaDTO",
+    "strings": []
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$39",
+    "strings": [
+      "MethodParameters",
+      "consultarUnidades"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$40",
+    "strings": [
+      "MethodParameters",
+      "consultarKits"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$10",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$26",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$33",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/HashMap<Ljava/lang/Long;Ljava/lang/Double;>;>;",
+      "consultarCostoOtraMonedaArticulos"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$OperacionCargaReferenciaSeleccionAutomatica",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule",
+    "strings": [
+      "parametrosManager",
+      "Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "parametrosUsuarioManager",
+      "Lcom/macnt/v2/app/parametros/ParametrosUsuarioManager;",
+      "getFiltrosBusquedaAvanzada",
+      "()Lcom/macnt/busqueda/Filtros;",
+      "com/macnt/inv/dto/InvAlmParamDTO",
+      "consumidorParamAlm",
+      "com/macnt/inv/InvLoteAPI",
+      "lotesAPI",
+      "Lcom/macnt/inv/InvLoteAPI;",
+      "com/macnt/util/ConstantesApi",
+      "/api/v1/sat/catalogos",
+      "seleccionAutomaticaDePartidasAlReferenciar",
+      "fechaInicioCaptura",
+      "setMostrarFiltroClasificaciones",
+      "setMostrarFiltroSoloPromociones",
+      "com/macnt/util/ZonaHorariaAPI",
+      "zonaHorariaAPI",
+      "Lcom/macnt/util/ZonaHorariaAPI;",
+      "dtFecha",
+      "dtFechaPromesa",
+      "setParametrosGlobales",
+      "GenReferenciasTablaFecha",
+      "fecha",
+      "()Lorg/jdesktop/swingx/JXFechaFormatterField;",
+      "com/macnt/v2/ven/module/VenEncabezadoModule$validaFecha",
+      "org/jdesktop/swingx/JXFechaFormatterField",
+      "lblFechaPromesa",
+      "(Lcom/macnt/v2/app/parametros/ParametrosManager;)V",
+      "(Lcom/macnt/v2/ven/catalog/VenPromocionAPI;Lcom/macnt/v2/ven/dialog/VenPromocionHelper;Ljava/util/function/Supplier;)V",
+      "isModoConsulta",
+      "com/macnt/gen/enums/CodigoParametro",
+      "Lcom/macnt/gen/enums/CodigoParametro;",
+      "com/macnt/v2/app/parametros/ParametrosManager",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Object;",
+      "paramModificarPrecios",
+      "ven_cli_parametro",
+      "Lcom/macnt/ven/dto/VenCliParametroDTO;",
+      "com/macnt/ven/dto/VenCliParametroDTO",
+      "param_respetar_precios",
+      "consultarPrecios",
+      "consultarUltimoPrecioVenta",
+      "getParametrosGlobales",
+      "fecha#>=",
+      "fecha#<=",
+      "consultarTipoCambioPorMoneda",
+      "sumarAFecha",
+      "fecha_inicio#<=",
+      "fecha_fin#>=",
+      "lst_inv_alm_param",
+      "consultarParametroModificaFechaPrecioTipoCambio",
+      "com/macnt/gen/enums/ModificarFechaPreciosTipoCambio",
+      "Lcom/macnt/gen/enums/ModificarFechaPreciosTipoCambio;",
+      "consultarPermisoDescuentoGlobal",
+      "com/macnt/sys/enums/SysUsuarioParametroCodigo",
+      "Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;",
+      "(Ljava/awt/Component;Lcom/macnt/v2/autorizacion/InformacionAutorizacion;Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;Lcom/macnt/v2/app/parametros/ParametrosUsuarioManager;)Lcom/macnt/v2/autorizacion/ResultadoAutorizacion;",
+      "com/macnt/v2/app/parametros/ParametrosUsuarioManager",
+      "(Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;Ljava/lang/Long;)Ljava/lang/Object;",
+      "eliminarPartidasCargoInteres",
+      "agregarPartidaCargoInteres",
+      "consultarIva",
+      "consultarIeps",
+      "configurarCampoFechaPromesa",
+      "/api/v1/carteras-clientes/abonos/anticipos-pedidos-terminados",
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "(Lcom/macnt/gen/enums/ModuloConsulta;Lcom/macnt/inv/dto/InvAlmacenDTO;Lcom/macnt/ven/dto/VenClienteDTO;)V",
+      "/apartar-liberar",
+      "getParametros",
+      "()Lcom/macnt/v2/ven/dialog/MonederoElectronicoManager$Parametros;",
+      "com/macnt/v2/ven/dialog/MonederoElectronicoManager$Parametros",
+      "(Lcom/macnt/v2/bases/rest/FormaBase;Lcom/macnt/v2/ven/dialog/MonederoElectronicoManager$Parametros;)V",
+      "/api/v1/generales/monedas",
+      "getFiltros",
+      "com/macnt/busqueda/avanzada/enums/FiltroBusqueda",
+      "Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;",
+      "com/macnt/busqueda/Filtros",
+      "(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;)V",
+      "(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;Ljava/lang/Object;)V",
+      "setMostrarFiltroTodosLosClientes",
+      "getFechaActual",
+      "/api/v1/generales/ieps/tiene-datos",
+      "parametroCapturarNotas",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Boolean;",
+      "editarVendedorPorparametroUsuario",
+      "consultarCargos",
+      "consultarCargosInteres",
+      "seleccionarFecha",
+      "(Lcom/macnt/gen/enums/ModuloConsulta;)V",
+      "/existe-en-grupo",
+      "actualizarParametrosEditorArticulos",
+      "/api/v1/ventas/forma-entrega/paginadas",
+      "getParametized",
+      "(Ljava/lang/String;Ljava/util/Map;Lorg/springframework/core/ParameterizedTypeReference;)Ljava/lang/Object;",
+      "contabilidadValidacionesAPI",
+      "Lcom/macnt/v2/conta/ConValidacionesAPI;",
+      "com/macnt/v2/conta/ConValidacionesAPI",
+      "(Lcom/macnt/gen/enums/ModuloConsulta;Ljava/lang/Long;Ljava/lang/Long;)Ljava/lang/Boolean;",
+      "VENTAS_FECHA_POR_SESION",
+      "com/macnt/gen/enums/FechaSesion",
+      "restriccionFechaHelper",
+      "Lcom/macnt/v2/ven/module/VenRestriccionFechaHelper;",
+      "com/macnt/ven/enums/PantallaConRestriccionDeFecha",
+      "Lcom/macnt/ven/enums/PantallaConRestriccionDeFecha;",
+      "com/macnt/v2/ven/module/VenRestriccionFechaHelper",
+      "soportaCapturarFecha",
+      "(Lcom/macnt/gen/enums/FechaSesion;Lcom/macnt/ven/enums/PantallaConRestriccionDeFecha;)Z",
+      "Lcom/macnt/gen/enums/FechaSesion;",
+      "com/macnt/v2/gen/dialog/GenCapturarFechaContabilidadDialog",
+      "(Ljavax/swing/JComponent;Lcom/macnt/v2/conta/ConValidacionesAPI;Lcom/macnt/gen/enums/ModuloConsulta;Ljava/util/function/Supplier;)V",
+      "com/macnt/v2/gen/dialog/GenCapturarFechaPeriodoDialog",
+      "consultarTipoCambioPorDoc",
+      "setMostrarFiltroTodosLosAlmacenes",
+      "(Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;)Ljava/lang/Object;",
+      "consultarFoliacion",
+      "consultarConfiguracionTabla",
+      "setProveedorFechaDocumento",
+      "asignarParametroDeModulo",
+      "moduloConsulta",
+      "ventasValidacionesAPI",
+      "Lcom/macnt/v2/ven/VenValidacionesAPI;",
+      "com/macnt/v2/ven/VenValidacionesAPI",
+      "VenDetalleFechaEntrega",
+      "fechaAnterior",
+      "VenEncabezadoModuleFechaDif",
+      "/folios-referencias",
+      "activarBotonesModoConsulta",
+      "/api/v1/inventarios/detalles/traspasos/existencia",
+      "/api/v1/ventas/partidas/existencia",
+      "fecha_promesa_entrega",
+      "fecha-venta",
+      "consultarDetallesEncabezado",
+      "com/macnt/inv/dto/InvDetalleSerieConsultaDTO",
+      "/consulta-lote",
+      "consultarReferenciados",
+      "consultarPromociones",
+      "consultarPrecio",
+      "/existencia",
+      "(Lcom/macnt/sys/enums/SysUsuarioParametroCodigo;)Z",
+      "consultarExistencia",
+      "VenEncabezadoModuleMsgPartidas",
+      "getParametroValidarMargenUtilidadAlmacen",
+      "/ids-almacenes-traspaso",
+      "com/macnt/v2/ven/module/VenTraspasoPartidasDialog",
+      "inv_parametros_articulo",
+      "Lcom/macnt/inv/dto/InvParametrosArticuloDTO;",
+      "com/macnt/inv/dto/InvParametrosArticuloDTO",
+      "fecha_modificacion",
+      "fecha_creacion",
+      "inventarioExistenciaAPI",
+      "Lcom/macnt/inv/InvExistenciaAPI;",
+      "(Ljava/util/List;Ljava/lang/Long;Lcom/macnt/inv/InvExistenciaAPI;Ljava/awt/Component;)V",
+      "consultarGenAdicionales",
+      "/api/v1/monedero/kardex/importe-a-acumular",
+      "/api/v1/timbrado/configuracion-actual",
+      "/api/v1/timbrado/venta/tipo-documento",
+      "fecha_inicio_captura",
+      "fecha_fin_captura",
+      "MODIFICAR_FECHA_PRECIOS_TIPO_CAMBIO",
+      "setFiltros",
+      "(Lcom/macnt/busqueda/Filtros;)V",
+      "(Ljava/util/List;Lcom/macnt/inv/dto/InvAlmacenDTO;Lcom/macnt/v2/app/parametros/ParametrosUsuarioManager;)V",
+      "tienePromocionesParaMostrar",
+      "com/macnt/query/ParametrosQuery",
+      "com/macnt/query/Operador",
+      "Lcom/macnt/query/Operador;",
+      "(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V",
+      "/api/v1/inventarios/documentos",
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/gen/enums/ModuloConsulta;Lcom/macnt/dto/base/TipoOperacionBaseDTO;Lcom/macnt/poly/TipoDocumento;)Lcom/macnt/gen/dto/GenDatosImpresionDTO;",
+      "com/macnt/v2/impresion/DatosGenerarReporte",
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/query/ParametrosQuery;Lcom/macnt/gen/enums/ModuloConsulta;Lcom/macnt/dto/base/TipoOperacionBaseDTO;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Lcom/macnt/gen/enums/GenEnvioCorreo;Ljava/util/List;)Lcom/macnt/v2/impresion/DatosGenerarReporte;",
+      "generarReporte",
+      "(Lcom/macnt/v2/impresion/DatosGenerarReporte;Lcom/macnt/gen/dto/GenDatosImpresionDTO;)V",
+      "/api/v1/cfdi/sat/cancelado/get-xml",
+      "/find-all",
+      "getPartidas",
+      "/api/v1/inventarios/pedimentos",
+      "consultarDetallesKit"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$RespuestaConceptos",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$41",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/Map<Ljava/lang/Long;Ljava/lang/Double;>;>;",
+      "consultarPrecios"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$14",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncParcialModule$JceVenEncabezadoKeyListener",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoDigitalizacionesHandler",
+    "strings": [
+      "/digitalizaciones",
+      "/%s/digitalizaciones",
+      "/%s/digitalizaciones/%s",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$BuscarArticulosAction",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$ExistenciasTipo",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$30",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/Map<Ljava/lang/Long;Ljava/lang/Double;>;>;",
+      "consultarExistenciaDisponibleLote"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$ReemplazarArticuloPorSustitoAction",
+    "strings": [
+      "invArticuloAPI",
+      "Lcom/macnt/inv/InvArticuloAPI;",
+      "com/macnt/inv/InvArticuloAPI",
+      "inventarioExistenciaAPI",
+      "Lcom/macnt/inv/InvExistenciaAPI;",
+      "com/macnt/inv/InvExistenciaAPI",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$32",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/HashMap<Ljava/lang/Long;Ljava/lang/Double;>;>;",
+      "consultarCostoPromedioExisPorArticulos"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$FacturacionTableModelListener$5",
+    "strings": [
+      "MethodParameters",
+      "consultarRetIva"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$25",
+    "strings": [
+      "MethodParameters",
+      "consultarDocumentosSustitucion"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$19",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$11",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/Map<Ljava/lang/Long;Ljava/lang/String;>;>;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$3",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$17",
+    "strings": [
+      "dtFechaKeyPressed",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$OperacionImportarArticulos",
+    "strings": [
+      "partidas",
+      "partidas-venta",
+      "consultarDatosImportacionArticulos",
+      "(Lcom/macnt/v2/ven/module/VenEncabezadoModule;)Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "com/macnt/gen/enums/CodigoParametro",
+      "Lcom/macnt/gen/enums/CodigoParametro;",
+      "com/macnt/v2/app/parametros/ParametrosManager",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Object;",
+      "consultarPromocionesImportacionLote",
+      "inv_parametros_articulo",
+      "Lcom/macnt/inv/dto/InvParametrosArticuloDTO;",
+      "com/macnt/inv/dto/InvParametrosArticuloDTO",
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "fecha",
+      "dtFecha",
+      "/bloqueados",
+      "MethodParameters",
+      "partidasConPrecioCapturado",
+      "partidasSinPrecio",
+      "partida",
+      "consultarArticulosBloqueados",
+      "parametros",
+      "/api/v1/ventas/clientes/lista-precios/\u0001/precios-articulos"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$31",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/Map<Ljava/lang/Long;Ljava/lang/Double;>;>;",
+      "consultarExistencia"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$21",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$OperacionesExtrasWorker",
+    "strings": [
+      "codigoParametroVenConcepto",
+      "com/macnt/gen/enums/CodigoParametroVenConcepto",
+      "Lcom/macnt/gen/enums/CodigoParametroVenConcepto;",
+      "/api/v1/ventas/conceptos/conceptos-por-codigo",
+      "setParametrosGlobales",
+      "MethodParameters",
+      "parametrosGlobales",
+      "parametros"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$24",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/HashMap<Ljava/lang/Long;Ljava/util/List<Lcom/macnt/inv/dto/InvSerieDTO;>;>;>;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$45",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/HashMap<Ljava/lang/Long;Ljava/util/List<Lcom/macnt/inv/dto/InvDetallePedimentoDTO;>;>;>;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.tabla.VenDetalleAnticipoTableModel",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$37",
+    "strings": [
+      "MethodParameters",
+      "consultarDescuentos"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$ReferenciaKeyListener",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$ContextoImportacion",
+    "strings": []
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$43$1",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$13",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$DatoPrincipalVentaDTO$TieneReferencia",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$FacturacionTableModelListener$1",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$18",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$22",
+    "strings": [
+      "org/springframework/core/ParameterizedTypeReference",
+      "MethodParameters",
+      "Lorg/springframework/core/ParameterizedTypeReference<Ljava/util/Map<Ljava/lang/Long;Ljava/lang/Double;>;>;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$RespuestaConceptosAutorizacion",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$PanelTotalesSecundarioListener",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$VenDetallePromocionInformacionDTO",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$FacturacionTableModelListener$2",
+    "strings": [
+      "MethodParameters",
+      "parametros",
+      "(Lcom/macnt/ven/dto/VenDetalleDTO;)Lcom/macnt/inv/dto/InvParametrosArticuloDTO;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$FacturacionTableModelListener$6",
+    "strings": [
+      "MethodParameters",
+      "consultarRetIsr"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.module.VenEncabezadoModule$36",
+    "strings": [
+      "fecha-venta",
+      "dtFecha",
+      "MethodParameters",
+      "consultarDetallesEncabezados"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.widget.JWidgetVenDetallesDiferidosPendientes$VentaAnticipadaTableModel",
+    "strings": [
+      "Fecha",
+      "fecha",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.widget.JWidgetVenDetallesDiferidosPendientes",
+    "strings": [
+      "com/macnt/v2/gen/widget/JWidgetConsultas",
+      "consultarDatos",
+      "/consultar-ventas-anticipadas-pendientes",
+      "MethodParameters",
+      "idConsultar"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenEncabezadoResumenDialog$TablaResumenModel",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenEncabezadoResumenDialog$CampoCellRenderer",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenDetalleTraspasoDialog$VenDetalleTraspasoTableModel",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenEncabezadoResumenDialog$1",
+    "strings": []
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenDetalleFactorPrecioVentaDialog",
+    "strings": [
+      "getFiltros",
+      "()Lcom/macnt/busqueda/Filtros;",
+      "com/macnt/busqueda/avanzada/enums/FiltroBusqueda",
+      "Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;",
+      "com/macnt/busqueda/Filtros",
+      "(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;Ljava/lang/Object;)V",
+      "setFiltros",
+      "(Lcom/macnt/busqueda/Filtros;)V",
+      "filtros",
+      "Lcom/macnt/busqueda/Filtros;",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenEncabezadoResumenDialog$CampoResumen",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenEncabezadoClienteAEntregarDialog",
+    "strings": [
+      "getParametrosGlobales",
+      "setParametrosGlobales",
+      "MethodParameters",
+      "parametrosGlobales",
+      "parametros"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenEncabezadoResumenDialog",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenDetalleTraspasoDialog",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenEncabezadoClienteAEntregarDialog$ClienteInfoCorreoModel",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenDetalleFactorVentaDialog",
+    "strings": [
+      "getFiltros",
+      "()Lcom/macnt/busqueda/Filtros;",
+      "com/macnt/busqueda/avanzada/enums/FiltroBusqueda",
+      "Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;",
+      "com/macnt/busqueda/Filtros",
+      "(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;Ljava/lang/Object;)V",
+      "setFiltros",
+      "(Lcom/macnt/busqueda/Filtros;)V",
+      "filtros",
+      "Lcom/macnt/busqueda/Filtros;",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenEncabezadoResumenDialog$ValorCellRenderer",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenDetalleSeriesDialog$SerieRenderer",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.dialog.VenDetalleSeriesDialog",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.busqueda.JBuscadorMultipleVenEncabezado",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.busqueda.BusquedaAvanzadaVenEncabezado",
+    "strings": [
+      "fechaReporte",
+      "dtpFechaInicial",
+      "Lcom/macnt/busqueda/filtros/PanelBarraFiltros;",
+      "Lcom/macnt/busqueda/filtros/PanelBarraFiltros$FiltroSwitch;",
+      "com/macnt/busqueda/filtros/PanelBarraFiltros$FiltroSwitch",
+      "com/macnt/busqueda/filtros/PanelBarraFiltros",
+      "FechaInicial",
+      "(Ljava/lang/String;)Lcom/macnt/busqueda/filtros/PanelBarraFiltros$FiltroSwitch;",
+      "Fecha inicial",
+      "agregarFecha",
+      "fecha",
+      "com/macnt/busqueda/FiltrosDefault",
+      "fecha-repo-ini",
+      "fecha-inicial",
+      "()Lorg/jdesktop/swingx/JXFechaFormatterField;",
+      "org/jdesktop/swingx/JXFechaFormatterField",
+      "ejecutarConsulta",
+      "MethodParameters",
+      "setFechaInicial",
+      "fechaInicial",
+      "aplicarFiltrosDefault",
+      "(Lcom/macnt/busqueda/FiltrosDefault;)V",
+      "filtrosDefault",
+      "Lcom/macnt/busqueda/FiltrosDefault;",
+      "aplicarFiltros",
+      "parametrosGlobales",
+      "isFechaReporte",
+      "setFechaReporte",
+      "FiltroSwitch"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.busqueda.BusquedaAvanzadaVenEncabezado$1",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenDocumentosConsultaGenerica$OperacionesCheckListener",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$OperacionesCheckListener",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;",
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica",
+      "actualizarFiltrosBusquedaAvanzadaFolio",
+      "filtroEstatus",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;)V",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$OperacionesCheckListener;",
+      "MethodParameters",
+      "FiltroVenDocumentosConsultaGenerica.java"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.VenDocumentosConsultaGenerica$1",
+    "strings": [
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica$1",
+      "Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;",
+      "(Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;Ljava/lang/Class;)V",
+      "Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica$1;",
+      "MethodParameters",
+      "filtros",
+      "VenDocumentosConsultaGenerica.java",
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenArticulosConsultaGenerica$FiltrosListCheckListener",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$FiltrosListCheckListener",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;",
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica",
+      "actualizarFiltrosBusquedaAvanzadaFolio",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$FiltrosListCheckListener;",
+      "MethodParameters",
+      "FiltroVenArticulosConsultaGenerica.java",
+      "FiltrosListCheckListener"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenDocumentosConsultaGenerica$MonedaRenderer",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$MonedaRenderer",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;)V",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$MonedaRenderer;",
+      "MethodParameters",
+      "FiltroVenDocumentosConsultaGenerica.java",
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.VenDocumentosConsultaGenerica$3",
+    "strings": [
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica$3",
+      "Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;",
+      "Lcom/macnt/v2/impresion/DatosGenerarReporte;",
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica",
+      "generarReporte",
+      "(Lcom/macnt/v2/impresion/DatosGenerarReporte;)V",
+      "(Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;Lcom/macnt/v2/impresion/DatosGenerarReporte;)V",
+      "Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica$3;",
+      "MethodParameters",
+      "VenDocumentosConsultaGenerica.java",
+      "(Lcom/jidesoft/grid/SortableTable;Lcom/macnt/consulta/ModeloTablaConsulta;Ljavax/swing/JScrollPane;)V"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.VenDocumentosConsultaGenerica",
+    "strings": [
+      "/ventas/documentos",
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "com/macnt/consulta/ConsultaGenerica",
+      "(Ljava/lang/String;Lcom/macnt/gen/enums/ModuloConsulta;)V",
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica",
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica$1",
+      "(Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;Ljava/lang/Class;)V",
+      "(Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;)Ljava/awt/event/ActionListener;",
+      "()Lcom/macnt/consulta/ConsultaGenerica$ProveedorEstiloRenglon;",
+      "(Lcom/macnt/consulta/ConsultaGenerica$ProveedorEstiloRenglon;)V",
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica",
+      "parametrosManager",
+      "Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "(Lcom/macnt/inv/RestriccionAlmacenesService;Lcom/macnt/v2/ven/RestriccionVendedorService;Lcom/macnt/v2/app/parametros/ParametrosManager;)V",
+      "filtro",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;",
+      "(Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;)Lcom/macropro/margin/ButtonRowMarginListener;",
+      "com/macnt/v2/app/parametros/ParametrosHelper",
+      "()Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "com/macnt/gen/enums/CodigoParametro",
+      "Lcom/macnt/gen/enums/CodigoParametro;",
+      "com/macnt/v2/app/parametros/ParametrosManager",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Object;",
+      "parametroCapturarNotas",
+      "()Lcom/macropro/grid/JQueryTable;",
+      "com/macropro/grid/JQueryTable",
+      "/notas",
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica$2",
+      "(Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;Ljava/lang/Long;)Lcom/macropro/util/OperacionCargadaSimple$CheckedRunnable;",
+      "(Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;Ljava/lang/String;Lcom/macropro/util/OperacionCargadaSimple$CheckedRunnable;)V",
+      "com/macnt/query/ParametrosQuery",
+      "com/macnt/query/Operador",
+      "Lcom/macnt/query/Operador;",
+      "(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V",
+      "com/macnt/gen/enums/TipoReporte",
+      "Lcom/macnt/gen/enums/TipoReporte;",
+      "com/macnt/v2/impresion/DatosGenerarReporte",
+      "generarEnConsultas",
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/gen/enums/ModuloConsulta;Lcom/macnt/query/ParametrosQuery;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcom/macnt/gen/enums/TipoReporte;Ljava/lang/String;)Lcom/macnt/v2/impresion/DatosGenerarReporte;",
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica$3",
+      "(Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;Lcom/macnt/v2/impresion/DatosGenerarReporte;)V",
+      "com/macnt/consulta/ConsultaGenerica$ProveedorEstilo$Renglon",
+      "Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;",
+      "crearFiltro",
+      "()Lcom/macnt/consulta/FiltroConsultaGenerica;",
+      "(Lcom/jidesoft/grid/SortableTable;Lcom/macnt/consulta/ModeloTablaConsulta;Ljavax/swing/JScrollPane;)V",
+      "Lcom/macnt/consulta/ModeloTablaConsulta;",
+      "MethodParameters",
+      "filtros",
+      "parametros",
+      "parametrosQuery",
+      "Lcom/macnt/query/ParametrosQuery;",
+      "Lcom/macnt/v2/impresion/DatosGenerarReporte;",
+      "(Lcom/jidesoft/grid/CellStyle;Lcom/macnt/consulta/ConsultaGenerica$ProveedorEstilo$Renglon;II)V",
+      "Lcom/macnt/consulta/ConsultaGenerica$ProveedorEstilo$Renglon;",
+      "VenDocumentosConsultaGenerica.java",
+      "/api/v1/ventas/documentos/\u0001/digitalizaciones",
+      "com/macnt/consulta/ConsultaGenerica$ProveedorEstiloRenglon",
+      "com/macnt/consulta/ConsultaGenerica$ProveedorEstilo"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenDocumentosConsultaGenerica$1",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$1",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;",
+      "com/macnt/v2/consultas/GenTipoOperacionCheckPanel",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;)V",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$1;",
+      "MethodParameters",
+      "FiltroVenDocumentosConsultaGenerica.java",
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.VenDocumentosConsultaGenerica$2",
+    "strings": [
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica$2",
+      "Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;",
+      "(Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica;Ljava/lang/String;Lcom/macropro/util/OperacionCargadaSimple$CheckedRunnable;)V",
+      "Lcom/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica$2;",
+      "MethodParameters",
+      "VenDocumentosConsultaGenerica.java",
+      "com/macnt/v2/ven/consulta/VenDocumentosConsultaGenerica",
+      "(Lcom/jidesoft/grid/SortableTable;Lcom/macnt/consulta/ModeloTablaConsulta;Ljavax/swing/JScrollPane;)V"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.VenArticulosConsultaGenerica",
+    "strings": [
+      "/ventas/articulos",
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "com/macnt/consulta/ConsultaGenerica",
+      "(Ljava/lang/String;Lcom/macnt/gen/enums/ModuloConsulta;)V",
+      "com/macnt/v2/ven/consulta/VenArticulosConsultaGenerica",
+      "com/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1",
+      "(Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica;Ljava/lang/Class;)V",
+      "(Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica;)Ljava/awt/event/ActionListener;",
+      "()Lcom/macnt/consulta/ConsultaGenerica$ProveedorEstiloRenglon;",
+      "(Lcom/macnt/consulta/ConsultaGenerica$ProveedorEstiloRenglon;)V",
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica",
+      "filtro",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;",
+      "(Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica;)Lcom/macropro/margin/ButtonRowMarginListener;",
+      "()Lcom/macropro/grid/JQueryTable;",
+      "com/macropro/grid/JQueryTable",
+      "com/macnt/query/ParametrosQuery",
+      "com/macnt/query/Operador",
+      "Lcom/macnt/query/Operador;",
+      "(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V",
+      "com/macnt/gen/enums/TipoReporte",
+      "Lcom/macnt/gen/enums/TipoReporte;",
+      "com/macnt/v2/impresion/DatosGenerarReporte",
+      "generarEnConsultas",
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/gen/enums/ModuloConsulta;Lcom/macnt/query/ParametrosQuery;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcom/macnt/gen/enums/TipoReporte;Ljava/lang/String;)Lcom/macnt/v2/impresion/DatosGenerarReporte;",
+      "generarReporte",
+      "(Lcom/macnt/v2/impresion/DatosGenerarReporte;)V",
+      "com/macnt/consulta/ConsultaGenerica$ProveedorEstilo$Renglon",
+      "Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica;",
+      "crearFiltro",
+      "()Lcom/macnt/consulta/FiltroConsultaGenerica;",
+      "MethodParameters",
+      "parametros",
+      "(Lcom/jidesoft/grid/SortableTable;Lcom/macnt/consulta/ModeloTablaConsulta;Ljavax/swing/JScrollPane;)V",
+      "Lcom/macnt/consulta/ModeloTablaConsulta;",
+      "parametrosQuery",
+      "Lcom/macnt/query/ParametrosQuery;",
+      "(Lcom/jidesoft/grid/CellStyle;Lcom/macnt/consulta/ConsultaGenerica$ProveedorEstilo$Renglon;II)V",
+      "Lcom/macnt/consulta/ConsultaGenerica$ProveedorEstilo$Renglon;",
+      "VenArticulosConsultaGenerica.java",
+      "com/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1$1",
+      "/api/v1/ventas/documentos/\u0001/digitalizaciones",
+      "com/macnt/consulta/ConsultaGenerica$ProveedorEstiloRenglon",
+      "com/macnt/consulta/ConsultaGenerica$ProveedorEstilo"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.VenArticulosConsultaGenerica$1$1",
+    "strings": [
+      "com/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1$1",
+      "Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1;",
+      "(Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1;Lcom/macnt/ven/dto/VenTipoOperacionDTO;)V",
+      "Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1$1;",
+      "MethodParameters",
+      "VenArticulosConsultaGenerica.java",
+      "com/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1",
+      "com/macnt/v2/ven/consulta/VenArticulosConsultaGenerica"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenArticulosConsultaGenerica$MonedaRenderer",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$MonedaRenderer",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$MonedaRenderer;",
+      "MethodParameters",
+      "FiltroVenArticulosConsultaGenerica.java",
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.VenArticulosConsultaGenerica$1",
+    "strings": [
+      "com/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1",
+      "Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica;",
+      "com/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1$1",
+      "(Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1;Lcom/macnt/ven/dto/VenTipoOperacionDTO;)V",
+      "(Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica;Ljava/lang/Class;)V",
+      "Lcom/macnt/v2/ven/consulta/VenArticulosConsultaGenerica$1;",
+      "MethodParameters",
+      "VenArticulosConsultaGenerica.java",
+      "com/macnt/v2/ven/consulta/VenArticulosConsultaGenerica"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenArticulosConsultaGenerica$OperacionesCheckListener",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$OperacionesCheckListener",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;",
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica",
+      "actualizarFiltrosBusquedaAvanzadaFolio",
+      "filtroEstatus",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$OperacionesCheckListener;",
+      "MethodParameters",
+      "FiltroVenArticulosConsultaGenerica.java"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenDocumentosConsultaGenerica",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica",
+      "parametrosManager",
+      "Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;)Lcom/macnt/busqueda/BuscadorCambioListener;",
+      "dpDeFecha",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;)Ljava/beans/PropertyChangeListener;",
+      "dpAFecha",
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$ElementosCheckListener",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;)V",
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$1",
+      "Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;",
+      "pnlFiltros",
+      "lblAFecha",
+      "lblDeFecha",
+      "FiltrosConsultaVentasMovimientos",
+      "com/macnt/v2/consultas/GenTipoOperacionCheckPanel",
+      "FiltrosConsultaVentasJceDelCliente",
+      "FiltrosConsultaVentasJceAlCliente",
+      "A la fecha",
+      "FiltrosConsultaComprasDpkAFecha",
+      "FiltrosConsultaVentasCmbStatus",
+      "FiltrosConsultaComprasJcbAlmacen",
+      "Estatus Consulta",
+      "De la fecha",
+      "FiltrosConsultaComprasDpkDeFecha",
+      "FiltrosConsultaVentasCmbMoneda",
+      "FiltrosConsultaComprasCbxMoneda",
+      "FiltrosConsultaVentasJcbFolio",
+      "com/macnt/v2/consultas/GenTipoOperacionCheckPanel$EnumTipoOperacion",
+      "Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel$EnumTipoOperacion;",
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$OperacionesCheckListener",
+      "(Ljava/util/List;Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel$EnumTipoOperacion;Ljava/lang/Long;ZLorg/japura/gui/event/ListCheckListener;)V",
+      "desdeFecha",
+      "hastaFecha",
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$MonedaRenderer",
+      "consultarParametrosUsuario",
+      "getFiltros",
+      "()Lcom/macnt/busqueda/Filtros;",
+      "com/macnt/busqueda/avanzada/enums/FiltroBusqueda",
+      "Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;",
+      "com/macnt/busqueda/Filtros",
+      "(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;)V",
+      "com/macnt/gen/enums/RestringirConsultaReporte",
+      "CONSULTA",
+      "Lcom/macnt/gen/enums/RestringirConsultaReporte;",
+      "(Ljava/lang/Long;Lcom/macnt/gen/enums/RestringirConsultaReporte;)Z",
+      "getIdsAlmacenesDisponiblesReportesConsultas",
+      "(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;Ljava/lang/Object;)V",
+      "com/macnt/gen/enums/CodigoParametro",
+      "Lcom/macnt/gen/enums/CodigoParametro;",
+      "com/macnt/v2/app/parametros/ParametrosManager",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Object;",
+      "fecha-inicial",
+      "fecha-final",
+      "setParametrosGlobales",
+      "actualizarFiltrosBusquedaAvanzadaFolio",
+      "setFiltroFecha",
+      "com/macnt/consulta/FiltroConsultaGenerica",
+      "(Lcom/macnt/inv/RestriccionAlmacenesService;Lcom/macnt/v2/ven/RestriccionVendedorService;Lcom/macnt/v2/app/parametros/ParametrosManager;)V",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;",
+      "MethodParameters",
+      "pnlFiltrosLayout",
+      "getParametros",
+      "parametros",
+      "filtroEstatus",
+      "fechaInicial",
+      "fechaFinal",
+      "onDeFechaCambio",
+      "FiltroVenDocumentosConsultaGenerica.java"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenDocumentosConsultaGenerica$ElementosCheckListener",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$ElementosCheckListener",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;",
+      "com/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica",
+      "actualizarFiltrosBusquedaAvanzadaFolio",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica;)V",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenDocumentosConsultaGenerica$ElementosCheckListener;",
+      "MethodParameters",
+      "FiltroVenDocumentosConsultaGenerica.java"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenArticulosConsultaGenerica$1",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$1",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;",
+      "com/macnt/v2/consultas/GenTipoOperacionCheckPanel",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$1;",
+      "MethodParameters",
+      "FiltroVenArticulosConsultaGenerica.java",
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.consulta.FiltroVenArticulosConsultaGenerica",
+    "strings": [
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica",
+      "com/macnt/inv/dto/InvParametroClasificacionDTO",
+      "consumidorParamsClasif",
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$1",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)V",
+      "Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel;",
+      "pnlFiltros",
+      "lblDeFecha",
+      "dpDeFecha",
+      "lblAFecha",
+      "dpAFecha",
+      "com/macnt/v2/consultas/GenTipoOperacionCheckPanel",
+      "FiltrosConsultaVentasJceDelCliente",
+      "FiltrosConsultaVentasJceAlCliente",
+      "FiltrosConsultaComprasJcbAlmacen",
+      "FiltrosConsultaComprasCbxStatus",
+      "De la fecha",
+      "FiltrosConsultaComprasDpkDeFecha",
+      "A la fecha",
+      "FiltrosConsultaComprasDpkAFecha",
+      "FiltrosConsultaVentasCmbStatus",
+      "FiltrosConsultaComprasJceArticulo",
+      "FiltrosConsultaVentasJcbFolio",
+      "FiltrosConsultaVentasCmbMoneda",
+      "FiltrosConsultaComprasCbxMoneda",
+      "FiltroReporteVenArticulosClasificacion",
+      "com/macnt/v2/consultas/GenTipoOperacionCheckPanel$EnumTipoOperacion",
+      "Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel$EnumTipoOperacion;",
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$OperacionesCheckListener",
+      "(Ljava/util/List;Lcom/macnt/v2/consultas/GenTipoOperacionCheckPanel$EnumTipoOperacion;Ljava/lang/Long;ZLorg/japura/gui/event/ListCheckListener;)V",
+      "actualizarFiltrosBusquedaAvanzadaFolio",
+      "com/macnt/gen/enums/RestringirConsultaReporte",
+      "CONSULTA",
+      "Lcom/macnt/gen/enums/RestringirConsultaReporte;",
+      "(Ljava/lang/Long;Lcom/macnt/gen/enums/RestringirConsultaReporte;)Z",
+      "desdeFecha",
+      "hastaFecha",
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$MonedaRenderer",
+      "consultarParametrosUsuario",
+      "[Lcom/macnt/inv/dto/InvParametroClasificacionDTO;",
+      "([Lcom/macnt/inv/dto/InvParametroClasificacionDTO;)V",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Lcom/macnt/busqueda/BuscadorCambioListener;",
+      "com/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica$FiltrosListCheckListener",
+      "(Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;)Ljava/beans/PropertyChangeListener;",
+      "setFiltroFecha",
+      "getFiltros",
+      "()Lcom/macnt/busqueda/Filtros;",
+      "com/macnt/busqueda/avanzada/enums/FiltroBusqueda",
+      "Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;",
+      "com/macnt/busqueda/Filtros",
+      "(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;)V",
+      "getIdsAlmacenesDisponiblesReportesConsultas",
+      "(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;Ljava/lang/Object;)V",
+      "fecha-inicial",
+      "fecha-final",
+      "setParametrosGlobales",
+      "FECHA_CANCELACION",
+      "com/macnt/consulta/FiltroConsultaGenerica",
+      "Lcom/macnt/rest/ConsumidorRestful<Lcom/macnt/inv/dto/InvParametroClasificacionDTO;>;",
+      "Lcom/macnt/v2/ven/consulta/FiltroVenArticulosConsultaGenerica;",
+      "MethodParameters",
+      "pnlFiltrosLayout",
+      "getParametros",
+      "parametros",
+      "filtroEstatus",
+      "parametrosClasif",
+      "onDeFechaCambio",
+      "onFechaCambio",
+      "fechaInicial",
+      "fechaFinal",
+      "lambda$actualizarFiltrosBusquedaAvanzadaFolio$1",
+      "FiltroVenArticulosConsultaGenerica.java",
+      "FiltrosListCheckListener"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.config.VenDetalleDetenidosPorPrecio$DetallePrecioNoAutorizadoModel",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.config.VenDetalleDetenidosPorPrecio$DetalleDetenidoPrecio",
+    "strings": []
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.v2.ven.config.VenDetalleDetenidosPorPrecio",
+    "strings": [
+      "/detenidos-precio",
+      "consultar",
+      "parametros",
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.ven.ventas.VenEncabezadoReimpresionEvent",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.ven.ventas.VenEncabezadoTimbradoManager",
+    "strings": [
+      "venTipoOperacionAPI",
+      "Lcom/macnt/ven/operaciones/VenTipoOperacionAPI;",
+      "venTipoDocumentoAPI",
+      "Lcom/macnt/ven/operaciones/VenTipoDocumentoAPI;",
+      "/api/v1/comprobante",
+      "com/macnt/ven/operaciones/VenTipoDocumentoAPI",
+      "/api/v1/comprobante/timbrar",
+      "/api/v1/comprobante/documento/xml",
+      "/api/v1/comprobante/documento/pdf",
+      "/api/v1/cfdi/sat/get-xml",
+      "(Lcom/macnt/ven/operaciones/VenTipoOperacionAPI;Lcom/macnt/ven/operaciones/VenTipoDocumentoAPI;Lcom/macnt/v2/cfdi/CfdiNomenclaturaResolver;)V",
+      "MethodParameters",
+      "parametros"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.ven.ventas.VenEncabezadoGuardadoEvent",
+    "strings": [
+      "MethodParameters"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.ven.ventas.VenEncabezadoImpresionEnLineaManager$DatosImpresion",
+    "strings": [
+      "Lcom/macnt/gen/enums/ModuloConsulta;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.ven.ventas.VenEncabezadoManager",
+    "strings": [
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/gen/enums/ModuloConsulta;Ljava/lang/Long;Ljava/lang/Long;)Lcom/macnt/gen/dto/GenDatosImpresionDTO;",
+      "parametrosManager",
+      "Lcom/macnt/v2/app/parametros/ParametrosManager;",
+      "com/macnt/gen/enums/CodigoParametro",
+      "Lcom/macnt/gen/enums/CodigoParametro;",
+      "com/macnt/v2/app/parametros/ParametrosManager",
+      "(Lcom/macnt/gen/enums/CodigoParametro;)Ljava/lang/Object;",
+      "venTipoOperacionAPI",
+      "Lcom/macnt/ven/operaciones/VenTipoOperacionAPI;",
+      "com/macnt/ven/operaciones/VenTipoOperacionAPI",
+      "com/macnt/correo/CorreoAutomaticoHelper$Parametros",
+      "(Lcom/macnt/correo/CorreoAutomaticoHelper$Parametros;)V",
+      "com/macnt/impresion/ProgressReporter",
+      "onProgressReported",
+      "(Lcom/macropro/swing/JLoadingDialog;)Lcom/macnt/impresion/ProgressReportedListener;",
+      "addProgressReportedListener",
+      "(Lcom/macnt/impresion/ProgressReportedListener;)V",
+      "imprimirReporte",
+      "gerReportesContabilidad",
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/ven/dto/VenEncabezadoDTO;ZZLcom/macnt/impresion/ProgressReporter;Lcom/macnt/conta/ImpresionPolizaManager$DatosImpresionContabilidad;)V",
+      "(Lcom/macropro/swing/JLoadingDialog;Lcom/macnt/impresion/ProgressReportedEvent;)Ljava/lang/Runnable;",
+      "com/macnt/impresion/ProgressReportedEvent",
+      "MethodParameters",
+      "Lcom/macnt/impresion/ProgressReporter;",
+      "(Lcom/macropro/swing/JLoadingDialog;Lcom/macnt/impresion/ProgressReportedEvent;)V",
+      "Lcom/macnt/impresion/ProgressReportedEvent;",
+      "(Lcom/macnt/impresion/ProgressReportedEvent;)V",
+      "Parametros"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.ven.ventas.VenEncabezadoVisorImpresionHelper",
+    "strings": [
+      "com/macnt/impresion/Reporte",
+      "com/macnt/gen/enums/ModuloConsulta",
+      "Lcom/macnt/gen/enums/ModuloConsulta;",
+      "com/macnt/gen/enums/TipoReporte",
+      "Lcom/macnt/gen/enums/TipoReporte;",
+      "(Lcom/macnt/gen/enums/ModuloConsulta;Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;Lcom/macnt/gen/enums/GenEnvioCorreo;Lcom/macnt/gen/enums/TipoReporte;Ljava/lang/String;Ljava/util/List;)Lcom/macnt/v2/gen/correo/datos/DatosOperacionCorreo;",
+      "com/macnt/v2/app/componentes/ParametrosDialogoVisorPDF",
+      "(Lcom/macnt/v2/app/componentes/ParametrosDialogoVisorPDF;)V",
+      "/api/v1/ventas/clientes/contactos",
+      "(Lcom/macnt/ven/dto/VenEncabezadoDTO;Lcom/macnt/impresion/Reporte;)V",
+      "reporte",
+      "Lcom/macnt/impresion/Reporte;",
+      "MethodParameters",
+      "reportes",
+      "Ljava/util/List<Lcom/macnt/impresion/Reporte;>;",
+      "(Lcom/macnt/ven/dto/VenEncabezadoDTO;Ljava/util/List<Lcom/macnt/impresion/Reporte;>;)V",
+      "archivosReportes",
+      "params",
+      "Lcom/macnt/v2/app/componentes/ParametrosDialogoVisorPDF;",
+      "(Ljava/util/List<Lcom/macnt/impresion/Reporte;>;Ljava/lang/String;Ljava/lang/Long;Ljava/util/List<Lcom/macnt/gen/dto/GenContactosDTO;>;)V",
+      "(Lcom/macnt/impresion/Reporte;)Ljava/io/File;",
+      "(Lcom/macnt/impresion/Reporte;)Ljava/lang/String;"
+    ]
+  },
+  {
+    "library": "cliente-modulos-1.0.jar",
+    "class": "com.macnt.ven.ventas.VenEncabezadoImpresionEnLineaManager",
+    "strings": [
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/ven/dto/VenEncabezadoDTO;ZZLcom/macnt/impresion/ProgressReporter;Lcom/macnt/conta/ImpresionPolizaManager$DatosImpresionContabilidad;)V",
+      "com/macnt/impresion/Reporte",
+      "getReportes",
+      "/es-ticket",
+      "(Lcom/macnt/impresion/Reporte;)V",
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/ven/dto/VenEncabezadoDTO;ZLcom/macnt/impresion/ProgressReporter;)V",
+      "Lcom/macnt/impresion/ProgressReporter;",
+      "MethodParameters",
+      "(Lcom/macnt/app/dto/UsuarioDTO;Lcom/macnt/ven/dto/VenEncabezadoDTO;ZZLcom/macnt/impresion/ProgressReporter;)V",
+      "reportesAnexos",
+      "reportesCartaPorte",
+      "reporte",
+      "Lcom/macnt/impresion/Reporte;",
+      "reporteConAnexo",
+      "reportes",
+      "reporteImprimir",
+      "parametros",
+      "reportesEnLinea",
+      "reportesDigital",
+      "reportesGenerados",
+      "Ljava/util/List<Lcom/macnt/impresion/Reporte;>;",
+      "Ljavafx/util/Pair<Lcom/macnt/impresion/Reporte;Lcom/macnt/ven/ventas/VenEncabezadoImpresionEnLineaManager$DatosImpresion;>;",
+      "Ljava/util/List<Ljavafx/util/Pair<Lcom/macnt/impresion/Reporte;Lcom/macnt/ven/ventas/VenEncabezadoImpresionEnLineaManager$DatosImpresion;>;>;",
+      "(Ljava/util/List<Lcom/macnt/impresion/Reporte;>;)V",
+      "(Ljava/util/List<Lcom/macnt/impresion/Reporte;>;Ljava/lang/String;Z)V",
+      "(Ljava/util/List<Lcom/macnt/impresion/Reporte;>;Ljava/awt/print/PrinterJob;Z)V",
+      "(Ljava/util/List;Lcom/macnt/ven/ventas/VenEncabezadoImpresionEnLineaManager$DatosImpresion;Lcom/macnt/impresion/Reporte;)V",
+      "(Lcom/macnt/ven/ventas/VenEncabezadoImpresionEnLineaManager$DatosImpresion;Ljava/io/File;)Lcom/macnt/impresion/Reporte;",
+      "/\u0001/generar-impresion",
+      "(Ljava/io/File;)Lcom/macnt/impresion/Reporte;"
+    ]
+  }
+]

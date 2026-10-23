@@ -318,6 +318,29 @@ class VisualizationController extends Controller
         ]);
     }
 
+    public function categoryAnalytics(Request $request)
+    {
+        $data = $request->validate([
+            'budget_id' => ['nullable', 'integer', 'exists:budget.budgets,id'],
+            'as_of' => ['nullable', 'date_format:Y-m-d'],
+            'pdvs' => ['nullable', 'array'],
+            'pdvs.*' => ['string', 'in:COLS1,COLS2'],
+        ]);
+        $budgets = $this->budgetDB()->table('budgets')
+            ->select('id', 'name', 'target_amount', 'start_date', 'end_date')->orderByDesc('start_date')->get();
+        $latestDate = $this->defaultVisualizationDate();
+        $budget = !empty($data['budget_id'])
+            ? $budgets->firstWhere('id', (int) $data['budget_id'])
+            : ($budgets->first(fn ($row) => $row->start_date <= $latestDate && $row->end_date >= $latestDate) ?? $budgets->first());
+        $pdvs = array_values(array_unique($data['pdvs'] ?? []));
+        return response()->json([
+            'budgets' => $budgets,
+            'filters' => ['budget_id' => $budget->id ?? null, 'pdvs' => $pdvs],
+            'projection' => app(\App\Services\CategorySalesProjectionService::class)
+                ->build($budget, $data['as_of'] ?? ($budget->end_date ?? $latestDate), $pdvs),
+        ]);
+    }
+
     public function whatsappDailyReportPreview(Request $request, DailyWhatsappReportImageService $imageService)
     {
         $report = $this->dailyWhatsappReportData($request);

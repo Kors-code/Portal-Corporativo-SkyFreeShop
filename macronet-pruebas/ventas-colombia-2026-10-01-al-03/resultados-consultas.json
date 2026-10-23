@@ -1,0 +1,150 @@
+[
+  {
+    "method": "POST",
+    "path": "/login",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 66,
+    "keys": [
+      "mensaje",
+      "estatus",
+      "ruta"
+    ],
+    "message": {
+      "mensaje": "Autenticado con éxito",
+      "estatus": 200
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=1&offset=0&fecha%5Bgte%5D=2026-10-03T23%3A59%3A59&fecha%5Blte%5D=2026-10-01T00%3A00%3A00",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 2,
+    "count": 0
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=0&fecha%5Bgte%5D=2026-10-01T00%3A00%3A00&fecha%5Blte%5D=2026-10-03T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 389994,
+    "count": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=200&fecha%5Bgte%5D=2026-10-01T00%3A00%3A00&fecha%5Blte%5D=2026-10-03T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 390067,
+    "count": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=400&fecha%5Bgte%5D=2026-10-01T00%3A00%3A00&fecha%5Blte%5D=2026-10-03T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 390062,
+    "count": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=600&fecha%5Bgte%5D=2026-10-01T00%3A00%3A00&fecha%5Blte%5D=2026-10-03T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 389932,
+    "count": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=800&fecha%5Bgte%5D=2026-10-01T00%3A00%3A00&fecha%5Blte%5D=2026-10-03T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 214515,
+    "count": 110
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=1000&fecha%5Bgte%5D=2026-10-01T00%3A00%3A00&fecha%5Blte%5D=2026-10-03T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 2,
+    "count": 0
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos/513902",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 1948,
+    "keys": [
+      "id",
+      "fecha",
+      "fecha_creacion",
+      "fecha_modificacion",
+      "fecha_inicio_captura",
+      "fecha_fin_captura",
+      "folio",
+      "comentarios",
+      "prioridad",
+      "saldo_agotado",
+      "saldo_agotado_traslado",
+      "es_devolucion",
+      "entregado",
+      "entrega_diferida",
+      "sin_apartado",
+      "impreso",
+      "dias_credito",
+      "importe_bruto",
+      "importe",
+      "porcentaje_descuento",
+      "cargo_fet",
+      "ieps",
+      "iva",
+      "total",
+      "total_nota_credito"
+    ],
+    "message": {
+      "estatus": "ACTIVO"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos/513902/partidas",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 4288,
+    "count": 3
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/partidas?venta=513902&limit=2&offset=0",
+    "tenant": "COLOMBIA",
+    "status": 400,
+    "bytes": 60,
+    "keys": [
+      "mensaje",
+      "estatus"
+    ],
+    "message": {
+      "mensaje": "No se encontró el filtro: venta",
+      "estatus": 400
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/detalles?venta=513902&limit=2&offset=0",
+    "tenant": "COLOMBIA",
+    "status": 500,
+    "bytes": 51,
+    "keys": [
+      "mensaje",
+      "estatus",
+      "ruta"
+    ],
+    "message": {
+      "mensaje": "Error interno",
+      "estatus": 500
+    }
+  }
+]
