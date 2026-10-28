@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import api from "../../../api/axios";
+import { hasPermission } from '../../../auth/auth';
 
 /* =========================
    Helpers
@@ -158,7 +159,7 @@ export default function CommisionCashier() {
 
     async function loadBudgets() {
       try {
-        const res = await api.get("/budgets");
+        const res = await api.get("/budget/context/budgets");
         if (!mounted) return;
 
         const list = Array.isArray(res.data) ? res.data : [];
@@ -229,7 +230,7 @@ export default function CommisionCashier() {
     setReport(null);
 
     try {
-      const res = await api.get("/reports/cashier-awards", {
+      const res = await api.get("/budget/supervision/cashiers", {
         params: { budget_id: bid },
       });
 
@@ -336,6 +337,7 @@ export default function CommisionCashier() {
      Save prize config
   ========================= */
   async function handleSavePrizeConfig() {
+    if (!hasPermission('budget.cashier.manage')) return;
     if (!budgetId) {
       setSaveMessage({ type: "error", text: "Selecciona un presupuesto primero." });
       return;
@@ -390,7 +392,7 @@ export default function CommisionCashier() {
     }
 
     try {
-      const res = await api.get("/reports/cashier-awards/export", {
+      const res = await api.get("/budget/supervision/cashiers/export", {
         params: { budget_id: budgetId },
         responseType: "blob",
       });
@@ -552,7 +554,7 @@ export default function CommisionCashier() {
 
                   <button
                     onClick={handleSavePrizeConfig}
-                    disabled={saving}
+                    disabled={saving || !hasPermission('budget.cashier.manage')}
                     className={`px-4 py-2 rounded-xl font-medium transition ${
                       saving
                         ? "bg-slate-300 text-slate-700 cursor-not-allowed"
@@ -868,7 +870,7 @@ function CashierCategoryModal({
       setError(null);
 
       try {
-        const res = await api.get(`/reports/cashier/${cashierId}/categories`, {
+        const res = await api.get(`/budget/supervision/cashiers/${cashierId}/categories`, {
           params: { budget_id: budgetId },
         });
 

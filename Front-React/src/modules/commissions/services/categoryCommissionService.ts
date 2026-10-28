@@ -12,7 +12,7 @@ export const getRoles = async () => {
  * BUDGETS  ✅ (ESTO FALTABA)
  * ========================= */
 export const getBudgets = async () => {
-  const res = await api.get('/budgets');
+  const res = await api.get('/budget/context/targets');
   // ajusta si tu backend devuelve otra estructura
   return res.data?.budgets ?? res.data ?? [];
 };

@@ -68,7 +68,7 @@
         <i class="fa-solid fa-house"></i>
         Inicio
       </a>
-      <a href="{{ route('ver_perfil') }}" class="main-menu-link">
+      <a href="{{ route('perfil') }}" class="main-menu-link">
         <i class="fa-solid fa-user"></i>
         Mi perfil
       </a>

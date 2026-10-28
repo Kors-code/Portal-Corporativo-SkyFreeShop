@@ -1,0 +1,4 @@
+credenciales.json
+*.zip
+salidas/
+__pycache__/

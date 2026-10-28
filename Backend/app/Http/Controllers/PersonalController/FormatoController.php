@@ -114,6 +114,9 @@ class FormatoController extends Controller
         Storage::disk('local')->makeDirectory('llamados');
         $fileName = 'llamados/llamado_' . $empleado->cedula . '_' . now()->format('Ymd_His') . '.pdf';
         Storage::disk('local')->put($fileName, $pdf->output());
+        $request->session()->put('discipline_generated_files', array_slice([
+            ...$request->session()->get('discipline_generated_files', []), $fileName,
+        ], -20));
 
         // Lógica: si existe session('llamado_actual_id') -> actualizar ese registro
         // si no existe -> crear nuevo y guardar su id en sesión.
@@ -224,6 +227,15 @@ return back()
     public function descargarPDF(Request $request)
     {
         $path = (string) $request->query('path', '');
+
+        if (! $request->user()->hasPermission('disciplines.view')) {
+            $generated = $request->user()->hasPermission('disciplines.create')
+                && in_array($path, $request->session()->get('discipline_generated_files', []), true);
+            $lookup = $request->user()->hasPermission('disciplines.lookup') && $request->filled('cedula')
+                && LlamadoAtencion::where('estado', 'activo')->where('cedula', $request->query('cedula'))
+                    ->where('ruta_pdf', $path)->exists();
+            abort_unless($generated || $lookup, 403);
+        }
 
         if (!preg_match('/^llamados\/llamado_[A-Za-z0-9_-]+_[0-9]{8}_[0-9]{6}\.pdf$/', $path)) {
             abort(404, 'Archivo no encontrado');

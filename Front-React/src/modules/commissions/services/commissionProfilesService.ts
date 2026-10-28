@@ -143,7 +143,7 @@ export type MyProfileCommissions = {
 };
 
 export async function getMyProfileCommissions(budgetId?: number) {
-  const { data } = await api.get("/commission-profiles/my", {
+  const { data } = await api.get("/budget/me/profiles", {
     params: budgetId ? { budget_id: budgetId } : undefined,
   });
   return data as MyProfileCommissions;

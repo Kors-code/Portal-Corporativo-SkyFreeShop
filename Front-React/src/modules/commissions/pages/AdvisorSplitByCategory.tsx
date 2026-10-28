@@ -420,7 +420,7 @@ export default function CategoryCommissionsPage() {
         const loadBudgetForUser = async (userId?: number | null) => {
           if (!userId) return 0;
           try {
-            const res = await api.get(`commissions/by-seller/${userId}`, { params: { budget_ids: [budgetId] } });
+            const res = await api.get(`/budget/supervision/advisors/${userId}`, { params: { budget_ids: [budgetId] } });
             return Number(res.data?.user_budget_usd ?? 0);
           } catch (e) {
             return 0;
@@ -473,7 +473,7 @@ export default function CategoryCommissionsPage() {
       const loadBudgetForUser = async (userId?: number | null) => {
         if (!userId || !budgetId) return 0;
         try {
-          const res = await api.get(`commissions/by-seller/${userId}`, { params: { budget_ids: [budgetId] } });
+          const res = await api.get(`/budget/supervision/advisors/${userId}`, { params: { budget_ids: [budgetId] } });
           return Number(res.data?.user_budget_usd ?? 0);
         } catch (e) {
           return 0;

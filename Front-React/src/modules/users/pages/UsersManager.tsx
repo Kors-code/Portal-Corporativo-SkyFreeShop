@@ -1,5 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import api from '../../../api/axios';
+import { hasPermission } from '../../../auth/auth';
+import { X, UserPlus, Users } from 'lucide-react';
+import { isAxiosError } from 'axios';
 
 type ManagedUser = {
   id: number;
@@ -9,17 +12,14 @@ type ManagedUser = {
   seller_code?: string | null;
   role: string;
 };
-
-const ALLOWED_ROLES = ['seller','cashier','adminpresupuesto','lider'];
-const ROLE_LABELS: Record<string, string> = {
-  seller: 'Seller',
-  cashier: 'Cashier',
-  adminpresupuesto: 'Admin Presupuesto',
-  lider: 'Lider',
-};
+type ManagedUserInput = Partial<Omit<ManagedUser, 'id'>> & { id?: number | string; roles?: string[] | string };
 
 export default function UsersManager() {
   const [loading, setLoading] = useState(true);
+  const canManage = hasPermission('users.manage');
+  const dialogRef = useRef<HTMLFormElement>(null);
+  const [roleOptions, setRoleOptions] = useState<Array<{ name: string; label: string; description: string }>>([]);
+  const roleLabels = Object.fromEntries(roleOptions.map(option => [option.name, option.label]));
   const [users, setUsers] = useState<ManagedUser[]>([]);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -32,13 +32,32 @@ export default function UsersManager() {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!showModal) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialogRef.current?.querySelector<HTMLInputElement>('input')?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !submitting) setShowModal(false);
+      if (event.key !== 'Tab') return;
+      const elements = dialogRef.current?.querySelectorAll<HTMLElement>('input:not(:disabled), button:not(:disabled)');
+      if (!elements?.length) return;
+      const first = elements[0], last = elements[elements.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = overflow; document.removeEventListener('keydown', onKey); previous?.focus(); };
+  }, [showModal, submitting]);
+
   const [form, setForm] = useState({
     name: '',
     email: '',
     username: '',
     password: '',
     seller_code: '',
-    role: ALLOWED_ROLES[0],
+    role: 'seller',
   });
 
   useEffect(() => {
@@ -46,7 +65,7 @@ export default function UsersManager() {
     // eslint-disable-next-line
   }, [page]);
 
-  function normalizeUser(u: any): ManagedUser {
+  function normalizeUser(u: ManagedUserInput): ManagedUser {
     return {
       id: Number(u.id),
       name: u.name ?? '',
@@ -69,8 +88,9 @@ export default function UsersManager() {
       const list = resData?.data ?? (Array.isArray(resData) ? resData : []);
       // console.log('raw users list', list);
 
-      const normalized = (list as any[]).map(u => normalizeUser(u));
+      const normalized = (list as ManagedUserInput[]).map(u => normalizeUser(u));
       setUsers(normalized);
+      setRoleOptions(resData.role_options ?? []);
     } catch (e) {
       console.error('Error loading users', e);
       setUsers([]);
@@ -81,7 +101,7 @@ export default function UsersManager() {
 
   function openCreate() {
     setEditingUser(null);
-    setForm({ name:'', email:'', username:'', password:'', seller_code:'', role: ALLOWED_ROLES[0] });
+    setForm({ name:'', email:'', username:'', password:'', seller_code:'', role: 'seller' });
     setErrors({});
     setMessage(null);
     setShowModal(true);
@@ -95,7 +115,7 @@ export default function UsersManager() {
       username: u.username || '',
       password: '',
       seller_code: u.seller_code || '',
-      role: u.role || ALLOWED_ROLES[0],
+      role: u.role || 'seller',
     });
     setErrors({});
     setMessage(null);
@@ -108,6 +128,7 @@ export default function UsersManager() {
 
   async function submitForm(e: React.FormEvent) {
     e.preventDefault();
+    if (!canManage || submitting) return;
     setErrors({});
     setSubmitting(true);
     setMessage(null);
@@ -115,7 +136,7 @@ export default function UsersManager() {
     try {
       if (editingUser) {
         // update
-        const payload: any = {
+        const payload: Partial<typeof form> = {
           name: form.name,
           email: form.email,
           username: form.username,
@@ -150,9 +171,9 @@ export default function UsersManager() {
       }
 
       setShowModal(false);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      const resp = err?.response?.data;
+      const resp = isAxiosError<{ errors?: Record<string, string[]>; message?: string }>(err) ? err.response?.data : undefined;
       if (resp && resp.errors) {
         setErrors(resp.errors);
       } else if (resp && resp.message) {
@@ -182,9 +203,9 @@ export default function UsersManager() {
   return (
     <div className="p-4 max-w-5xl mx-auto">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-2xl font-semibold">Gestión de usuarios</h2>
+        <div><h2 className="flex items-center gap-2 text-2xl font-semibold"><Users className="h-6 w-6 text-[#840028]" />Usuarios de presupuesto</h2><p className="mt-2 max-w-xl text-sm text-slate-500">Cuentas para consultar ventas y trabajar en el portal. Los accesos adicionales se asignan desde Roles y permisos.</p></div>
         <div className="flex gap-2">
-          <button onClick={openCreate} className="px-4 py-2 bg-green-600 text-white rounded shadow">Nuevo usuario</button>
+          {canManage && <button onClick={openCreate} disabled={!roleOptions.length} className="flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#840028] px-4 py-2.5 text-sm font-semibold text-white shadow disabled:opacity-50"><UserPlus className="h-4 w-4" />Nuevo usuario</button>}
         </div>
       </div>
 
@@ -229,15 +250,13 @@ export default function UsersManager() {
                   <span className={
                     `px-2 py-1 rounded text-xs font-semibold ${
                       u.role === 'seller' ? 'bg-blue-100 text-blue-800' :
-                      u.role === 'cashier' ? 'bg-green-100 text-green-800' :
-                      u.role === 'adminpresupuesto' ? 'bg-yellow-100 text-yellow-800' :
                       u.role === 'lider' ? 'bg-yellow-100 text-yellow-800' :
                       'bg-gray-100 text-gray-700'
                     }`
-                  }>{ROLE_LABELS[u.role] ?? u.role}</span>
+                  }>{roleLabels[u.role] ?? `${u.role} · anterior`}</span>
                 </td>
                 <td className="p-3 text-right space-x-2">
-                  <button
+                  {canManage && <><button
                     onClick={()=>openEdit(u)}
                     className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700"
                   >
@@ -250,6 +269,7 @@ export default function UsersManager() {
                   >
                     Eliminar
                   </button>
+                  </>}
                 </td>
               </tr>
             ))}
@@ -260,44 +280,49 @@ export default function UsersManager() {
       {/* Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/40" onClick={()=>setShowModal(false)} />
+          <div className="absolute inset-0 bg-slate-900/45 backdrop-blur-sm" onClick={()=>{ if (!submitting) setShowModal(false); }} />
 
-          <form onSubmit={submitForm} className="relative bg-white rounded-lg shadow-lg max-w-md w-full p-6 z-10">
-            <h3 className="text-lg font-bold mb-2">{editingUser ? 'Editar usuario' : 'Crear usuario'}</h3>
+          <form ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="user-dialog-title" aria-describedby="user-dialog-description" onSubmit={submitForm} className="relative z-10 max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+            <div className="flex items-start justify-between gap-4"><div><p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#840028]">Usuarios de presupuesto</p><h3 id="user-dialog-title" className="text-xl font-bold">{editingUser ? 'Editar usuario' : 'Crear usuario'}</h3></div><button type="button" aria-label="Cerrar formulario" disabled={submitting} onClick={() => setShowModal(false)} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"><X className="h-5 w-5" /></button></div>
+            <p id="user-dialog-description" className="mb-5 mt-2 text-sm text-slate-500">Elige su rol base. Los permisos de cada módulo se asignan por separado.</p>
 
             {errors.general && <div className="text-red-700 mb-2">{errors.general.join(' ')}</div>}
 
-            <label className="block text-sm">
+            <div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm">
               Nombre
               <input
                 className="w-full border px-3 py-2 mt-1 rounded"
                 value={form.name}
+                required
                 onChange={(e)=>setField('name', e.target.value)}
                 />
               {errors.name && <div className="text-xs text-red-600 mt-1">{errors.name[0]}</div>}
             </label>
 
-            <label className="block text-sm mt-3">
+            <label className="block text-sm">
               Email
               <input
                 className="w-full border px-3 py-2 mt-1 rounded"
                 value={form.email}
+                type="email"
+                required
                 onChange={(e)=>setField('email', e.target.value)}
                 />
               {errors.email && <div className="text-xs text-red-600 mt-1">{errors.email[0]}</div>}
             </label>
 
-            <label className="block text-sm mt-3">
+            <label className="block text-sm">
               Usuario (username)
               <input
                 className="w-full border px-3 py-2 mt-1 rounded"
                 value={form.username}
+                required
                 onChange={(e)=>setField('username', e.target.value)}
               />
               {errors.username && <div className="text-xs text-red-600 mt-1">{errors.username[0]}</div>}
             </label>
 
-            <label className="block text-sm mt-3">
+            <label className="block text-sm">
               Seller code (opcional)
               <input
                 className="w-full border px-3 py-2 mt-1 rounded"
@@ -306,10 +331,13 @@ export default function UsersManager() {
               />
             </label>
 
-            <label className="block text-sm mt-3">
+            <label className="block text-sm">
               Contraseña {editingUser && <span className="text-xs text-gray-500">(dejar vacío para no cambiar)</span>}
               <input
                 type="password"
+                required={!editingUser}
+                minLength={8}
+                autoComplete="new-password"
                 className="w-full border px-3 py-2 mt-1 rounded"
                 value={form.password}
                 onChange={(e)=>setField('password', e.target.value)}
@@ -317,29 +345,33 @@ export default function UsersManager() {
               {errors.password && <div className="text-xs text-red-600 mt-1">{errors.password[0]}</div>}
             </label>
 
-            <div className="mt-4">
-              <div className="text-sm text-gray-600 mb-2">Rol</div>
-              <div className="flex gap-2">
-                {ALLOWED_ROLES.map(r => (
-                  <label key={r} className={`cursor-pointer px-3 py-2 rounded border ${form.role === r ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-700'}`}>
+            </div>
+            <fieldset className="mt-6">
+              <legend className="mb-3 text-sm font-semibold text-slate-800">Rol base</legend>
+              {editingUser && !roleOptions.some(option => option.name === editingUser.role) && <label className="mb-3 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm"><input type="radio" name="role" value={editingUser.role} checked={form.role === editingUser.role} onChange={() => setField('role', editingUser.role)} className="accent-[#840028]" />Conservar rol anterior: {editingUser.role}</label>}
+              <div className="grid min-w-0 gap-3 sm:grid-cols-3">
+                {roleOptions.map(({ name: r, label, description }) => (
+                  <label key={r} className={`min-w-0 cursor-pointer rounded-xl border p-3 transition ${form.role === r ? 'border-[#840028] bg-[#840028]/[0.04] ring-1 ring-[#840028]' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
                     <input
                       type="radio"
                       name="role"
                       value={r}
                       checked={form.role === r}
                       onChange={() => setField('role', r)}
-                      className="hidden"
+                      className="mr-2 accent-[#840028]"
                     />
-                    <span>{ROLE_LABELS[r] ?? r}</span>
+                    <span className="text-sm font-semibold text-slate-800">{label}</span>
+                    <span className="mt-2 block text-xs leading-relaxed text-slate-500">{description}</span>
                   </label>
                 ))}
               </div>
               {errors.role && <div className="text-xs text-red-600 mt-1">{errors.role[0]}</div>}
-            </div>
+              {editingUser && form.role !== editingUser.role && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs text-amber-800">Cambiar el rol reemplaza los permisos directos por los de su nueva base. Revisa después los accesos adicionales.</p>}
+            </fieldset>
 
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={()=>setShowModal(false)} className="px-4 py-2 rounded bg-gray-100">Cancelar</button>
-              <button type="submit" disabled={submitting} className="px-4 py-2 rounded bg-blue-600 text-white">
+              <button type="button" disabled={submitting} onClick={()=>setShowModal(false)} className="px-4 py-2 rounded-lg bg-gray-100">Cancelar</button>
+              <button type="submit" disabled={submitting} className="px-4 py-2 rounded-lg bg-[#840028] text-white disabled:opacity-50">
                 {submitting ? (editingUser ? 'Guardando…' : 'Creando…') : (editingUser ? 'Guardar' : 'Crear')}
               </button>
             </div>

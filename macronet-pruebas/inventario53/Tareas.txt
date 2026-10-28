@@ -1,0 +1,178 @@
+Compiled from "ConsumidorTareasAsincronas.java"
+public class com.macnt.rest.ConsumidorTareasAsincronas {
+  private static final long TIMEOUT_LONG_POLLING_MS;
+
+  private static final int TIMEOUT_LECTURA_LONG_POLLING_MS;
+
+  java.util.logging.Logger logger;
+
+  com.macnt.rest.Consumidor consumidor;
+
+  public com.macnt.rest.ConsumidorTareasAsincronas();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_0
+       6: invokevirtual #7                  // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       9: invokevirtual #11                 // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+      12: invokestatic  #17                 // Method java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;
+      15: putfield      #23                 // Field logger:Ljava/util/logging/Logger;
+      18: aload_0
+      19: invokestatic  #29                 // Method construirConsumidor:()Lcom/macnt/rest/Consumidor;
+      22: putfield      #33                 // Field consumidor:Lcom/macnt/rest/Consumidor;
+      25: return
+
+  private static com.macnt.rest.Consumidor construirConsumidor();
+    Code:
+       0: new           #37                 // class com/macnt/rest/Consumidor
+       3: dup
+       4: ldc           #39                 // String /api/v1/tareas-asincronas
+       6: invokespecial #41                 // Method com/macnt/rest/Consumidor."<init>":(Ljava/lang/String;)V
+       9: astore_0
+      10: aload_0
+      11: ldc           #44                 // int 130000
+      13: invokevirtual #45                 // Method com/macnt/rest/Consumidor.setTimeout:(I)V
+      16: aload_0
+      17: areturn
+
+  public <T> T esperar(int, long, java.lang.Class<? extends T>, java.util.function.Consumer<com.macnt.app.dto.EstadoTareaAsincronaDTO>) throws com.macnt.exception.MacronnectServerException, java.lang.InterruptedException;
+    Code:
+       0: aconst_null
+       1: astore        6
+       3: aconst_null
+       4: astore        7
+       6: aconst_null
+       7: astore        8
+       9: aload_0
+      10: iload_1
+      11: aload         7
+      13: aload         8
+      15: invokevirtual #49                 // Method esperarCambio:(ILjava/lang/Double;Ljava/lang/String;)Lcom/macnt/app/dto/EstadoTareaAsincronaDTO;
+      18: astore        6
+      20: aload_0
+      21: getfield      #23                 // Field logger:Ljava/util/logging/Logger;
+      24: ldc           #53                 // String Tarea {0}, descripcion = {1}, porcentaje = {2}, finalizada = {3}.
+      26: iconst_4
+      27: anewarray     #2                  // class java/lang/Object
+      30: dup
+      31: iconst_0
+      32: iload_1
+      33: invokestatic  #55                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      36: aastore
+      37: dup
+      38: iconst_1
+      39: aload         6
+      41: invokevirtual #61                 // Method com/macnt/app/dto/EstadoTareaAsincronaDTO.getDescripcion:()Ljava/lang/String;
+      44: aastore
+      45: dup
+      46: iconst_2
+      47: aload         6
+      49: invokevirtual #66                 // Method com/macnt/app/dto/EstadoTareaAsincronaDTO.getPorcentaje:()D
+      52: invokestatic  #70                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      55: aastore
+      56: dup
+      57: iconst_3
+      58: aload         6
+      60: invokevirtual #75                 // Method com/macnt/app/dto/EstadoTareaAsincronaDTO.isFinalizada:()Z
+      63: invokestatic  #79                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      66: aastore
+      67: invokestatic  #84                 // Method java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      70: invokevirtual #90                 // Method java/util/logging/Logger.info:(Ljava/lang/String;)V
+      73: aload         5
+      75: ifnull        87
+      78: aload         5
+      80: aload         6
+      82: invokeinterface #93,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      87: aload         6
+      89: invokevirtual #66                 // Method com/macnt/app/dto/EstadoTareaAsincronaDTO.getPorcentaje:()D
+      92: invokestatic  #70                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      95: astore        7
+      97: aload         6
+      99: invokevirtual #61                 // Method com/macnt/app/dto/EstadoTareaAsincronaDTO.getDescripcion:()Ljava/lang/String;
+     102: astore        8
+     104: aload         6
+     106: invokevirtual #75                 // Method com/macnt/app/dto/EstadoTareaAsincronaDTO.isFinalizada:()Z
+     109: ifeq          9
+     112: aload_0
+     113: iload_1
+     114: aload         4
+     116: invokevirtual #99                 // Method getResultado:(ILjava/lang/Class;)Ljava/lang/Object;
+     119: areturn
+
+  public void cancelar(int) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field consumidor:Lcom/macnt/rest/Consumidor;
+       4: iload_1
+       5: invokedynamic #103,  0            // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+      10: ldc           #107                // class java/lang/String
+      12: invokevirtual #109                // Method com/macnt/rest/Consumidor.delete:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+      15: pop
+      16: return
+
+  public <T> T getResultado(int, java.lang.Class<? extends T>) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field consumidor:Lcom/macnt/rest/Consumidor;
+       4: iload_1
+       5: invokedynamic #113,  0            // InvokeDynamic #1:makeConcatWithConstants:(I)Ljava/lang/String;
+      10: aload_2
+      11: invokevirtual #114                // Method com/macnt/rest/Consumidor.get:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+      14: areturn
+
+  public com.macnt.app.dto.EstadoTareaAsincronaDTO getEstado(int) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field consumidor:Lcom/macnt/rest/Consumidor;
+       4: iload_1
+       5: invokedynamic #103,  0            // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+      10: ldc           #62                 // class com/macnt/app/dto/EstadoTareaAsincronaDTO
+      12: invokevirtual #114                // Method com/macnt/rest/Consumidor.get:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+      15: checkcast     #62                 // class com/macnt/app/dto/EstadoTareaAsincronaDTO
+      18: astore_2
+      19: aload_2
+      20: areturn
+
+  private com.macnt.app.dto.EstadoTareaAsincronaDTO esperarCambio(int, java.lang.Double, java.lang.String) throws com.macnt.exception.MacronnectServerException;
+    Code:
+       0: new           #117                // class java/util/HashMap
+       3: dup
+       4: invokespecial #119                // Method java/util/HashMap."<init>":()V
+       7: astore        4
+       9: aload         4
+      11: ldc           #120                // String esperar-cambio
+      13: iconst_1
+      14: invokestatic  #79                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      17: invokeinterface #122,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      22: pop
+      23: aload         4
+      25: ldc           #128                // String timeout-ms
+      27: ldc2_w        #130                // long 120000l
+      30: invokestatic  #132                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      33: invokeinterface #122,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      38: pop
+      39: aload_2
+      40: ifnull        54
+      43: aload         4
+      45: ldc           #137                // String desde-porcentaje
+      47: aload_2
+      48: invokeinterface #122,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      53: pop
+      54: aload_3
+      55: ifnull        69
+      58: aload         4
+      60: ldc           #139                // String desde-descripcion
+      62: aload_3
+      63: invokeinterface #122,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      68: pop
+      69: aload_0
+      70: getfield      #33                 // Field consumidor:Lcom/macnt/rest/Consumidor;
+      73: iload_1
+      74: invokedynamic #103,  0            // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+      79: aload         4
+      81: ldc           #62                 // class com/macnt/app/dto/EstadoTareaAsincronaDTO
+      83: invokevirtual #141                // Method com/macnt/rest/Consumidor.get:(Ljava/lang/String;Ljava/util/Map;Ljava/lang/Class;)Ljava/lang/Object;
+      86: checkcast     #62                 // class com/macnt/app/dto/EstadoTareaAsincronaDTO
+      89: areturn
+}

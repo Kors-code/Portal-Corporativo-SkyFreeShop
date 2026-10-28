@@ -63,6 +63,10 @@ public function active()
         ->where('end_date', '>=', $today)
         ->first();
 
+    if (! $budget) {
+        return response()->json(['active' => false, 'budget' => null]);
+    }
+
 
     $salesTotal = Sale::whereBetween('sale_date', [
         $budget->start_date,

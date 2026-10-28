@@ -87,7 +87,7 @@ export default function CommisionCashierUsers() {
     let mounted = true;
 
     api
-      .get("/budgets")
+      .get("/budget/context/budgets")
       .then((res) => {
         if (!mounted) return;
         const list = Array.isArray(res.data) ? res.data : [];
@@ -117,7 +117,7 @@ export default function CommisionCashierUsers() {
     setError(null);
 
     try {
-      const res = await api.get("/reports/cashier-awards", { params: { budget_id: bid } });
+      const res = await api.get("/budget/supervision/cashiers", { params: { budget_id: bid } });
       const d = res.data || {};
 
       const totalVentas = getField(d, "total_ventas", "totalVentas", "total_ventas_usd", "totalSalesUsd") ?? 0;
@@ -198,7 +198,7 @@ export default function CommisionCashierUsers() {
     }
 
     try {
-      const res = await api.get("/reports/cashier-awards/export", {
+      const res = await api.get("/budget/supervision/cashiers/export", {
         params: { budget_id: budgetId },
         responseType: "blob",
       });
@@ -635,7 +635,7 @@ function CashierCategoryModal({ selectedRow, budgetId, onClose }: CashierCategor
       setError(null);
 
       try {
-        const res = await api.get(`/reports/cashier/${cashierId}/categories`, {
+        const res = await api.get(`/budget/supervision/cashiers/${cashierId}/categories`, {
           params: { budget_id: budgetId },
         });
         const d = res.data || {};

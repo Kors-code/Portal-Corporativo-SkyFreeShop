@@ -21,7 +21,9 @@ export default function BudgetsPage() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Budget | null>(null);
   const navigate = useNavigate();
-  const canManageBudgets = hasPermission('budget.admin.view');
+  const canManageBudgets = hasPermission('budget.edit');
+  const canDeleteBudgets = hasPermission('budget.delete');
+  const canCloseBudgets = hasPermission('budget.close');
   const canManageCategories = hasPermission('budget.commissions.manage');
 
   const openCreate = () => {
@@ -109,6 +111,8 @@ export default function BudgetsPage() {
             onDelete={handleDelete}
             onClose={handleClose}
             canManage={canManageBudgets}
+            canDelete={canDeleteBudgets}
+            canClose={canCloseBudgets}
           />
         </div>
 

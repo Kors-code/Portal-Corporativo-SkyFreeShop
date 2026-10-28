@@ -93,7 +93,7 @@ export default function MyCommissionsPage() {
   /* ================= EFFECTS ================= */
   useEffect(() => {
     // load budgets list
-    api.get('/budgets')
+    api.get('/budget/context/budgets')
       .then(res => {
         const data = res.data || [];
         setBudgets(data);
@@ -127,7 +127,7 @@ export default function MyCommissionsPage() {
   const load = async () => {
     setLoading(true);
     try {
-      const res = await api.get(`/commissions/my?budget_id=${budgetId}`);
+      const res = await api.get(`/budget/me/commissions?budget_id=${budgetId}`);
       const d = res.data || {};
 
       // categories and totals (vienen del backend bySellerDetail)
@@ -308,7 +308,7 @@ export default function MyCommissionsPage() {
     }
 
     try {
-      const res = await api.get(`/commissions/my/export?budget_id=${budgetId}`, {
+      const res = await api.get(`/budget/me/commissions/export?budget_id=${budgetId}`, {
         responseType: 'blob'
       });
 

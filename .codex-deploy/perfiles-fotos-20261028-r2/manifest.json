@@ -1,0 +1,224 @@
+[
+  {
+    "path": "app/Console/Commands/ResetRoleAccess.php",
+    "sha": "4201f8723a749610abf6901af1b36c3d2a38e3684ee87fb13d9106788c86423c",
+    "normalized_sha": "4201f8723a749610abf6901af1b36c3d2a38e3684ee87fb13d9106788c86423c",
+    "base_sha": null
+  },
+  {
+    "path": "app/Http/Controllers/Api/AdvisorController.php",
+    "sha": "4bdd974ef81db18dd327c8dc6a10422f0e00c55802618f69cead0e3b920aa09a",
+    "normalized_sha": "b6ed0509722c46535eee897eb09ff83e1a3a33132d5311cf47210fd3aab74338",
+    "base_sha": "bd7eafed6fea61dd3145027a5a72a9478a9a8a702d22f388033fed3393b5e0f9"
+  },
+  {
+    "path": "app/Http/Controllers/Api/BudgetContextController.php",
+    "sha": "0fe4c6e788cc84b7eceaea42553a4f7c71c321f2f0697f169b3954849d73ced1",
+    "normalized_sha": "0fe4c6e788cc84b7eceaea42553a4f7c71c321f2f0697f169b3954849d73ced1",
+    "base_sha": null
+  },
+  {
+    "path": "app/Http/Controllers/Api/BudgetController.php",
+    "sha": "e1579f1b55b824a74c98aea4247e120b0dbb45f0c473c4f66dd21b8905ac5194",
+    "normalized_sha": "e269f2ef58cb2b535e03a253e409c095cf2bd7720c9de96675dcd16ddff52940",
+    "base_sha": "d71a5bcf61b9a2c78ec4025aaaaa3f331beffea4cd7384ea0067f08f3023b358"
+  },
+  {
+    "path": "app/Http/Controllers/Api/CommissionLideres.php",
+    "sha": "005ff3fb572f633741e4ad287e27b4bd7a4fe3eb5c9fcd0c36e9cc559a02ae6f",
+    "normalized_sha": "73a81d6195e28ac98f578773e06755afa5380e2167caf81d10db63117fc87045",
+    "base_sha": "49b61b3301864883d521ad12ddccdc8a9621d60886a8b1418461a50ca37641d1"
+  },
+  {
+    "path": "app/Http/Controllers/Api/MyBudgetController.php",
+    "sha": "6737f61dfecbff695618ac2cf0684026560173c533de42d66d6b94286731d35b",
+    "normalized_sha": "6737f61dfecbff695618ac2cf0684026560173c533de42d66d6b94286731d35b",
+    "base_sha": null
+  },
+  {
+    "path": "app/Http/Controllers/Api/PermissionController.php",
+    "sha": "422f3d3bea84484c2e83a236a6be964b807843850ef9fd466f1a00d321ddd883",
+    "normalized_sha": "422f3d3bea84484c2e83a236a6be964b807843850ef9fd466f1a00d321ddd883",
+    "base_sha": "53906911af9e6ddf2d8f48ffdd7a5a2ae116cc03903830de650363c450995629"
+  },
+  {
+    "path": "app/Http/Controllers/Api/ReportController.php",
+    "sha": "5cc9db590137e7d144f691898e34170aef9f30c0ca4664f2c593a94b95650fcb",
+    "normalized_sha": "cfd9fc59cb2ebe15b649e336670fdec764e1e8f4f0f4fffb062c9a10b855e8dd",
+    "base_sha": "b7c65195376ec2b1bc66511846dec0765ba6d10ddf1c853aee67ce7f6c678a6a"
+  },
+  {
+    "path": "app/Http/Controllers/Api/UserController.php",
+    "sha": "ab3d1ad52a4fb9f5b9404a1ee4dacf3c29f8e87828fbf231f1283eab8a4a520c",
+    "normalized_sha": "ab3d1ad52a4fb9f5b9404a1ee4dacf3c29f8e87828fbf231f1283eab8a4a520c",
+    "base_sha": "cd279d26b24d5993d7a81406269af954d4dcb4507b530a988c3562585db38761"
+  },
+  {
+    "path": "app/Http/Controllers/PersonalController/FormatoController.php",
+    "sha": "c7a539382de29bdf365203f8ec4378027974db4066c67b6da50ea1a40173ffa0",
+    "normalized_sha": "3668362356e30a4515112df2caaa27c903d1da9fa2a307fbbe78ccd2648ce71d",
+    "base_sha": "5b98277ff018dc959d0d4a8176a869927db3052c20a7e132737dc4803b8fabd7"
+  },
+  {
+    "path": "app/Http/Controllers/ProfilePhotoController.php",
+    "sha": "7c7558d6244a4a8cb4b88fa0366d7f75b813ac11919115dd621e9b30b9ce94df",
+    "normalized_sha": "7c7558d6244a4a8cb4b88fa0366d7f75b813ac11919115dd621e9b30b9ce94df",
+    "base_sha": null
+  },
+  {
+    "path": "app/Http/Controllers/ShowInicioController.php",
+    "sha": "269bd94f6cc478f9dd9d9c0080b00cc5bc41713eb02c64ee825337a64d421851",
+    "normalized_sha": "269bd94f6cc478f9dd9d9c0080b00cc5bc41713eb02c64ee825337a64d421851",
+    "base_sha": "01755e225e30b4f1c6a82548f1f06b73d5b7abf157eb8b6933a3815d93034cee"
+  },
+  {
+    "path": "app/Http/Controllers/UserController.php",
+    "sha": "9ab196b367279f8cddf9cda3216dc97b81336229e6de2cebfa2b14a3647a3900",
+    "normalized_sha": "164a1229a759bd000c97669c80687662675efb23ad17b8417f8397fe94370760",
+    "base_sha": "783ce194348518bee44cb2f3ca3bfe76c892a7d1a469dad592111e4fdcd21640"
+  },
+  {
+    "path": "app/Http/Middleware/BudgetModuleAccess.php",
+    "sha": "44a4daef4a6ea19d91a50568a42a6b21127890e1479c175189c9c7ff0b407031",
+    "normalized_sha": "44a4daef4a6ea19d91a50568a42a6b21127890e1479c175189c9c7ff0b407031",
+    "base_sha": null
+  },
+  {
+    "path": "app/Http/Middleware/EnsureRole.php",
+    "sha": "910da5147416e0687bf4adcc45aa5cca99d5907b7846c53079b20791a7a944a0",
+    "normalized_sha": "7291bd5d903ddcc4dac6be33017b68013840e8ca4366b7ab093a518e76220170",
+    "base_sha": "6de9cfef4df7c16653beebfc240e401780bf3a108c41b28dd615f2653e30fd24"
+  },
+  {
+    "path": "app/Models/User.php",
+    "sha": "0146953e187a0ee5fd70bae62bc56eccba3145b037aac11071cd3c21c7dd8651",
+    "normalized_sha": "0146953e187a0ee5fd70bae62bc56eccba3145b037aac11071cd3c21c7dd8651",
+    "base_sha": "5671801a50b035edf6cb120c9a47af8bdef2163dd63c9c355cdfb015fddbc715"
+  },
+  {
+    "path": "app/Services/RolePermissionPresetService.php",
+    "sha": "6bed31df92b6ba54f389f629e29f22f482adc46aecac35cc2a9288f49a97ee07",
+    "normalized_sha": "41274d70f3a46d36764bfdc0515145dda179906300e66df834310eab9bfc4070",
+    "base_sha": "c2d1e205dc891b67be914681e19f3cc01736138140737128ff5c5b4be18b10c3"
+  },
+  {
+    "path": "bootstrap/app.php",
+    "sha": "7947207a6374bc58eec2fb630cbc6bfb1e4c3f2056ebd49304e9cfe813377e2c",
+    "normalized_sha": "af40987a161f1bf6a6d921e21ab68179d8ef29342ddf47042ad4cee32a15efa3",
+    "base_sha": "b895af7d02b4749c4aef774f8744626c6a4a4e62d3d813517ae1b8f9725abf2e"
+  },
+  {
+    "path": "config/access.php",
+    "sha": "a78dabb38d030a820d9324d2c332b46ec0a03fa0aff185b7526163cb3b8e5d2a",
+    "normalized_sha": "a78dabb38d030a820d9324d2c332b46ec0a03fa0aff185b7526163cb3b8e5d2a",
+    "base_sha": null
+  },
+  {
+    "path": "database/migrations/2026_10_28_000001_restructure_budget_access.php",
+    "sha": "d4cb64bd58d114bae5fae7763f30c3f919e7bb40c7f9e7819494c7607f1a8d0f",
+    "normalized_sha": "d4cb64bd58d114bae5fae7763f30c3f919e7bb40c7f9e7819494c7607f1a8d0f",
+    "base_sha": null
+  },
+  {
+    "path": "database/migrations/2026_10_28_000002_split_discipline_access.php",
+    "sha": "2b95777e6a81ad3a0c52e1809931d0f982850a92b7f017425cc34b258dcbd247",
+    "normalized_sha": "2b95777e6a81ad3a0c52e1809931d0f982850a92b7f017425cc34b258dcbd247",
+    "base_sha": null
+  },
+  {
+    "path": "database/migrations/2026_10_28_000003_add_profile_photo_path_to_users.php",
+    "sha": "52275e926641158c94bf474325820f7c2485d84ed9f24e20cad36d4eed5cfd67",
+    "normalized_sha": "52275e926641158c94bf474325820f7c2485d84ed9f24e20cad36d4eed5cfd67",
+    "base_sha": null
+  },
+  {
+    "path": "database/migrations/2026_10_28_000004_allow_current_user_roles.php",
+    "sha": "b19d8cae982cdfa1b39d162d4c3199bbe14d71613b0e448be5ca3a7410b57c4c",
+    "normalized_sha": "b19d8cae982cdfa1b39d162d4c3199bbe14d71613b0e448be5ca3a7410b57c4c",
+    "base_sha": null
+  },
+  {
+    "path": "public/react/.vite/manifest.json",
+    "sha": "85d2cf02badc17906cc9f3a47962a9af3c4472414c6ad316eef5bab3969e65a5",
+    "normalized_sha": "85d2cf02badc17906cc9f3a47962a9af3c4472414c6ad316eef5bab3969e65a5",
+    "base_sha": "d06229cc39f5fe9cc30e01522b2e80b5a7843011497c87f0bc2f928f2738be45"
+  },
+  {
+    "path": "public/react/assets/index-B-OtqZCO.js",
+    "sha": "176ce245127a51d1cdaaca8654674be9d014223e9cbc6496af886928cdf4f63c",
+    "normalized_sha": "176ce245127a51d1cdaaca8654674be9d014223e9cbc6496af886928cdf4f63c",
+    "base_sha": null
+  },
+  {
+    "path": "public/react/assets/index-C8U7VsG5.css",
+    "sha": "065fca5fa64a9255fff0137ebdae3680c95a2f18726a99706016eb20045308b2",
+    "normalized_sha": "065fca5fa64a9255fff0137ebdae3680c95a2f18726a99706016eb20045308b2",
+    "base_sha": null
+  },
+  {
+    "path": "public/react/assets/logo5-C3rztEjG.png",
+    "sha": "fb5c30ce735db17860387775254b5a9e0df5934bb633b7ab97107fb8ee571cd1",
+    "normalized_sha": "7dc3e1cfc480d3280464fb6c68d64889f50c81a70cf9fd5bb2ed28687ca6ce4b",
+    "base_sha": "7dc3e1cfc480d3280464fb6c68d64889f50c81a70cf9fd5bb2ed28687ca6ce4b"
+  },
+  {
+    "path": "public/react/assets/sky-puerto-de-manga-PivwtZqi.jpg",
+    "sha": "60e086adad2f8bde8f9dc29eafaf765608b54de497bedf414c232bfcf13508dd",
+    "normalized_sha": "465fbe9b25e6e886391ab88cb100dc14cfa5ff02cb4cc854347d107959e63853",
+    "base_sha": "465fbe9b25e6e886391ab88cb100dc14cfa5ff02cb4cc854347d107959e63853"
+  },
+  {
+    "path": "public/react/index.html",
+    "sha": "874e23a68efdcfce44bbddcad7540a7efe85923b217a058c353b49ad9727e56b",
+    "normalized_sha": "874e23a68efdcfce44bbddcad7540a7efe85923b217a058c353b49ad9727e56b",
+    "base_sha": "756f75c5e6b017d250c3b01703c068d6a0edd16cda27dc79231febdb03f3b99f"
+  },
+  {
+    "path": "public/react/vite.svg",
+    "sha": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb",
+    "normalized_sha": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb",
+    "base_sha": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
+  },
+  {
+    "path": "resources/views/Disciplinas/Listas/Disciplinas_Positivas_users.blade.php",
+    "sha": "1457501275022b2b09009fb77b2ab4da646b69c9f41b3b4ce7cee2b7d34cd838",
+    "normalized_sha": "987bfacf4875a0ca67639a16a4a7f73e6f1b27b561673a2da0e3fd363318fdc0",
+    "base_sha": "dbb977e8eba12a5bd785c901ed3c39c3d8ab4a14d294343d0b97e54147b1eb16"
+  },
+  {
+    "path": "resources/views/Disciplinas/layouts/dashboard.blade.php",
+    "sha": "a9353d2416adec6f45a0e86e84cb315895f19144c97d3361d70a1e23439c78dc",
+    "normalized_sha": "9c1aec92a0237517c048bb40ecae22e4979c1f3fd81117f100ef4a95ec813c4d",
+    "base_sha": "bd8cddd2ba2b17adf0c730a3239d6ccb61b7c4d301cbd4460ed89a71e963e50e"
+  },
+  {
+    "path": "resources/views/usuarios/create.blade.php",
+    "sha": "946dac1e913d7a53d1f3e9c4847e9017bfce96cf7033de9743a1ec9888c69c68",
+    "normalized_sha": "dcf224dad13977127a7cb72ac0bbefb87754b79aeafe853d5f04c903779f6185",
+    "base_sha": "e69ac61da56170dd1ccdaac676a0a21819bdb7ab07b52303276e217f57246017"
+  },
+  {
+    "path": "resources/views/usuarios/edit-user.blade.php",
+    "sha": "483d47210920e7f699149fd407a3fe989107dee0071c42d65154cc6d20b7a622",
+    "normalized_sha": "483d47210920e7f699149fd407a3fe989107dee0071c42d65154cc6d20b7a622",
+    "base_sha": "90e50b1737a7d16afcf04403ce52278fa67300df7311d374a3b177f2f6d2f232"
+  },
+  {
+    "path": "routes/api.php",
+    "sha": "c3daafd105eb60819967ceefad07364373c171edeaf5bf439e811c782030c658",
+    "normalized_sha": "c3daafd105eb60819967ceefad07364373c171edeaf5bf439e811c782030c658",
+    "base_sha": "8055307aeee4df21e2807ec66932cd675cbc2ebe956bee35284c38242a7ebd0e"
+  },
+  {
+    "path": "routes/budget.php",
+    "sha": "b57a75e6c3d2befc3dbe7d98a541390baec577006b3b9f6808cee0cf01c934b9",
+    "normalized_sha": "b57a75e6c3d2befc3dbe7d98a541390baec577006b3b9f6808cee0cf01c934b9",
+    "base_sha": null
+  },
+  {
+    "path": "routes/web.php",
+    "sha": "5edb7f72f6c0504058ad00d59d229b7c7055ceb2cf09f5cccef44de3a2be8325",
+    "normalized_sha": "5edb7f72f6c0504058ad00d59d229b7c7055ceb2cf09f5cccef44de3a2be8325",
+    "base_sha": "779e971fd06041632713c1a6ae4d6eccb9cab4e68fa0219c301ae7c4234645e6"
+  }
+]

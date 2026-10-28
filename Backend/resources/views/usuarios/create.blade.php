@@ -62,12 +62,9 @@
           <select id="role" name="role" class="form-control @error('role') is-invalid @enderror"
           value="{{ old('role') }}" required>
             <option value="" disabled selected>Selecciona...</option>
-            <option value="super_admin">super_admin</option>
-            <option value="admin">admin</option>
-            <option value="user">user</option>
-            <option value="user_portal">user_portal</option>
-            <option value="user_disciplina">user_disciplina</option>
-            <option value="seller">seller</option>
+            @foreach(config('access.profiles', []) as $roleName => $profile)
+            <option value="{{ $roleName }}" @selected(old('role') === $roleName)>{{ $profile['label'] }}</option>
+            @endforeach
           </select>
         </div>
         <div class="form-group">

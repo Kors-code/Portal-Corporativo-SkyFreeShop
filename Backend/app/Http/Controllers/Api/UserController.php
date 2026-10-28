@@ -13,8 +13,18 @@ use App\Services\RolePermissionPresetService;
 
 class UserController extends Controller
 {
-    // Roles permitidos para crear/editar
-    protected array $allowedRoles = ['seller', 'cashier', 'adminpresupuesto' ,'lider'];
+    private function managedRoles(Request $request): array
+    {
+        $legacy = $request->user()?->role === 'super_admin'
+            ? config('access.legacy_roles', []) : config('access.delegated_legacy_roles', []);
+        return array_values(array_unique([...$this->assignableRoles(), ...$legacy]));
+    }
+
+    private function assignableRoles(): array
+    {
+        // Super Admin is deliberately excluded from this budget account screen.
+        return config('access.delegated_roles', []);
+    }
 
     /**
      * Devuelve usuarios que pertenecen exclusivamente a los roles permitidos.
@@ -22,7 +32,7 @@ class UserController extends Controller
      */
 public function indexForManagedRoles(Request $request)
 {
-    $allowedRoles = $this->allowedRoles;
+    $allowedRoles = $this->managedRoles($request);
 
     $query = User::whereIn('role', $allowedRoles);
 
@@ -35,9 +45,12 @@ public function indexForManagedRoles(Request $request)
         });
     }
 
-    return response()->json(
-        $query->orderBy('name')->paginate(50)
-    );
+    $payload = $query->orderBy('name')->paginate(50)->toArray();
+    $payload['role_options'] = array_map(fn ($name) => [
+        'name' => $name, 'label' => config("access.profiles.$name.label", $name),
+        'description' => config("access.profiles.$name.description", ''),
+    ], $this->assignableRoles());
+    return response()->json($payload);
 }
 
 
@@ -46,7 +59,7 @@ public function indexForManagedRoles(Request $request)
      * POST /api/v1/manage/users
      */public function storeManagedUser(Request $request, RolePermissionPresetService $presets)
 {
-    $allowedRoles = $this->allowedRoles;
+    $allowedRoles = $this->assignableRoles();
 
     $request->validate([
         'name' => 'required|string|max:255',
@@ -84,10 +97,9 @@ public function indexForManagedRoles(Request $request)
      */
 public function updateManagedUser(Request $request, $id, RolePermissionPresetService $presets)
 {
-    $allowedRoles = $this->allowedRoles;
-
-    $user = User::findOrFail($id);
+    $user = User::whereIn('role', $this->managedRoles($request))->findOrFail($id);
     $previousRole = $user->role;
+    $allowedRoles = array_unique([...$this->assignableRoles(), $previousRole]);
 
     $request->validate([
         'name' => 'sometimes|required|string|max:255',
@@ -125,9 +137,9 @@ public function updateManagedUser(Request $request, $id, RolePermissionPresetSer
         'user' => $user
     ]);
 }
-public function destroyManagedUser($id)
+public function destroyManagedUser(Request $request, $id)
 {
-    $allowedRoles = $this->allowedRoles;
+    $allowedRoles = $this->managedRoles($request);
 
     $user = User::whereIn('role', $allowedRoles)->findOrFail($id);
 
@@ -145,9 +157,9 @@ public function assignRole(Request $request, $id, RolePermissionPresetService $p
     ]);
 
     $role = Role::findOrFail($data['role_id']);
-    abort_unless(in_array($role->name, $this->allowedRoles, true), 422, 'Rol no permitido.');
+    abort_unless(in_array($role->name, $this->assignableRoles(), true), 422, 'Rol no permitido.');
 
-    $user = User::findOrFail($id);
+    $user = User::whereIn('role', $this->managedRoles($request))->findOrFail($id);
     $user->role = $role->name;
     $user->role_id = $role->id;
     $user->save();

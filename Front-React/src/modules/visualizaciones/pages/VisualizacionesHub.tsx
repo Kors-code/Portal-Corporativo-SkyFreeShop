@@ -75,7 +75,7 @@ export default function VisualizacionesHub() {
           </div>
 
           <div className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary">
-            Access for super admin and leaders
+            Acceso según los permisos asignados
           </div>
         </div>
       </section>

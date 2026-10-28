@@ -61,9 +61,13 @@ Route::get('/welcome', [ShowInicioController::class, 'showWelcome'])
     ->name('welcome')
     ->middleware(['auth', 'permission:portal.view']);
 
-Route::get('/perfil', [UserController::class, 'verperfil'])
+Route::get('/perfil', fn () => redirect('/panel/perfil'))
     ->name('ver_perfil')
     ->middleware(['auth']);
+
+Route::get('/panel/perfil', fn () => view('panel'))->middleware('auth')->name('perfil');
+Route::get('/perfil/foto', [\App\Http\Controllers\ProfilePhotoController::class, 'show'])->middleware('auth');
+Route::post('/perfil/foto', [\App\Http\Controllers\ProfilePhotoController::class, 'store'])->middleware(['auth', 'throttle:10,1']);
 
 Route::get('/perfil/enviar-verificacion', [UserController::class, 'enviarVerificacion'])
     ->middleware(['auth', 'throttle:6,1'])
@@ -92,7 +96,7 @@ Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middlew
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('auth')->name('logout');
 Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
 Route::get('/panel/davibank-converter', fn () => view('panel'))
-    ->middleware(['auth', 'permission:accounting.bank-imports.create,imports.create', 'throttle:30,1'])
+    ->middleware(['auth', 'permission:accounting.bank-imports.create', 'throttle:30,1'])
     ->name('davibank.converter');
 
 /* Rutas públicas de inventarios */
@@ -121,7 +125,7 @@ Route::prefix('api/v1')->middleware(['auth', 'throttle:api'])->group(function ()
         ->middleware('permission:inventarios.cobertura');
     Route::get('/inventory/metrics', [InventoryMetricsController::class, 'index'])
         ->middleware('permission:inventarios.cobertura');
-    Route::post('/davibank/convert', [PublicDavibankConverterController::class, 'convert']);
+    Route::post('/davibank/convert', [PublicDavibankConverterController::class, 'convert'])->middleware('permission:accounting.bank-imports.create');
 });
 
 /* Public candidate form */
@@ -200,7 +204,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/users/{user}/ver_user', [UserController::class, 'verusuario'])
         ->middleware(['permission:users.view'])->name('ver_user');
 
-    Route::get('/users/ver_perfil', fn () => redirect()->route('ver_perfil'));
+    Route::get('/users/ver_perfil', fn () => redirect()->route('perfil'));
 
     Route::get('users', [UserController::class, 'index'])
         ->middleware(['permission:users.view'])->name('users.index');
@@ -301,14 +305,14 @@ Route::middleware('auth')->group(function () {
     /* ------------------------- Disciplinas / Empleados -------------------- */
     Route::get('/DisciplinaPositiva', [FormController::class, 'showForm'])
         ->name('Disciplina.show')
-        ->middleware(['permission:disciplines.view']);
+        ->middleware(['permission:disciplines.create']);
 
     Route::post('/form', [FormController::class, 'handleForm'])
-        ->middleware(['permission:disciplines.manage'])
+        ->middleware(['permission:disciplines.create'])
         ->name('form.submit');
 
     Route::post('/generar-pdf', [FormatoController::class, 'generarPDF'])
-        ->middleware(['permission:disciplines.view'])
+        ->middleware(['permission:disciplines.create'])
         ->name('formulario.pdf');
 
     Route::get('/import-excel', [ExcelController::class, 'showForm'])
@@ -321,11 +325,11 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/buscar-empleado/{cedula}', [EmpleadoController::class, 'buscarPorCedula'])
         ->name('empleado.buscar')
-        ->middleware(['permission:disciplines.view']);
+        ->middleware(['permission:disciplines.create,disciplines.view']);
 
     Route::get('/descargar-pdf', [FormatoController::class, 'descargarPDF'])
         ->name('descargar.pdf')
-        ->middleware(['permission:disciplines.view']);
+        ->middleware(['permission:disciplines.view,disciplines.create,disciplines.lookup']);
 
     Route::get('/empleados', [ListController::class, 'mostrarEmpleados'])
         ->name('empleados.list')
@@ -337,7 +341,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/DisciplinasUsers', [ListController::class, 'mostrarDisciplinasPositivasUsers'])
         ->name('Disciplinas.listUsers')
-        ->middleware(['permission:disciplines.view']);
+        ->middleware(['permission:disciplines.lookup,disciplines.view']);
 
     Route::get('/empleados/export', [ListController::class, 'exportarEmpleadosExcel'])
         ->name('exportar.empleados')
@@ -370,13 +374,18 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('api/v1')->middleware(['auth'])->group(function () {
 
+        require __DIR__.'/budget.php';
+
     // Presupuesto Asesores Especializados
 
-    Route::get('/advisor-budgets', [AdvisorBudgetController::class, 'show']);
-    Route::post('/advisor-budgets', [AdvisorBudgetController::class, 'store']);
+    Route::get('/advisor-budgets', [AdvisorBudgetController::class, 'show'])->middleware('permission:budget.advisors.view');
+    Route::post('/advisor-budgets', [AdvisorBudgetController::class, 'store'])->middleware('permission:budget.advisors.manage');
 
         /* ---------------------- Permissions / Roles ------------------------ */
         Route::get('/permissions', [PermissionController::class, 'permissions'])
+            ->middleware('permission:permissions.view');
+
+        Route::get('/permissions/profiles', [PermissionController::class, 'profiles'])
             ->middleware('permission:permissions.view');
 
         Route::get('admin/users-with-permissions', [PermissionController::class, 'usersWithPermissions'])
@@ -518,10 +527,10 @@ Route::middleware('auth')->group(function () {
 
         /* ------------------------------ Budgets ---------------------------- */
         Route::get('/budgets', [BudgetController::class, 'index'])
-            ->middleware('permission:budget.view');
+            ->middleware('permission:budget.admin.view');
 
         Route::get('/budgets/active', [BudgetController::class, 'active'])
-            ->middleware('permission:budget.view');
+            ->middleware('permission:budget.admin.view');
 
         Route::get('/commissions/by-seller/{userId}/export', [CommissionReportController::class, 'exportSellerDetail'])
             ->middleware('permission:budget.commissions.view');
@@ -536,19 +545,19 @@ Route::middleware('auth')->group(function () {
             ->middleware('permission:budget.cashier.view');
 
         Route::post('/budgets', [BudgetController::class, 'store'])
-            ->middleware('permission:budget.manage');
+            ->middleware('permission:budget.edit');
 
         Route::put('/budgets/{id}', [BudgetController::class, 'update'])
-            ->middleware('permission:budget.manage');
+            ->middleware('permission:budget.edit');
 
         Route::delete('/budgets/{id}', [BudgetController::class, 'destroy'])
-            ->middleware('permission:budget.manage');
+            ->middleware('permission:budget.delete');
 
         Route::patch('/budgets/{id}/cashier-prize', [BudgetController::class, 'updateCashierPrize'])
             ->middleware('permission:budget.cashier.manage');
 
         Route::post('/budgets/{id}/close', [BudgetController::class, 'close'])
-            ->middleware('permission:budget.manage');
+            ->middleware('permission:budget.close');
 
         /* ------------------------ Budget / Commissions --------------------- */
         Route::prefix('commissions')->group(function () {
@@ -724,13 +733,13 @@ Route::middleware('auth')->group(function () {
             ->middleware('permission:wishlist.view');
 
         Route::post('wish-items', [WishItemController::class, 'create'])
-            ->middleware('permission:wishlist.view');
+            ->middleware('permission:wishlist.create');
 
         Route::post('wish-items/select', [WishItemController::class, 'select'])
-            ->middleware('permission:wishlist.view');
+            ->middleware('permission:wishlist.create');
 
         Route::patch('wish-items/{id}', [WishItemController::class, 'update'])
-            ->middleware('permission:wishlist.view');
+            ->middleware('permission:wishlist.edit');
 
         Route::get('me', [WishItemController::class, 'me']);
 
@@ -765,25 +774,25 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::get('bank-imports', [BankImportBatchController::class, 'index'])
-            ->middleware('permission:accounting.bank-imports.view,imports.create');
+            ->middleware('permission:accounting.bank-imports.view');
         Route::post('bank-imports/import', [BankImportBatchController::class, 'import'])
-            ->middleware('permission:accounting.bank-imports.create,imports.create');
+            ->middleware('permission:accounting.bank-imports.create');
         Route::get('bank-imports/movements/audit', [BankImportBatchController::class, 'movementsAudit'])
-            ->middleware('permission:accounting.bank-imports.view,imports.create');
+            ->middleware('permission:accounting.bank-imports.view');
         Route::get('bank-imports/movements/export', [BankImportBatchController::class, 'exportMovements'])
-            ->middleware('permission:accounting.bank-imports.export,imports.manage');
+            ->middleware('permission:accounting.bank-imports.export');
         Route::get('bank-imports/movements', [BankImportBatchController::class, 'movements'])
-            ->middleware('permission:accounting.bank-imports.view,imports.create');
+            ->middleware('permission:accounting.bank-imports.view');
         Route::get('bank-imports/{id}', [BankImportBatchController::class, 'show'])
-            ->middleware('permission:accounting.bank-imports.view,imports.manage');
+            ->middleware('permission:accounting.bank-imports.view');
         Route::get('bank-imports/{id}/export', [BankImportBatchController::class, 'export'])
-            ->middleware('permission:accounting.bank-imports.export,imports.manage');
+            ->middleware('permission:accounting.bank-imports.export');
         Route::get('bank-imports/{id}/export-davibank', [BankImportBatchController::class, 'exportDavibank'])
-            ->middleware('permission:accounting.bank-imports.export,imports.manage');
+            ->middleware('permission:accounting.bank-imports.export');
         Route::delete('bank-imports/{id}', [BankImportBatchController::class, 'destroy'])
-            ->middleware('permission:accounting.bank-imports.manage,imports.manage');
+            ->middleware('permission:accounting.bank-imports.manage');
         Route::post('bank-imports/bulk-delete', [BankImportBatchController::class, 'bulkDestroy'])
-            ->middleware('permission:accounting.bank-imports.manage,imports.manage');
+            ->middleware('permission:accounting.bank-imports.manage');
 
         Route::middleware(['permission:imports.manage'])->group(function () {
             Route::get('imports/turns/{id}', [TurnsImportController::class, 'show']);
@@ -812,9 +821,9 @@ Route::middleware('auth')->group(function () {
         ->middleware(['permission:imports.create']);
 
     Route::get('/panel/BankImportsManagerPage', fn () => view('panel'))
-        ->middleware(['permission:accounting.bank-imports.view,imports.create']);
+        ->middleware(['permission:accounting.bank-imports.view']);
     Route::get('/panel/BankMovementsPage', fn () => view('panel'))
-        ->middleware(['permission:accounting.bank-imports.view,imports.create']);
+        ->middleware(['permission:accounting.bank-imports.view']);
 
     Route::get('/panel/budget', fn () => view('panel'))
         ->middleware(['permission:budget.admin.view']);

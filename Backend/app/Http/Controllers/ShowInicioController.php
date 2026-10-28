@@ -90,19 +90,19 @@ class ShowInicioController extends Controller
                                 'title' => 'Importar bancos',
                                 'route' => '/panel/davibank-converter',
                                 'icon' => 'fa-solid fa-file-import',
-                                'permissions' => ['accounting.bank-imports.create', 'imports.create'],
+                                'permissions' => ['accounting.bank-imports.create'],
                             ],
                             [
                                 'title' => 'Bancos',
                                 'route' => '/panel/BankImportsManagerPage',
                                 'icon' => 'fa-solid fa-building-columns',
-                                'permissions' => ['accounting.bank-imports.view', 'imports.create'],
+                                'permissions' => ['accounting.bank-imports.view'],
                             ],
                             [
                                 'title' => 'Movimientos bancarios',
                                 'route' => '/panel/BankMovementsPage',
                                 'icon' => 'fa-solid fa-receipt',
-                                'permissions' => ['accounting.bank-imports.view', 'imports.create'],
+                                'permissions' => ['accounting.bank-imports.view'],
                             ],
                         ],
                     ],
@@ -234,7 +234,7 @@ class ShowInicioController extends Controller
                         'text' => 'Tableros ejecutivos de ventas, caja e indicadores diarios.',
                         'area' => 'Analitica',
                         'route' => '/panel/visualizaciones',
-                        'roles' => ['super_admin', 'lider'],
+                        'permissions' => ['visualizations.view'],
                         'featured' => true,
                     ],
                     [
@@ -301,7 +301,7 @@ class ShowInicioController extends Controller
                         'text' => 'Carga extractos bancarios y conviertelos al formato operativo.',
                         'area' => 'Contabilidad',
                         'route' => '/panel/davibank-converter',
-                        'permissions' => ['accounting.bank-imports.create', 'imports.create'],
+                        'permissions' => ['accounting.bank-imports.create'],
                     ],
                     [
                         'icon' => 'fa-solid fa-building-columns',
@@ -309,7 +309,7 @@ class ShowInicioController extends Controller
                         'text' => 'Historial de importaciones bancarias, lotes y archivos procesados.',
                         'area' => 'Contabilidad',
                         'route' => '/panel/BankImportsManagerPage',
-                        'permissions' => ['accounting.bank-imports.view', 'imports.create'],
+                        'permissions' => ['accounting.bank-imports.view'],
                     ],
                     [
                         'icon' => 'fa-solid fa-receipt',
@@ -317,7 +317,7 @@ class ShowInicioController extends Controller
                         'text' => 'Consulta movimientos normalizados, filtros por banco y exportes contables.',
                         'area' => 'Contabilidad',
                         'route' => '/panel/BankMovementsPage',
-                        'permissions' => ['accounting.bank-imports.view', 'imports.create'],
+                        'permissions' => ['accounting.bank-imports.view'],
                     ],
                     [
                         'icon' => 'fa-solid fa-user-check',
@@ -325,6 +325,7 @@ class ShowInicioController extends Controller
                         'text' => 'Gestion de seguimiento interno y bienestar laboral.',
                         'area' => 'Personal',
                         'route' => 'Disciplina.show',
+                        'permissions' => ['disciplines.create'],
                     ],
                     [
                         'icon' => 'fa-solid fa-briefcase',

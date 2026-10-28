@@ -454,7 +454,7 @@ console.log(turnsCount)
 
     async function loadMeta() {
       try {
-        const bRes = await api.get('/budgets');
+        const bRes = await api.get('/budget/context/budgets');
         if (!mounted) return;
 
         const budgetsList = Array.isArray(bRes.data) ? bRes.data : [];

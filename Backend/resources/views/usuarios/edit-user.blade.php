@@ -47,11 +47,12 @@
         <div class="form-group">
             <label for="role">Tipo usuario</label>
             <select id="role" name="role" class="form-select" required>
-                <option value="user" {{ $usuario->role == 'user' ? 'selected' : '' }}>Usuario</option>
-                <option value="admin" {{ $usuario->role == 'admin' ? 'selected' : '' }}>Administrador</option>
-                <option value="super_admin" {{ $usuario->role == 'super_admin' ? 'selected' : '' }}>Super Admin</option>
-                <option value="user_portal" {{ $usuario->role == 'user_portal' ? 'selected' : '' }}>user Portal</option>
-                <option value="user_disciplina" {{ $usuario->role == 'user_disciplina' ? 'selected' : '' }}>User Disciplina</option>
+                @if(!array_key_exists($usuario->role, config('access.profiles', [])))
+                <option value="{{ $usuario->role }}" selected>{{ $usuario->role }} · anterior</option>
+                @endif
+                @foreach(config('access.profiles', []) as $roleName => $profile)
+                <option value="{{ $roleName }}" @selected(old('role', $usuario->role) === $roleName)>{{ $profile['label'] }}</option>
+                @endforeach
             </select>
         </div>
 

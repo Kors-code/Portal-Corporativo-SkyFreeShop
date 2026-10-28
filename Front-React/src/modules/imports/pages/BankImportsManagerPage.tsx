@@ -13,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import * as bankApi from "../../../services/bankImports.service";
+import { hasPermission } from '../../../auth/auth';
 
 type BankImportBatch = bankApi.BankImportBatch;
 type BankImportsManagerPageProps = {
@@ -100,6 +101,8 @@ const BANK_COLORS: Record<string, string> = {
 };
 
 export default function BankImportsManagerPage({ initialView = "imports" }: BankImportsManagerPageProps) {
+  const canDelete = hasPermission('accounting.bank-imports.manage');
+  const canExport = hasPermission('accounting.bank-imports.export');
   const [activeView, setActiveView] = useState<"imports" | "movements">(initialView);
   const [batches, setBatches] = useState<BankImportBatch[]>([]);
   const [loading, setLoading] = useState(false);
@@ -193,6 +196,7 @@ export default function BankImportsManagerPage({ initialView = "imports" }: Bank
   }
 
   async function handleExportMovements() {
+    if (!canExport) return;
     setMovementsExporting(true);
     setError(null);
     setMsg("");
@@ -345,6 +349,7 @@ export default function BankImportsManagerPage({ initialView = "imports" }: Bank
   }
 
   async function handleDelete(id: number) {
+    if (!canDelete) return;
     if (!confirm("Eliminar esta importacion bancaria? Esta accion no se puede deshacer.")) return;
 
     setDeletingId(id);
@@ -368,6 +373,7 @@ export default function BankImportsManagerPage({ initialView = "imports" }: Bank
   }
 
   async function handleBulkDelete() {
+    if (!canDelete) return;
     if (!selectedIds.length) return;
     if (!confirm(`Eliminar ${selectedIds.length} importaciones bancarias? Esta accion no se puede deshacer.`)) return;
 
@@ -405,6 +411,7 @@ export default function BankImportsManagerPage({ initialView = "imports" }: Bank
   }
 
   async function handleExportDavibank(batch: BankImportBatch) {
+    if (!canExport) return;
     setExportingId(batch.id);
     setError(null);
     setMsg("");
@@ -676,7 +683,7 @@ export default function BankImportsManagerPage({ initialView = "imports" }: Bank
             </label>
             <button
               onClick={handleBulkDelete}
-              disabled={selectedIds.length === 0 || bulkDeleting}
+              disabled={!canDelete || selectedIds.length === 0 || bulkDeleting}
               className="px-3 py-1 bg-red-600 text-white rounded text-sm disabled:opacity-50"
             >
               {bulkDeleting ? "Eliminando..." : `Eliminar seleccionados (${selectedIds.length})`}
@@ -730,7 +737,7 @@ export default function BankImportsManagerPage({ initialView = "imports" }: Bank
                     {batch.created_at ? new Date(batch.created_at).toLocaleString() : "-"}
                   </td>
                   <td className="p-3 text-right space-x-2">
-                    {canExportBank(batch) && (
+                    {canExport && canExportBank(batch) && (
                       <button
                         onClick={() => handleExportDavibank(batch)}
                         disabled={exportingId === batch.id}
@@ -744,7 +751,7 @@ export default function BankImportsManagerPage({ initialView = "imports" }: Bank
                     </button>
                     <button
                       onClick={() => handleDelete(batch.id)}
-                      disabled={deletingId === batch.id}
+                      disabled={!canDelete || deletingId === batch.id}
                       className="text-sm text-red-600 disabled:opacity-50"
                     >
                       {deletingId === batch.id ? "Borrando..." : "Eliminar"}
@@ -786,7 +793,7 @@ export default function BankImportsManagerPage({ initialView = "imports" }: Bank
             </div>
             <button
               onClick={handleExportMovements}
-              disabled={movementsExporting}
+              disabled={!canExport || movementsExporting}
               className="inline-flex items-center gap-2 rounded border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 disabled:opacity-50"
             >
               <Download className="h-4 w-4" />

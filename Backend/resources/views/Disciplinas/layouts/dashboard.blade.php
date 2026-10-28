@@ -27,13 +27,16 @@
 
       <nav role="navigation" aria-label="Navegación principal">
         <a href="{{ route('welcome') }}"><i>🏠</i><span class="label">Inicio</span></a>
+        @if($user->hasPermission('disciplines.create'))
         <a href="{{ route('Disciplina.show') }}"><i>📝</i><span class="label">Aplicar Disciplina</span></a>
-          @if($userRole == 'user' || $userRole == 'lider' || $userRole == 'adminpresupuesto')
-        <a href="{{ route('Disciplinas.listUsers') }}"><i>📋</i><span class="label">Consultar </span></a>
-            @else
+        @endif
+        @if($user->hasPermission('disciplines.lookup') || $user->hasPermission('disciplines.view'))
+        <a href="{{ route('Disciplinas.listUsers') }}"><i>📋</i><span class="label">Consultar por cédula</span></a>
+        @endif
+        @if($user->hasPermission('disciplines.view'))
         <a href="{{ route('empleados.list') }}"><i>👥</i><span class="label">Empleados</span></a>
         <a href="{{ route('Disciplinas.list') }}"><i>📋</i><span class="label">Disciplinas</span></a>
-            @endif
+        @endif
       </nav>
       
     </div>

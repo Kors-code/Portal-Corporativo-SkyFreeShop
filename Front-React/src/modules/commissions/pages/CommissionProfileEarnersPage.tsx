@@ -127,7 +127,7 @@ export default function CommissionProfileEarnersPage() {
     setLoading(true);
     setError(null);
     try {
-      const [budgetRes, profileRows] = await Promise.all([api.get("/budgets"), getCommissionProfiles()]);
+      const [budgetRes, profileRows] = await Promise.all([api.get("/budget/context/budgets"), getCommissionProfiles()]);
       setBudgets(budgetRes.data || []);
       setProfiles(profileRows);
     } catch (err: any) {

@@ -48,7 +48,7 @@ class ReportController extends Controller
         }
 
         $role = strtolower((string) ($user->role ?? ''));
-        if (in_array($role, ['super_admin', 'admin', 'adminpresupuesto'], true)) {
+        if (in_array($role, ['super_admin', 'admin', 'adminseller', 'adminpresupuesto'], true)) {
             return true;
         }
 

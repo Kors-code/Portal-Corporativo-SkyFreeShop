@@ -1113,6 +1113,7 @@ private function computeAvgTrmForUser(int $budgetId, int $userId): ?float
         $specialist = DB::connection('budget')
             ->table('advisor_specialists')
             ->where('user_id', $budgetUser->id)
+            ->when($request->integer('budget_id'), fn ($query, $id) => $query->where('budget_id', $id))
             ->latest()
             ->first();
 

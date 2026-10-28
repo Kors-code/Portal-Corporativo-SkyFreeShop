@@ -1,0 +1,36 @@
+[
+  {
+    "tienda": "COLS1",
+    "archivo": "C:\\Users\\Usuario\\Documents\\Codex\\2026-05-25\\ya-maso-menos-sabes-como-manejo\\Portal Sky Fre Shop\\macronet-pruebas\\inventario53\\Informe_53_COLS1_2026-10-27.xlsx",
+    "bytes": 1164297,
+    "filas_datos": 19168,
+    "columnas": 16,
+    "tiendas": {
+      "None": 19168
+    },
+    "fechas": {
+      "27/10/2026": 19168
+    },
+    "errores_excel": {},
+    "filas_con_NaN_del_origen": 14075,
+    "filas_con_NaN_y_stock_positivo": 0,
+    "formato_original_preservado": true
+  },
+  {
+    "tienda": "COLS2",
+    "archivo": "C:\\Users\\Usuario\\Documents\\Codex\\2026-05-25\\ya-maso-menos-sabes-como-manejo\\Portal Sky Fre Shop\\macronet-pruebas\\inventario53\\Informe_53_COLS2_2026-10-27.xlsx",
+    "bytes": 1140021,
+    "filas_datos": 19168,
+    "columnas": 16,
+    "tiendas": {
+      "None": 19168
+    },
+    "fechas": {
+      "27/10/2026": 19168
+    },
+    "errores_excel": {},
+    "filas_con_NaN_del_origen": 14816,
+    "filas_con_NaN_y_stock_positivo": 0,
+    "formato_original_preservado": true
+  }
+]

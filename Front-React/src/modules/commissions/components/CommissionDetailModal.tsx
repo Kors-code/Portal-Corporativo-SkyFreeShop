@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import api from '../../../api/axios';
+import { hasPermission } from '../../../auth/auth';
 
 /* ================= TYPES ================= */
 type SaleRow = {
@@ -104,7 +105,7 @@ const [daysWorked, setDaysWorked] = useState<{
     try {
       // Llamada multi-budget: commissions/by-seller/:userId?budget_ids[]=1&budget_ids[]=2...
       const q = buildBudgetParams(budgetIds);
-      const res = await api.get(`commissions/by-seller/${userId}?${q}`);
+      const res = await api.get(`/budget/supervision/advisors/${userId}?${q}`);
       const d = res.data || {};
 
       // categories, sales, totals, budget info (el backend ya devuelve agregados para los budgets)
@@ -214,6 +215,7 @@ const [daysWorked, setDaysWorked] = useState<{
    * Si el usuario seleccionó varios budgets, debe escoger en el select cuál editar.
    */
   const saveAssignedTurns = async () => {
+    if (!hasPermission('budget.commissions.manage')) return;
     if (!selectedBudgetForEdit || !userId) return;
 
     setSavingTurns(true);
@@ -248,7 +250,7 @@ async function downloadExcel() {
     if (dateTo) params.append('date_to', dateTo);
 
     const res = await api.get(
-      `/commissions/by-seller/${userId}/export?${params.toString()}`,
+      `/budget/supervision/advisors/${userId}/export?${params.toString()}`,
       { responseType: 'blob' }
     );
 
@@ -398,7 +400,7 @@ const ticketsPorDia = useMemo(() => {
 
               <button
                 onClick={saveAssignedTurns}
-                disabled={savingTurns || !selectedBudgetForEdit}
+                disabled={savingTurns || !selectedBudgetForEdit || !hasPermission('budget.commissions.manage')}
                 className={`px-4 py-2 rounded-lg text-sm font-medium ${
                   savingTurns ? 'bg-gray-300 text-gray-600' : 'bg-indigo-600 text-white hover:bg-indigo-700'
                 }`}

@@ -270,7 +270,7 @@ export default function CommissionProfilesPage() {
     (async () => {
       setLoading(true);
       try {
-        const [budgetRes, opt] = await Promise.all([api.get("/budgets"), getCommissionProfileOptions()]);
+        const [budgetRes, opt] = await Promise.all([api.get("/budget/context/budgets"), getCommissionProfileOptions()]);
         const budgetRows = budgetRes.data || [];
         setBudgets(budgetRows);
         if (budgetRows.length) {

@@ -370,6 +370,15 @@ class CommissionLideres extends Controller
     }
 
     // ---------- Cálculo comisiones (principal) ----------
+    public function summary(Request $request)
+    {
+        $validated = $request->validate(['budget_id' => 'required|integer|exists:budget.budgets,id']);
+        // A consultation always uses saved leaders, absences and store percentages.
+        return $this->calculateCommissions(new Request([
+            'budget_id' => $validated['budget_id'], 'persist' => true,
+        ]));
+    }
+
     public function calculateCommissions(Request $request)
     {
         $payload = array_merge($request->query(), $request->all());

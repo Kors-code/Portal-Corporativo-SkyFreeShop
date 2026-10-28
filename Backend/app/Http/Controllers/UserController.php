@@ -18,6 +18,13 @@ use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
+    public function __construct()
+    {
+        // Legacy forms can assign Super Admin. Keep them out of delegated
+        // account management, which has its own restricted API role catalogue.
+        $this->middleware('ensure.role:super_admin')->only(['create', 'store', 'edit', 'update', 'destroy']);
+    }
+
     public function create()
     {
         // Obtén todas las fotos para la galería
@@ -32,12 +39,12 @@ public function store(Request $request)
         'username' => 'required|string|max:255|unique:users',
         'email'    => 'required|string|email|unique:users',
         'password' => ['required', 'string', 'confirmed', Password::min(12)->mixedCase()->numbers()->symbols()->uncompromised()],
-        'role'     => 'required|string|in:super_admin,admin,user,user_portal,user_disciplina,seller',
+        'role'     => ['required', 'string', Rule::in(array_keys(config('access.profiles', [])))],
         'imagenes' => 'nullable|string',
         'auth_correo' => 'nullable|boolean',
     ]);
 
-    User::create([
+    $user = User::create([
         'name'     => $request->name,
         'email'    => $request->email,
         'username' => $request->username,
@@ -46,6 +53,11 @@ public function store(Request $request)
         'foto'     => $request->imagenes ?? '/imagenes/perfil/sinfoto.jpg',
         'auth_correo' => $request->auth_correo ?? 0,
     ]);
+
+    $role = \App\Models\Role::firstOrCreate(['name' => $user->role]);
+    $user->role_id = $role->id;
+    $user->save();
+    app(\App\Services\RolePermissionPresetService::class)->syncUserToRolePreset($user);
 
     return redirect()->route('usuarios.create')->with('success', 'Usuario creado correctamente.');
 }
@@ -140,6 +152,7 @@ public function store(Request $request)
     public function update(Request $request, $id)
     {
         $usuario = User::find($id);
+        $previousRole = $usuario?->role;
         if (!$usuario) {
             return redirect()->route('users.index')->with('error', 'Usuario no encontrado.');
         }
@@ -156,7 +169,7 @@ public function store(Request $request)
         ],
 
             'password'       => ['nullable', 'string', Password::min(12)->mixedCase()->numbers()->symbols()->uncompromised()],
-            'role'     => 'required|string|in:super_admin,admin,user',
+            'role'     => ['required', 'string', Rule::in([...array_keys(config('access.profiles', [])), $usuario->role])],
             'auth_correo'    => 'required|in:0,1',
             'imagenes'       => 'nullable|string',  
         ]);
@@ -173,6 +186,13 @@ public function store(Request $request)
         }
     
         $usuario->save();
+
+        if ($previousRole !== $usuario->role) {
+            $role = \App\Models\Role::firstOrCreate(['name' => $usuario->role]);
+            $usuario->role_id = $role->id;
+            $usuario->save();
+            app(\App\Services\RolePermissionPresetService::class)->syncUserToRolePreset($usuario);
+        }
     
         return redirect()->route('users.index')->with('success', 'Usuario actualizado correctamente.');
     }

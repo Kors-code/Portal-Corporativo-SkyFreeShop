@@ -22,6 +22,7 @@ export function getCurrentPermissions(): string[] {
 }
 
 export function hasPermission(permission: string) {
+  if (getCurrentUser()?.role === 'super_admin') return true;
   if (import.meta.env.DEV && !document.querySelector('meta[name="laravel-permissions"]')) {
     return true;
   }
@@ -30,6 +31,7 @@ export function hasPermission(permission: string) {
 }
 
 export function hasAnyPermission(permissions?: string[]) {
+  if (getCurrentUser()?.role === 'super_admin') return true;
   if (!permissions || permissions.length === 0) return true;
   if (import.meta.env.DEV && !document.querySelector('meta[name="laravel-permissions"]')) {
     return true;

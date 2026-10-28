@@ -1,0 +1,2370 @@
+Classfile /C:/Users/Usuario/Documents/Codex/2026-05-25/ya-maso-menos-sabes-como-manejo/Portal Sky Fre Shop/macronet-pruebas/inventario53/FiltroReporteInvAuxiliarArticulo.class
+  Last modified 27 oct. 2026; size 24629 bytes
+  SHA-256 checksum 09c19b02525772fa332ab8c23fd060cd3b5ef92cbcda39ff04ada50dc5fab096
+  Compiled from "FiltroReporteInvAuxiliarArticulo.java"
+public class com.macnt.v2.inv.reportes.FiltroReporteInvAuxiliarArticulo extends javax.swing.JPanel implements com.macnt.v2.rep.filtros.FiltroReporte,com.macnt.gen.tareas.FiltroReporteTareasProgramadas
+  minor version: 0
+  major version: 61
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #11                         // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo
+  super_class: #2                         // javax/swing/JPanel
+  interfaces: 2, fields: 34, methods: 23, attributes: 5
+Constant pool:
+     #1 = Methodref          #2.#3        // javax/swing/JPanel."<init>":()V
+     #2 = Class              #4           // javax/swing/JPanel
+     #3 = NameAndType        #5:#6        // "<init>":()V
+     #4 = Utf8               javax/swing/JPanel
+     #5 = Utf8               <init>
+     #6 = Utf8               ()V
+     #7 = Class              #8           // java/util/ArrayList
+     #8 = Utf8               java/util/ArrayList
+     #9 = Methodref          #7.#3        // java/util/ArrayList."<init>":()V
+    #10 = Fieldref           #11.#12      // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.almacenesIdParaUsuario:Ljava/util/List;
+    #11 = Class              #13          // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo
+    #12 = NameAndType        #14:#15      // almacenesIdParaUsuario:Ljava/util/List;
+    #13 = Utf8               com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo
+    #14 = Utf8               almacenesIdParaUsuario
+    #15 = Utf8               Ljava/util/List;
+    #16 = Class              #17          // com/macnt/rest/ConsumidorRestful
+    #17 = Utf8               com/macnt/rest/ConsumidorRestful
+    #18 = Class              #19          // com/macnt/inv/dto/InvClasificacionDTO
+    #19 = Utf8               com/macnt/inv/dto/InvClasificacionDTO
+    #20 = Methodref          #16.#21      // com/macnt/rest/ConsumidorRestful."<init>":(Ljava/lang/Class;)V
+    #21 = NameAndType        #5:#22       // "<init>":(Ljava/lang/Class;)V
+    #22 = Utf8               (Ljava/lang/Class;)V
+    #23 = Fieldref           #11.#24      // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.consumidorClasificaciones:Lcom/macnt/rest/ConsumidorRestful;
+    #24 = NameAndType        #25:#26      // consumidorClasificaciones:Lcom/macnt/rest/ConsumidorRestful;
+    #25 = Utf8               consumidorClasificaciones
+    #26 = Utf8               Lcom/macnt/rest/ConsumidorRestful;
+    #27 = Class              #28          // com/macnt/inv/dto/InvParametroClasificacionDTO
+    #28 = Utf8               com/macnt/inv/dto/InvParametroClasificacionDTO
+    #29 = Fieldref           #11.#30      // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.consumidorParamsClasif:Lcom/macnt/rest/ConsumidorRestful;
+    #30 = NameAndType        #31:#26      // consumidorParamsClasif:Lcom/macnt/rest/ConsumidorRestful;
+    #31 = Utf8               consumidorParamsClasif
+    #32 = Methodref          #11.#33      // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.initComponents:()V
+    #33 = NameAndType        #34:#6       // initComponents:()V
+    #34 = Utf8               initComponents
+    #35 = Methodref          #36.#37      // com/macnt/v2/app/Idioma.traducir:(Ljava/awt/Container;)V
+    #36 = Class              #38          // com/macnt/v2/app/Idioma
+    #37 = NameAndType        #39:#40      // traducir:(Ljava/awt/Container;)V
+    #38 = Utf8               com/macnt/v2/app/Idioma
+    #39 = Utf8               traducir
+    #40 = Utf8               (Ljava/awt/Container;)V
+    #41 = Fieldref           #11.#42      // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+    #42 = NameAndType        #43:#44      // cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+    #43 = Utf8               cmbFiltroMovimientos
+    #44 = Utf8               Lcom/macnt/v2/personalizados/PJComboBox;
+    #45 = Class              #46          // javax/swing/DefaultComboBoxModel
+    #46 = Utf8               javax/swing/DefaultComboBoxModel
+    #47 = Methodref          #48.#49      // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento.values:()[Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;
+    #48 = Class              #50          // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento
+    #49 = NameAndType        #51:#52      // values:()[Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;
+    #50 = Utf8               com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento
+    #51 = Utf8               values
+    #52 = Utf8               ()[Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;
+    #53 = Methodref          #45.#54      // javax/swing/DefaultComboBoxModel."<init>":([Ljava/lang/Object;)V
+    #54 = NameAndType        #5:#55       // "<init>":([Ljava/lang/Object;)V
+    #55 = Utf8               ([Ljava/lang/Object;)V
+    #56 = Methodref          #57.#58      // com/macnt/v2/personalizados/PJComboBox.setModel:(Ljavax/swing/ComboBoxModel;)V
+    #57 = Class              #59          // com/macnt/v2/personalizados/PJComboBox
+    #58 = NameAndType        #60:#61      // setModel:(Ljavax/swing/ComboBoxModel;)V
+    #59 = Utf8               com/macnt/v2/personalizados/PJComboBox
+    #60 = Utf8               setModel
+    #61 = Utf8               (Ljavax/swing/ComboBoxModel;)V
+    #62 = Class              #63          // com/macropro/swing/StringListCellRenderer
+    #63 = Utf8               com/macropro/swing/StringListCellRenderer
+    #64 = InvokeDynamic      #0:#65       // #0:apply:()Ljava/util/function/Function;
+    #65 = NameAndType        #66:#67      // apply:()Ljava/util/function/Function;
+    #66 = Utf8               apply
+    #67 = Utf8               ()Ljava/util/function/Function;
+    #68 = Methodref          #62.#69      // com/macropro/swing/StringListCellRenderer."<init>":(Ljava/util/function/Function;)V
+    #69 = NameAndType        #5:#70       // "<init>":(Ljava/util/function/Function;)V
+    #70 = Utf8               (Ljava/util/function/Function;)V
+    #71 = Methodref          #57.#72      // com/macnt/v2/personalizados/PJComboBox.setRenderer:(Ljavax/swing/ListCellRenderer;)V
+    #72 = NameAndType        #73:#74      // setRenderer:(Ljavax/swing/ListCellRenderer;)V
+    #73 = Utf8               setRenderer
+    #74 = Utf8               (Ljavax/swing/ListCellRenderer;)V
+    #75 = Methodref          #57.#76      // com/macnt/v2/personalizados/PJComboBox.setSelectedIndex:(I)V
+    #76 = NameAndType        #77:#78      // setSelectedIndex:(I)V
+    #77 = Utf8               setSelectedIndex
+    #78 = Utf8               (I)V
+    #79 = Fieldref           #11.#80      // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jbDelArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    #80 = NameAndType        #81:#82      // jbDelArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    #81 = Utf8               jbDelArticulo
+    #82 = Utf8               Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+    #83 = InvokeDynamic      #1:#84       // #1:onCambio:(Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;)Lcom/macnt/busqueda/BuscadorCambioListener;
+    #84 = NameAndType        #85:#86      // onCambio:(Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;)Lcom/macnt/busqueda/BuscadorCambioListener;
+    #85 = Utf8               onCambio
+    #86 = Utf8               (Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;)Lcom/macnt/busqueda/BuscadorCambioListener;
+    #87 = Methodref          #88.#89      // com/macnt/v2/inv/busqueda/JBuscadorArticulos.addCambioListener:(Lcom/macnt/busqueda/BuscadorCambioListener;)V
+    #88 = Class              #90          // com/macnt/v2/inv/busqueda/JBuscadorArticulos
+    #89 = NameAndType        #91:#92      // addCambioListener:(Lcom/macnt/busqueda/BuscadorCambioListener;)V
+    #90 = Utf8               com/macnt/v2/inv/busqueda/JBuscadorArticulos
+    #91 = Utf8               addCambioListener
+    #92 = Utf8               (Lcom/macnt/busqueda/BuscadorCambioListener;)V
+    #93 = Fieldref           #11.#94      // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jfpcArticulos:Lcom/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo;
+    #94 = NameAndType        #95:#96      // jfpcArticulos:Lcom/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo;
+    #95 = Utf8               jfpcArticulos
+    #96 = Utf8               Lcom/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo;
+    #97 = Class              #98          // java/awt/Component
+    #98 = Utf8               java/awt/Component
+    #99 = Fieldref           #11.#100     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jbAlArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+   #100 = NameAndType        #101:#82     // jbAlArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+   #101 = Utf8               jbAlArticulo
+   #102 = Methodref          #103.#104    // com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo.setComponentesInhabilitar:([Ljava/awt/Component;)V
+   #103 = Class              #105         // com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo
+   #104 = NameAndType        #106:#107    // setComponentesInhabilitar:([Ljava/awt/Component;)V
+   #105 = Utf8               com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo
+   #106 = Utf8               setComponentesInhabilitar
+   #107 = Utf8               ([Ljava/awt/Component;)V
+   #108 = Methodref          #16.#109     // com/macnt/rest/ConsumidorRestful.getAll:()[Ljava/lang/Object;
+   #109 = NameAndType        #110:#111    // getAll:()[Ljava/lang/Object;
+   #110 = Utf8               getAll
+   #111 = Utf8               ()[Ljava/lang/Object;
+   #112 = Class              #113         // "[Lcom/macnt/inv/dto/InvParametroClasificacionDTO;"
+   #113 = Utf8               [Lcom/macnt/inv/dto/InvParametroClasificacionDTO;
+   #114 = Fieldref           #11.#115     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jbmClasificaciones:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion;
+   #115 = NameAndType        #116:#117    // jbmClasificaciones:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion;
+   #116 = Utf8               jbmClasificaciones
+   #117 = Utf8               Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion;
+   #118 = Methodref          #119.#120    // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion.setConfiguracion:([Lcom/macnt/inv/dto/InvParametroClasificacionDTO;)V
+   #119 = Class              #121         // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion
+   #120 = NameAndType        #122:#123    // setConfiguracion:([Lcom/macnt/inv/dto/InvParametroClasificacionDTO;)V
+   #121 = Utf8               com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion
+   #122 = Utf8               setConfiguracion
+   #123 = Utf8               ([Lcom/macnt/inv/dto/InvParametroClasificacionDTO;)V
+   #124 = Fieldref           #11.#125     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jfpbClasificaciones:Lcom/macnt/filtro/bloques/JFiltroPorBloques;
+   #125 = NameAndType        #126:#127    // jfpbClasificaciones:Lcom/macnt/filtro/bloques/JFiltroPorBloques;
+   #126 = Utf8               jfpbClasificaciones
+   #127 = Utf8               Lcom/macnt/filtro/bloques/JFiltroPorBloques;
+   #128 = Class              #129         // com/macnt/v2/inv/reportes/FiltroPorBloquesClasificacionModel
+   #129 = Utf8               com/macnt/v2/inv/reportes/FiltroPorBloquesClasificacionModel
+   #130 = Methodref          #128.#3      // com/macnt/v2/inv/reportes/FiltroPorBloquesClasificacionModel."<init>":()V
+   #131 = Methodref          #132.#133    // com/macnt/filtro/bloques/JFiltroPorBloques.setModel:(Lcom/macnt/filtro/bloques/JFiltroPorBloques$Model;)V
+   #132 = Class              #134         // com/macnt/filtro/bloques/JFiltroPorBloques
+   #133 = NameAndType        #60:#135     // setModel:(Lcom/macnt/filtro/bloques/JFiltroPorBloques$Model;)V
+   #134 = Utf8               com/macnt/filtro/bloques/JFiltroPorBloques
+   #135 = Utf8               (Lcom/macnt/filtro/bloques/JFiltroPorBloques$Model;)V
+   #136 = Methodref          #11.#137     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.restringirAlmacenesPorUsuario:()V
+   #137 = NameAndType        #138:#6      // restringirAlmacenesPorUsuario:()V
+   #138 = Utf8               restringirAlmacenesPorUsuario
+   #139 = Methodref          #11.#140     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.limpiar:()V
+   #140 = NameAndType        #141:#6      // limpiar:()V
+   #141 = Utf8               limpiar
+   #142 = Fieldref           #11.#143     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.pnlAdicionalesArticulos:Lcom/macnt/gen/adicionales/TablaAdicionalesArticulos;
+   #143 = NameAndType        #144:#145    // pnlAdicionalesArticulos:Lcom/macnt/gen/adicionales/TablaAdicionalesArticulos;
+   #144 = Utf8               pnlAdicionalesArticulos
+   #145 = Utf8               Lcom/macnt/gen/adicionales/TablaAdicionalesArticulos;
+   #146 = Methodref          #147.#148    // com/macnt/gen/adicionales/TablaAdicionalesArticulos.inicializar:()V
+   #147 = Class              #149         // com/macnt/gen/adicionales/TablaAdicionalesArticulos
+   #148 = NameAndType        #150:#6      // inicializar:()V
+   #149 = Utf8               com/macnt/gen/adicionales/TablaAdicionalesArticulos
+   #150 = Utf8               inicializar
+   #151 = Fieldref           #11.#152     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.pnlAdicionalesClasificacion:Lcom/macnt/gen/adicionales/TablaAdicionalesClasificacion;
+   #152 = NameAndType        #153:#154    // pnlAdicionalesClasificacion:Lcom/macnt/gen/adicionales/TablaAdicionalesClasificacion;
+   #153 = Utf8               pnlAdicionalesClasificacion
+   #154 = Utf8               Lcom/macnt/gen/adicionales/TablaAdicionalesClasificacion;
+   #155 = Methodref          #156.#148    // com/macnt/gen/adicionales/TablaAdicionalesClasificacion.inicializar:()V
+   #156 = Class              #157         // com/macnt/gen/adicionales/TablaAdicionalesClasificacion
+   #157 = Utf8               com/macnt/gen/adicionales/TablaAdicionalesClasificacion
+   #158 = Fieldref           #11.#159     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.pnlAdicionalesAlmacen:Lcom/macnt/gen/adicionales/TablaAdicionalesAlmacen;
+   #159 = NameAndType        #160:#161    // pnlAdicionalesAlmacen:Lcom/macnt/gen/adicionales/TablaAdicionalesAlmacen;
+   #160 = Utf8               pnlAdicionalesAlmacen
+   #161 = Utf8               Lcom/macnt/gen/adicionales/TablaAdicionalesAlmacen;
+   #162 = Methodref          #163.#148    // com/macnt/gen/adicionales/TablaAdicionalesAlmacen.inicializar:()V
+   #163 = Class              #164         // com/macnt/gen/adicionales/TablaAdicionalesAlmacen
+   #164 = Utf8               com/macnt/gen/adicionales/TablaAdicionalesAlmacen
+   #165 = Class              #166         // com/macnt/exception/MacronnectServerException
+   #166 = Utf8               com/macnt/exception/MacronnectServerException
+   #167 = Class              #168         // java/lang/RuntimeException
+   #168 = Utf8               java/lang/RuntimeException
+   #169 = Methodref          #165.#170    // com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+   #170 = NameAndType        #171:#172    // getMessage:()Ljava/lang/String;
+   #171 = Utf8               getMessage
+   #172 = Utf8               ()Ljava/lang/String;
+   #173 = Methodref          #167.#174    // java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #174 = NameAndType        #5:#175      // "<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #175 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;)V
+   #176 = Fieldref           #11.#177     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.restriccionAlmacenesService:Lcom/macnt/inv/RestriccionAlmacenesService;
+   #177 = NameAndType        #178:#179    // restriccionAlmacenesService:Lcom/macnt/inv/RestriccionAlmacenesService;
+   #178 = Utf8               restriccionAlmacenesService
+   #179 = Utf8               Lcom/macnt/inv/RestriccionAlmacenesService;
+   #180 = Fieldref           #181.#182    // com/macnt/gen/enums/RestringirConsultaReporte.REPORTE:Lcom/macnt/gen/enums/RestringirConsultaReporte;
+   #181 = Class              #183         // com/macnt/gen/enums/RestringirConsultaReporte
+   #182 = NameAndType        #184:#185    // REPORTE:Lcom/macnt/gen/enums/RestringirConsultaReporte;
+   #183 = Utf8               com/macnt/gen/enums/RestringirConsultaReporte
+   #184 = Utf8               REPORTE
+   #185 = Utf8               Lcom/macnt/gen/enums/RestringirConsultaReporte;
+   #186 = Methodref          #187.#188    // com/macnt/inv/RestriccionAlmacenesService.isRestriccionActiva:(Lcom/macnt/gen/enums/RestringirConsultaReporte;)Z
+   #187 = Class              #189         // com/macnt/inv/RestriccionAlmacenesService
+   #188 = NameAndType        #190:#191    // isRestriccionActiva:(Lcom/macnt/gen/enums/RestringirConsultaReporte;)Z
+   #189 = Utf8               com/macnt/inv/RestriccionAlmacenesService
+   #190 = Utf8               isRestriccionActiva
+   #191 = Utf8               (Lcom/macnt/gen/enums/RestringirConsultaReporte;)Z
+   #192 = Fieldref           #11.#193     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jbAlmacenes:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes;
+   #193 = NameAndType        #194:#195    // jbAlmacenes:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes;
+   #194 = Utf8               jbAlmacenes
+   #195 = Utf8               Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes;
+   #196 = Methodref          #197.#198    // com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes.getFiltros:()Lcom/macnt/busqueda/Filtros;
+   #197 = Class              #199         // com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes
+   #198 = NameAndType        #200:#201    // getFiltros:()Lcom/macnt/busqueda/Filtros;
+   #199 = Utf8               com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes
+   #200 = Utf8               getFiltros
+   #201 = Utf8               ()Lcom/macnt/busqueda/Filtros;
+   #202 = String             #203         // id
+   #203 = Utf8               id
+   #204 = Fieldref           #205.#206    // com/macnt/busqueda/avanzada/enums/FiltroBusqueda.IN:Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;
+   #205 = Class              #207         // com/macnt/busqueda/avanzada/enums/FiltroBusqueda
+   #206 = NameAndType        #208:#209    // IN:Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;
+   #207 = Utf8               com/macnt/busqueda/avanzada/enums/FiltroBusqueda
+   #208 = Utf8               IN
+   #209 = Utf8               Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;
+   #210 = Methodref          #211.#212    // com/macnt/busqueda/Filtros.remove:(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;)V
+   #211 = Class              #213         // com/macnt/busqueda/Filtros
+   #212 = NameAndType        #214:#215    // remove:(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;)V
+   #213 = Utf8               com/macnt/busqueda/Filtros
+   #214 = Utf8               remove
+   #215 = Utf8               (Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;)V
+   #216 = Fieldref           #217.#218    // com/macnt/app/ContextoAplicacion.usuarioActual:Lcom/macnt/app/dto/UsuarioDTO;
+   #217 = Class              #219         // com/macnt/app/ContextoAplicacion
+   #218 = NameAndType        #220:#221    // usuarioActual:Lcom/macnt/app/dto/UsuarioDTO;
+   #219 = Utf8               com/macnt/app/ContextoAplicacion
+   #220 = Utf8               usuarioActual
+   #221 = Utf8               Lcom/macnt/app/dto/UsuarioDTO;
+   #222 = Fieldref           #223.#224    // com/macnt/app/dto/UsuarioDTO.id:Ljava/lang/Long;
+   #223 = Class              #225         // com/macnt/app/dto/UsuarioDTO
+   #224 = NameAndType        #203:#226    // id:Ljava/lang/Long;
+   #225 = Utf8               com/macnt/app/dto/UsuarioDTO
+   #226 = Utf8               Ljava/lang/Long;
+   #227 = Methodref          #187.#228    // com/macnt/inv/RestriccionAlmacenesService.getIdsAlmacenesDisponiblesReportesConsultas:(Ljava/lang/Long;)[Ljava/lang/Long;
+   #228 = NameAndType        #229:#230    // getIdsAlmacenesDisponiblesReportesConsultas:(Ljava/lang/Long;)[Ljava/lang/Long;
+   #229 = Utf8               getIdsAlmacenesDisponiblesReportesConsultas
+   #230 = Utf8               (Ljava/lang/Long;)[Ljava/lang/Long;
+   #231 = Methodref          #232.#233    // java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+   #232 = Class              #234         // java/util/Arrays
+   #233 = NameAndType        #235:#236    // asList:([Ljava/lang/Object;)Ljava/util/List;
+   #234 = Utf8               java/util/Arrays
+   #235 = Utf8               asList
+   #236 = Utf8               ([Ljava/lang/Object;)Ljava/util/List;
+   #237 = InterfaceMethodref #238.#239    // java/util/List.isEmpty:()Z
+   #238 = Class              #240         // java/util/List
+   #239 = NameAndType        #241:#242    // isEmpty:()Z
+   #240 = Utf8               java/util/List
+   #241 = Utf8               isEmpty
+   #242 = Utf8               ()Z
+   #243 = Methodref          #211.#244    // com/macnt/busqueda/Filtros.put:(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;Ljava/lang/Object;)V
+   #244 = NameAndType        #245:#246    // put:(Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;Ljava/lang/Object;)V
+   #245 = Utf8               put
+   #246 = Utf8               (Ljava/lang/String;Lcom/macnt/busqueda/avanzada/enums/FiltroBusqueda;Ljava/lang/Object;)V
+   #247 = Methodref          #88.#248     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.getValorSeleccionado:()Ljava/util/Optional;
+   #248 = NameAndType        #249:#250    // getValorSeleccionado:()Ljava/util/Optional;
+   #249 = Utf8               getValorSeleccionado
+   #250 = Utf8               ()Ljava/util/Optional;
+   #251 = Methodref          #252.#253    // java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+   #252 = Class              #254         // java/util/Optional
+   #253 = NameAndType        #255:#256    // orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+   #254 = Utf8               java/util/Optional
+   #255 = Utf8               orElse
+   #256 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+   #257 = Class              #258         // com/macnt/inv/dto/InvArticuloDTO
+   #258 = Utf8               com/macnt/inv/dto/InvArticuloDTO
+   #259 = Methodref          #88.#260     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.setValorSeleccionado:(Lcom/macnt/inv/dto/InvArticuloDTO;)V
+   #260 = NameAndType        #261:#262    // setValorSeleccionado:(Lcom/macnt/inv/dto/InvArticuloDTO;)V
+   #261 = Utf8               setValorSeleccionado
+   #262 = Utf8               (Lcom/macnt/inv/dto/InvArticuloDTO;)V
+   #263 = Fieldref           #11.#264     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.pnlMain:Ljavax/swing/JPanel;
+   #264 = NameAndType        #265:#266    // pnlMain:Ljavax/swing/JPanel;
+   #265 = Utf8               pnlMain
+   #266 = Utf8               Ljavax/swing/JPanel;
+   #267 = Class              #268         // javax/swing/JLabel
+   #268 = Utf8               javax/swing/JLabel
+   #269 = Methodref          #267.#3      // javax/swing/JLabel."<init>":()V
+   #270 = Fieldref           #11.#271     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lblFechaInicial:Ljavax/swing/JLabel;
+   #271 = NameAndType        #272:#273    // lblFechaInicial:Ljavax/swing/JLabel;
+   #272 = Utf8               lblFechaInicial
+   #273 = Utf8               Ljavax/swing/JLabel;
+   #274 = Class              #275         // com/macnt/v2/personalizados/PJXDatePicker
+   #275 = Utf8               com/macnt/v2/personalizados/PJXDatePicker
+   #276 = Methodref          #274.#3      // com/macnt/v2/personalizados/PJXDatePicker."<init>":()V
+   #277 = Fieldref           #11.#278     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.dpkFechaInicio:Lcom/macnt/v2/personalizados/PJXDatePicker;
+   #278 = NameAndType        #279:#280    // dpkFechaInicio:Lcom/macnt/v2/personalizados/PJXDatePicker;
+   #279 = Utf8               dpkFechaInicio
+   #280 = Utf8               Lcom/macnt/v2/personalizados/PJXDatePicker;
+   #281 = Fieldref           #11.#282     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lblFechaFinal:Ljavax/swing/JLabel;
+   #282 = NameAndType        #283:#273    // lblFechaFinal:Ljavax/swing/JLabel;
+   #283 = Utf8               lblFechaFinal
+   #284 = Fieldref           #11.#285     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.dpkFechaFin:Lcom/macnt/v2/personalizados/PJXDatePicker;
+   #285 = NameAndType        #286:#280    // dpkFechaFin:Lcom/macnt/v2/personalizados/PJXDatePicker;
+   #286 = Utf8               dpkFechaFin
+   #287 = Fieldref           #11.#288     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jLabel6:Ljavax/swing/JLabel;
+   #288 = NameAndType        #289:#273    // jLabel6:Ljavax/swing/JLabel;
+   #289 = Utf8               jLabel6
+   #290 = Fieldref           #11.#291     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jLabel10:Ljavax/swing/JLabel;
+   #291 = NameAndType        #292:#273    // jLabel10:Ljavax/swing/JLabel;
+   #292 = Utf8               jLabel10
+   #293 = Fieldref           #11.#294     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jLabel11:Ljavax/swing/JLabel;
+   #294 = NameAndType        #295:#273    // jLabel11:Ljavax/swing/JLabel;
+   #295 = Utf8               jLabel11
+   #296 = Fieldref           #11.#297     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jLabel12:Ljavax/swing/JLabel;
+   #297 = NameAndType        #298:#273    // jLabel12:Ljavax/swing/JLabel;
+   #298 = Utf8               jLabel12
+   #299 = Methodref          #119.#3      // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion."<init>":()V
+   #300 = Fieldref           #11.#301     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jPanel2:Ljavax/swing/JPanel;
+   #301 = NameAndType        #302:#266    // jPanel2:Ljavax/swing/JPanel;
+   #302 = Utf8               jPanel2
+   #303 = Class              #304         // com/macnt/v2/personalizados/PJLabel
+   #304 = Utf8               com/macnt/v2/personalizados/PJLabel
+   #305 = Methodref          #303.#3      // com/macnt/v2/personalizados/PJLabel."<init>":()V
+   #306 = Fieldref           #11.#307     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lblMovimientos:Lcom/macnt/v2/personalizados/PJLabel;
+   #307 = NameAndType        #308:#309    // lblMovimientos:Lcom/macnt/v2/personalizados/PJLabel;
+   #308 = Utf8               lblMovimientos
+   #309 = Utf8               Lcom/macnt/v2/personalizados/PJLabel;
+   #310 = Methodref          #57.#3       // com/macnt/v2/personalizados/PJComboBox."<init>":()V
+   #311 = Methodref          #88.#3       // com/macnt/v2/inv/busqueda/JBuscadorArticulos."<init>":()V
+   #312 = Methodref          #197.#3      // com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes."<init>":()V
+   #313 = Fieldref           #11.#314     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jLabel1:Ljavax/swing/JLabel;
+   #314 = NameAndType        #315:#273    // jLabel1:Ljavax/swing/JLabel;
+   #315 = Utf8               jLabel1
+   #316 = Class              #317         // javax/swing/JTextField
+   #317 = Utf8               javax/swing/JTextField
+   #318 = Methodref          #316.#3      // javax/swing/JTextField."<init>":()V
+   #319 = Fieldref           #11.#320     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.txtDescripcionCorta:Ljavax/swing/JTextField;
+   #320 = NameAndType        #321:#322    // txtDescripcionCorta:Ljavax/swing/JTextField;
+   #321 = Utf8               txtDescripcionCorta
+   #322 = Utf8               Ljavax/swing/JTextField;
+   #323 = Methodref          #132.#3      // com/macnt/filtro/bloques/JFiltroPorBloques."<init>":()V
+   #324 = Fieldref           #11.#325     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jLabel4:Ljavax/swing/JLabel;
+   #325 = NameAndType        #326:#273    // jLabel4:Ljavax/swing/JLabel;
+   #326 = Utf8               jLabel4
+   #327 = Methodref          #103.#3      // com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo."<init>":()V
+   #328 = Fieldref           #11.#329     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lblMarca:Ljavax/swing/JLabel;
+   #329 = NameAndType        #330:#273    // lblMarca:Ljavax/swing/JLabel;
+   #330 = Utf8               lblMarca
+   #331 = Class              #332         // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca
+   #332 = Utf8               com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca
+   #333 = Methodref          #331.#3      // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca."<init>":()V
+   #334 = Fieldref           #11.#335     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jbmMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca;
+   #335 = NameAndType        #336:#337    // jbmMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca;
+   #336 = Utf8               jbmMarca
+   #337 = Utf8               Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca;
+   #338 = Fieldref           #11.#339     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lblProveedor:Ljavax/swing/JLabel;
+   #339 = NameAndType        #340:#273    // lblProveedor:Ljavax/swing/JLabel;
+   #340 = Utf8               lblProveedor
+   #341 = Class              #342         // com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor
+   #342 = Utf8               com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor
+   #343 = Methodref          #341.#3      // com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor."<init>":()V
+   #344 = Fieldref           #11.#345     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jbmProveedores:Lcom/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor;
+   #345 = NameAndType        #346:#347    // jbmProveedores:Lcom/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor;
+   #346 = Utf8               jbmProveedores
+   #347 = Utf8               Lcom/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor;
+   #348 = Fieldref           #11.#349     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.jPanel1:Ljavax/swing/JPanel;
+   #349 = NameAndType        #350:#266    // jPanel1:Ljavax/swing/JPanel;
+   #350 = Utf8               jPanel1
+   #351 = Methodref          #147.#3      // com/macnt/gen/adicionales/TablaAdicionalesArticulos."<init>":()V
+   #352 = Methodref          #156.#3      // com/macnt/gen/adicionales/TablaAdicionalesClasificacion."<init>":()V
+   #353 = Methodref          #163.#3      // com/macnt/gen/adicionales/TablaAdicionalesAlmacen."<init>":()V
+   #354 = Methodref          #11.#355     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.setOpaque:(Z)V
+   #355 = NameAndType        #356:#357    // setOpaque:(Z)V
+   #356 = Utf8               setOpaque
+   #357 = Utf8               (Z)V
+   #358 = Class              #359         // java/awt/BorderLayout
+   #359 = Utf8               java/awt/BorderLayout
+   #360 = Methodref          #358.#3      // java/awt/BorderLayout."<init>":()V
+   #361 = Methodref          #11.#362     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.setLayout:(Ljava/awt/LayoutManager;)V
+   #362 = NameAndType        #363:#364    // setLayout:(Ljava/awt/LayoutManager;)V
+   #363 = Utf8               setLayout
+   #364 = Utf8               (Ljava/awt/LayoutManager;)V
+   #365 = Methodref          #366.#367    // javax/swing/BorderFactory.createEmptyBorder:(IIII)Ljavax/swing/border/Border;
+   #366 = Class              #368         // javax/swing/BorderFactory
+   #367 = NameAndType        #369:#370    // createEmptyBorder:(IIII)Ljavax/swing/border/Border;
+   #368 = Utf8               javax/swing/BorderFactory
+   #369 = Utf8               createEmptyBorder
+   #370 = Utf8               (IIII)Ljavax/swing/border/Border;
+   #371 = Methodref          #2.#372      // javax/swing/JPanel.setBorder:(Ljavax/swing/border/Border;)V
+   #372 = NameAndType        #373:#374    // setBorder:(Ljavax/swing/border/Border;)V
+   #373 = Utf8               setBorder
+   #374 = Utf8               (Ljavax/swing/border/Border;)V
+   #375 = Methodref          #2.#355      // javax/swing/JPanel.setOpaque:(Z)V
+   #376 = Class              #377         // java/awt/GridBagLayout
+   #377 = Utf8               java/awt/GridBagLayout
+   #378 = Methodref          #376.#3      // java/awt/GridBagLayout."<init>":()V
+   #379 = Fieldref           #376.#380    // java/awt/GridBagLayout.columnWidths:[I
+   #380 = NameAndType        #381:#382    // columnWidths:[I
+   #381 = Utf8               columnWidths
+   #382 = Utf8               [I
+   #383 = Fieldref           #376.#384    // java/awt/GridBagLayout.rowHeights:[I
+   #384 = NameAndType        #385:#382    // rowHeights:[I
+   #385 = Utf8               rowHeights
+   #386 = Methodref          #2.#362      // javax/swing/JPanel.setLayout:(Ljava/awt/LayoutManager;)V
+   #387 = String             #388         // De la fecha
+   #388 = Utf8               De la fecha
+   #389 = Methodref          #267.#390    // javax/swing/JLabel.setText:(Ljava/lang/String;)V
+   #390 = NameAndType        #391:#392    // setText:(Ljava/lang/String;)V
+   #391 = Utf8               setText
+   #392 = Utf8               (Ljava/lang/String;)V
+   #393 = String             #394         //
+   #394 = Utf8
+   #395 = Methodref          #267.#396    // javax/swing/JLabel.setName:(Ljava/lang/String;)V
+   #396 = NameAndType        #397:#392    // setName:(Ljava/lang/String;)V
+   #397 = Utf8               setName
+   #398 = Class              #399         // java/awt/GridBagConstraints
+   #399 = Utf8               java/awt/GridBagConstraints
+   #400 = Methodref          #398.#3      // java/awt/GridBagConstraints."<init>":()V
+   #401 = Fieldref           #398.#402    // java/awt/GridBagConstraints.gridx:I
+   #402 = NameAndType        #403:#404    // gridx:I
+   #403 = Utf8               gridx
+   #404 = Utf8               I
+   #405 = Fieldref           #398.#406    // java/awt/GridBagConstraints.gridy:I
+   #406 = NameAndType        #407:#404    // gridy:I
+   #407 = Utf8               gridy
+   #408 = Fieldref           #398.#409    // java/awt/GridBagConstraints.anchor:I
+   #409 = NameAndType        #410:#404    // anchor:I
+   #410 = Utf8               anchor
+   #411 = Methodref          #2.#412      // javax/swing/JPanel.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+   #412 = NameAndType        #413:#414    // add:(Ljava/awt/Component;Ljava/lang/Object;)V
+   #413 = Utf8               add
+   #414 = Utf8               (Ljava/awt/Component;Ljava/lang/Object;)V
+   #415 = String             #416         // FiltroReporteDocumentosDeLaFecha
+   #416 = Utf8               FiltroReporteDocumentosDeLaFecha
+   #417 = Methodref          #274.#396    // com/macnt/v2/personalizados/PJXDatePicker.setName:(Ljava/lang/String;)V
+   #418 = String             #419         // A la fecha
+   #419 = Utf8               A la fecha
+   #420 = String             #421         // FiltroReporteDocumentosALaFecha
+   #421 = Utf8               FiltroReporteDocumentosALaFecha
+   #422 = String             #423         // Almac�n
+   #423 = Utf8               Almac�n
+   #424 = String             #425         // FiltrosConsultaInventariosJcbAlmacen
+   #425 = Utf8               FiltrosConsultaInventariosJcbAlmacen
+   #426 = Class              #427         // java/awt/Insets
+   #427 = Utf8               java/awt/Insets
+   #428 = Methodref          #426.#429    // java/awt/Insets."<init>":(IIII)V
+   #429 = NameAndType        #5:#430      // "<init>":(IIII)V
+   #430 = Utf8               (IIII)V
+   #431 = Fieldref           #398.#432    // java/awt/GridBagConstraints.insets:Ljava/awt/Insets;
+   #432 = NameAndType        #433:#434    // insets:Ljava/awt/Insets;
+   #433 = Utf8               insets
+   #434 = Utf8               Ljava/awt/Insets;
+   #435 = String             #436         // Del art�culo
+   #436 = Utf8               Del art�culo
+   #437 = String             #438         // FiltroReporteInvArticulosDelArticulo
+   #438 = Utf8               FiltroReporteInvArticulosDelArticulo
+   #439 = String             #440         // Al art�culo
+   #440 = Utf8               Al art�culo
+   #441 = String             #442         // FiltroReporteInvArticulosAlArticulo
+   #442 = Utf8               FiltroReporteInvArticulosAlArticulo
+   #443 = String             #444         // Clasificaciones
+   #444 = Utf8               Clasificaciones
+   #445 = String             #446         // FiltrosConsultaInventariosJcbInvClasificacion
+   #446 = Utf8               FiltrosConsultaInventariosJcbInvClasificacion
+   #447 = Fieldref           #398.#448    // java/awt/GridBagConstraints.gridheight:I
+   #448 = NameAndType        #449:#404    // gridheight:I
+   #449 = Utf8               gridheight
+   #450 = Fieldref           #398.#451    // java/awt/GridBagConstraints.weightx:D
+   #451 = NameAndType        #452:#453    // weightx:D
+   #452 = Utf8               weightx
+   #453 = Utf8               D
+   #454 = String             #455         // Movimientos
+   #455 = Utf8               Movimientos
+   #456 = Methodref          #303.#390    // com/macnt/v2/personalizados/PJLabel.setText:(Ljava/lang/String;)V
+   #457 = String             #458         // FiltroReporteInvAuxiliaresMovimientos
+   #458 = Utf8               FiltroReporteInvAuxiliaresMovimientos
+   #459 = Methodref          #303.#396    // com/macnt/v2/personalizados/PJLabel.setName:(Ljava/lang/String;)V
+   #460 = Methodref          #88.#461     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.setColumnasTextoClave:(I)V
+   #461 = NameAndType        #462:#78     // setColumnasTextoClave:(I)V
+   #462 = Utf8               setColumnasTextoClave
+   #463 = Methodref          #88.#464     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.setColumnasTextoDescripcion:(I)V
+   #464 = NameAndType        #465:#78     // setColumnasTextoDescripcion:(I)V
+   #465 = Utf8               setColumnasTextoDescripcion
+   #466 = Class              #467         // java/awt/Cursor
+   #467 = Utf8               java/awt/Cursor
+   #468 = Methodref          #466.#469    // java/awt/Cursor."<init>":(I)V
+   #469 = NameAndType        #5:#78       // "<init>":(I)V
+   #470 = Methodref          #88.#471     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.setCursor:(Ljava/awt/Cursor;)V
+   #471 = NameAndType        #472:#473    // setCursor:(Ljava/awt/Cursor;)V
+   #472 = Utf8               setCursor
+   #473 = Utf8               (Ljava/awt/Cursor;)V
+   #474 = Class              #475         // java/awt/Dimension
+   #475 = Utf8               java/awt/Dimension
+   #476 = Methodref          #474.#477    // java/awt/Dimension."<init>":(II)V
+   #477 = NameAndType        #5:#478      // "<init>":(II)V
+   #478 = Utf8               (II)V
+   #479 = Methodref          #88.#480     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.setMaximumSize:(Ljava/awt/Dimension;)V
+   #480 = NameAndType        #481:#482    // setMaximumSize:(Ljava/awt/Dimension;)V
+   #481 = Utf8               setMaximumSize
+   #482 = Utf8               (Ljava/awt/Dimension;)V
+   #483 = Methodref          #88.#484     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.setMinimumSize:(Ljava/awt/Dimension;)V
+   #484 = NameAndType        #485:#482    // setMinimumSize:(Ljava/awt/Dimension;)V
+   #485 = Utf8               setMinimumSize
+   #486 = Methodref          #88.#487     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.setPreferredSize:(Ljava/awt/Dimension;)V
+   #487 = NameAndType        #488:#482    // setPreferredSize:(Ljava/awt/Dimension;)V
+   #488 = Utf8               setPreferredSize
+   #489 = Methodref          #88.#490     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.setVerifyInputWhenFocusTarget:(Z)V
+   #490 = NameAndType        #491:#357    // setVerifyInputWhenFocusTarget:(Z)V
+   #491 = Utf8               setVerifyInputWhenFocusTarget
+   #492 = String             #493         // Desc. corta
+   #493 = Utf8               Desc. corta
+   #494 = Methodref          #316.#495    // javax/swing/JTextField.setColumns:(I)V
+   #495 = NameAndType        #496:#78     // setColumns:(I)V
+   #496 = Utf8               setColumns
+   #497 = Methodref          #132.#487    // com/macnt/filtro/bloques/JFiltroPorBloques.setPreferredSize:(Ljava/awt/Dimension;)V
+   #498 = String             #499         // Clf. por bloques
+   #499 = Utf8               Clf. por bloques
+   #500 = Fieldref           #398.#501    // java/awt/GridBagConstraints.gridwidth:I
+   #501 = NameAndType        #502:#404    // gridwidth:I
+   #502 = Utf8               gridwidth
+   #503 = String             #504         // Marca
+   #504 = Utf8               Marca
+   #505 = String             #506         // Proveedor
+   #506 = Utf8               Proveedor
+   #507 = String             #508         // First
+   #508 = Utf8               First
+   #509 = Methodref          #11.#412     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+   #510 = Class              #511         // java/awt/FlowLayout
+   #511 = Utf8               java/awt/FlowLayout
+   #512 = Methodref          #510.#469    // java/awt/FlowLayout."<init>":(I)V
+   #513 = Methodref          #2.#514      // javax/swing/JPanel.add:(Ljava/awt/Component;)Ljava/awt/Component;
+   #514 = NameAndType        #413:#515    // add:(Ljava/awt/Component;)Ljava/awt/Component;
+   #515 = Utf8               (Ljava/awt/Component;)Ljava/awt/Component;
+   #516 = String             #517         // Center
+   #517 = Utf8               Center
+   #518 = Methodref          #197.#519    // com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes.isVacio:()Z
+   #519 = NameAndType        #520:#242    // isVacio:()Z
+   #520 = Utf8               isVacio
+   #521 = Class              #522         // com/macnt/v2/exception/MensajeUsuarioException
+   #522 = Utf8               com/macnt/v2/exception/MensajeUsuarioException
+   #523 = String             #524         // Selecciona un almacen
+   #524 = Utf8               Selecciona un almacen
+   #525 = Methodref          #521.#526    // com/macnt/v2/exception/MensajeUsuarioException."<init>":(Ljava/lang/String;)V
+   #526 = NameAndType        #5:#392      // "<init>":(Ljava/lang/String;)V
+   #527 = Class              #528         // com/macnt/query/ParametrosQuery
+   #528 = Utf8               com/macnt/query/ParametrosQuery
+   #529 = Methodref          #527.#3      // com/macnt/query/ParametrosQuery."<init>":()V
+   #530 = String             #531         // com.macnt.inv.domain.InvArticulo
+   #531 = Utf8               com.macnt.inv.domain.InvArticulo
+   #532 = String             #533         // com.macnt.inv.domain.InvKardex
+   #533 = Utf8               com.macnt.inv.domain.InvKardex
+   #534 = Methodref          #274.#535    // com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+   #535 = NameAndType        #536:#537    // getDate:()Ljava/util/Date;
+   #536 = Utf8               getDate
+   #537 = Utf8               ()Ljava/util/Date;
+   #538 = InvokeDynamic      #2:#539      // #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #539 = NameAndType        #540:#541    // makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #540 = Utf8               makeConcatWithConstants
+   #541 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+   #542 = Fieldref           #543.#544    // com/macnt/query/Operador.MAYOR_O_IGUAL:Lcom/macnt/query/Operador;
+   #543 = Class              #545         // com/macnt/query/Operador
+   #544 = NameAndType        #546:#547    // MAYOR_O_IGUAL:Lcom/macnt/query/Operador;
+   #545 = Utf8               com/macnt/query/Operador
+   #546 = Utf8               MAYOR_O_IGUAL
+   #547 = Utf8               Lcom/macnt/query/Operador;
+   #548 = Methodref          #549.#550    // com/macnt/v2/app/utileria/Utilerias.getDateInicioDia:(Ljava/util/Date;)Ljava/util/Date;
+   #549 = Class              #551         // com/macnt/v2/app/utileria/Utilerias
+   #550 = NameAndType        #552:#553    // getDateInicioDia:(Ljava/util/Date;)Ljava/util/Date;
+   #551 = Utf8               com/macnt/v2/app/utileria/Utilerias
+   #552 = Utf8               getDateInicioDia
+   #553 = Utf8               (Ljava/util/Date;)Ljava/util/Date;
+   #554 = Methodref          #527.#555    // com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+   #555 = NameAndType        #556:#557    // agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+   #556 = Utf8               agregarWhere
+   #557 = Utf8               (Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+   #558 = Fieldref           #543.#559    // com/macnt/query/Operador.MENOR_O_IGUAL:Lcom/macnt/query/Operador;
+   #559 = NameAndType        #560:#547    // MENOR_O_IGUAL:Lcom/macnt/query/Operador;
+   #560 = Utf8               MENOR_O_IGUAL
+   #561 = Methodref          #549.#562    // com/macnt/v2/app/utileria/Utilerias.getDateFinDia:(Ljava/util/Date;)Ljava/util/Date;
+   #562 = NameAndType        #563:#553    // getDateFinDia:(Ljava/util/Date;)Ljava/util/Date;
+   #563 = Utf8               getDateFinDia
+   #564 = InvokeDynamic      #3:#539      // #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #565 = Fieldref           #543.#566    // com/macnt/query/Operador.IGUAL:Lcom/macnt/query/Operador;
+   #566 = NameAndType        #567:#547    // IGUAL:Lcom/macnt/query/Operador;
+   #567 = Utf8               IGUAL
+   #568 = Fieldref           #569.#570    // com/macnt/gen/enums/GenStatus.ACTIVO:Lcom/macnt/gen/enums/GenStatus;
+   #569 = Class              #571         // com/macnt/gen/enums/GenStatus
+   #570 = NameAndType        #572:#573    // ACTIVO:Lcom/macnt/gen/enums/GenStatus;
+   #571 = Utf8               com/macnt/gen/enums/GenStatus
+   #572 = Utf8               ACTIVO
+   #573 = Utf8               Lcom/macnt/gen/enums/GenStatus;
+   #574 = Methodref          #197.#575    // com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes.getValoresSeleccionados:()Ljava/util/List;
+   #575 = NameAndType        #576:#577    // getValoresSeleccionados:()Ljava/util/List;
+   #576 = Utf8               getValoresSeleccionados
+   #577 = Utf8               ()Ljava/util/List;
+   #578 = InvokeDynamic      #4:#539      // #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #579 = Fieldref           #543.#580    // com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+   #580 = NameAndType        #208:#547    // IN:Lcom/macnt/query/Operador;
+   #581 = InterfaceMethodref #238.#582    // java/util/List.stream:()Ljava/util/stream/Stream;
+   #582 = NameAndType        #583:#584    // stream:()Ljava/util/stream/Stream;
+   #583 = Utf8               stream
+   #584 = Utf8               ()Ljava/util/stream/Stream;
+   #585 = InvokeDynamic      #5:#65       // #5:apply:()Ljava/util/function/Function;
+   #586 = InterfaceMethodref #587.#588    // java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+   #587 = Class              #589         // java/util/stream/Stream
+   #588 = NameAndType        #590:#591    // map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+   #589 = Utf8               java/util/stream/Stream
+   #590 = Utf8               map
+   #591 = Utf8               (Ljava/util/function/Function;)Ljava/util/stream/Stream;
+   #592 = Methodref          #593.#594    // java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+   #593 = Class              #595         // java/util/stream/Collectors
+   #594 = NameAndType        #596:#597    // toList:()Ljava/util/stream/Collector;
+   #595 = Utf8               java/util/stream/Collectors
+   #596 = Utf8               toList
+   #597 = Utf8               ()Ljava/util/stream/Collector;
+   #598 = InterfaceMethodref #587.#599    // java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+   #599 = NameAndType        #600:#601    // collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+   #600 = Utf8               collect
+   #601 = Utf8               (Ljava/util/stream/Collector;)Ljava/lang/Object;
+   #602 = Methodref          #103.#603    // com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo.esFiltroPorCodigosSeleccionado:()Z
+   #603 = NameAndType        #604:#242    // esFiltroPorCodigosSeleccionado:()Z
+   #604 = Utf8               esFiltroPorCodigosSeleccionado
+   #605 = InvokeDynamic      #6:#539      // #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #606 = Methodref          #103.#607    // com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo.getValoresCodigo:()Ljava/util/List;
+   #607 = NameAndType        #608:#577    // getValoresCodigo:()Ljava/util/List;
+   #608 = Utf8               getValoresCodigo
+   #609 = Fieldref           #257.#610    // com/macnt/inv/dto/InvArticuloDTO.clave:Ljava/lang/String;
+   #610 = NameAndType        #611:#612    // clave:Ljava/lang/String;
+   #611 = Utf8               clave
+   #612 = Utf8               Ljava/lang/String;
+   #613 = Methodref          #119.#575    // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion.getValoresSeleccionados:()Ljava/util/List;
+   #614 = InvokeDynamic      #7:#65       // #7:apply:()Ljava/util/function/Function;
+   #615 = InvokeDynamic      #8:#539      // #8:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #616 = Methodref          #331.#575    // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca.getValoresSeleccionados:()Ljava/util/List;
+   #617 = InvokeDynamic      #9:#539      // #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #618 = InvokeDynamic      #10:#65      // #10:apply:()Ljava/util/function/Function;
+   #619 = Methodref          #331.#620    // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca.getValoresSeleccionados:(Ljava/util/function/Function;)Ljava/util/List;
+   #620 = NameAndType        #576:#621    // getValoresSeleccionados:(Ljava/util/function/Function;)Ljava/util/List;
+   #621 = Utf8               (Ljava/util/function/Function;)Ljava/util/List;
+   #622 = Methodref          #341.#575    // com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor.getValoresSeleccionados:()Ljava/util/List;
+   #623 = InvokeDynamic      #11:#539     // #11:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #624 = InvokeDynamic      #12:#65      // #12:apply:()Ljava/util/function/Function;
+   #625 = Methodref          #341.#620    // com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor.getValoresSeleccionados:(Ljava/util/function/Function;)Ljava/util/List;
+   #626 = Methodref          #316.#627    // javax/swing/JTextField.getText:()Ljava/lang/String;
+   #627 = NameAndType        #628:#172    // getText:()Ljava/lang/String;
+   #628 = Utf8               getText
+   #629 = Methodref          #630.#631    // java/lang/String.trim:()Ljava/lang/String;
+   #630 = Class              #632         // java/lang/String
+   #631 = NameAndType        #633:#172    // trim:()Ljava/lang/String;
+   #632 = Utf8               java/lang/String
+   #633 = Utf8               trim
+   #634 = Methodref          #630.#239    // java/lang/String.isEmpty:()Z
+   #635 = InvokeDynamic      #13:#539     // #13:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #636 = InvokeDynamic      #14:#539     // #14:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #637 = String             #638         // caratula_adicionales_articulos_
+   #638 = Utf8               caratula_adicionales_articulos_
+   #639 = Methodref          #147.#640    // com/macnt/gen/adicionales/TablaAdicionalesArticulos.aplicarFiltros:(Lcom/macnt/query/ParametrosQuery;Ljava/lang/String;Ljava/lang/String;)V
+   #640 = NameAndType        #641:#642    // aplicarFiltros:(Lcom/macnt/query/ParametrosQuery;Ljava/lang/String;Ljava/lang/String;)V
+   #641 = Utf8               aplicarFiltros
+   #642 = Utf8               (Lcom/macnt/query/ParametrosQuery;Ljava/lang/String;Ljava/lang/String;)V
+   #643 = InvokeDynamic      #15:#539     // #15:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #644 = String             #645         // caratula_adicionales_clasificaciones_
+   #645 = Utf8               caratula_adicionales_clasificaciones_
+   #646 = Methodref          #156.#640    // com/macnt/gen/adicionales/TablaAdicionalesClasificacion.aplicarFiltros:(Lcom/macnt/query/ParametrosQuery;Ljava/lang/String;Ljava/lang/String;)V
+   #647 = InvokeDynamic      #16:#539     // #16:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #648 = String             #649         // caratula_adicionales_almacenes_
+   #649 = Utf8               caratula_adicionales_almacenes_
+   #650 = Methodref          #163.#640    // com/macnt/gen/adicionales/TablaAdicionalesAlmacen.aplicarFiltros:(Lcom/macnt/query/ParametrosQuery;Ljava/lang/String;Ljava/lang/String;)V
+   #651 = Methodref          #132.#652    // com/macnt/filtro/bloques/JFiltroPorBloques.isPatronLibre:()Z
+   #652 = NameAndType        #653:#242    // isPatronLibre:()Z
+   #653 = Utf8               isPatronLibre
+   #654 = Methodref          #132.#655    // com/macnt/filtro/bloques/JFiltroPorBloques.getPatron:()Ljava/lang/String;
+   #655 = NameAndType        #656:#172    // getPatron:()Ljava/lang/String;
+   #656 = Utf8               getPatron
+   #657 = Class              #658         // java/util/HashMap
+   #658 = Utf8               java/util/HashMap
+   #659 = Methodref          #657.#3      // java/util/HashMap."<init>":()V
+   #660 = String             #661         // patron
+   #661 = Utf8               patron
+   #662 = Methodref          #657.#663    // java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #663 = NameAndType        #245:#664    // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #664 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #665 = String             #666         // /por-patron
+   #666 = Utf8               /por-patron
+   #667 = Class              #668         // "[Lcom/macnt/inv/dto/InvClasificacionDTO;"
+   #668 = Utf8               [Lcom/macnt/inv/dto/InvClasificacionDTO;
+   #669 = Methodref          #16.#670     // com/macnt/rest/ConsumidorRestful.get:(Ljava/lang/String;Ljava/util/Map;Ljava/lang/Class;)Ljava/lang/Object;
+   #670 = NameAndType        #671:#672    // get:(Ljava/lang/String;Ljava/util/Map;Ljava/lang/Class;)Ljava/lang/Object;
+   #671 = Utf8               get
+   #672 = Utf8               (Ljava/lang/String;Ljava/util/Map;Ljava/lang/Class;)Ljava/lang/Object;
+   #673 = InterfaceMethodref #587.#674    // java/util/stream/Stream.of:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+   #674 = NameAndType        #675:#676    // of:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+   #675 = Utf8               of
+   #676 = Utf8               ([Ljava/lang/Object;)Ljava/util/stream/Stream;
+   #677 = InvokeDynamic      #17:#678     // #17:applyAsLong:()Ljava/util/function/ToLongFunction;
+   #678 = NameAndType        #679:#680    // applyAsLong:()Ljava/util/function/ToLongFunction;
+   #679 = Utf8               applyAsLong
+   #680 = Utf8               ()Ljava/util/function/ToLongFunction;
+   #681 = InterfaceMethodref #587.#682    // java/util/stream/Stream.mapToLong:(Ljava/util/function/ToLongFunction;)Ljava/util/stream/LongStream;
+   #682 = NameAndType        #683:#684    // mapToLong:(Ljava/util/function/ToLongFunction;)Ljava/util/stream/LongStream;
+   #683 = Utf8               mapToLong
+   #684 = Utf8               (Ljava/util/function/ToLongFunction;)Ljava/util/stream/LongStream;
+   #685 = InterfaceMethodref #686.#687    // java/util/stream/LongStream.toArray:()[J
+   #686 = Class              #688         // java/util/stream/LongStream
+   #687 = NameAndType        #689:#690    // toArray:()[J
+   #688 = Utf8               java/util/stream/LongStream
+   #689 = Utf8               toArray
+   #690 = Utf8               ()[J
+   #691 = InvokeDynamic      #18:#539     // #18:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #692 = Methodref          #527.#693    // com/macnt/query/ParametrosQuery.getPropiedades:()Ljava/util/Map;
+   #693 = NameAndType        #694:#695    // getPropiedades:()Ljava/util/Map;
+   #694 = Utf8               getPropiedades
+   #695 = Utf8               ()Ljava/util/Map;
+   #696 = String             #697         // patron_clasificacion_por_bloques
+   #697 = Utf8               patron_clasificacion_por_bloques
+   #698 = InterfaceMethodref #699.#663    // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #699 = Class              #700         // java/util/Map
+   #700 = Utf8               java/util/Map
+   #701 = String             #702         // filtro-por-codigos
+   #702 = Utf8               filtro-por-codigos
+   #703 = String             #704         // tipoFiltrado
+   #704 = Utf8               tipoFiltrado
+   #705 = Methodref          #57.#706     // com/macnt/v2/personalizados/PJComboBox.getSelectedItem:()Ljava/lang/Object;
+   #706 = NameAndType        #707:#708    // getSelectedItem:()Ljava/lang/Object;
+   #707 = Utf8               getSelectedItem
+   #708 = Utf8               ()Ljava/lang/Object;
+   #709 = Methodref          #710.#711    // java/lang/Object.toString:()Ljava/lang/String;
+   #710 = Class              #712         // java/lang/Object
+   #711 = NameAndType        #713:#172    // toString:()Ljava/lang/String;
+   #712 = Utf8               java/lang/Object
+   #713 = Utf8               toString
+   #714 = String             #715         // fechaInicial
+   #715 = Utf8               fechaInicial
+   #716 = String             #717         // fechaFinal
+   #717 = Utf8               fechaFinal
+   #718 = InterfaceMethodref #238.#719    // java/util/List.size:()I
+   #719 = NameAndType        #720:#721    // size:()I
+   #720 = Utf8               size
+   #721 = Utf8               ()I
+   #722 = String             #723         // almacen
+   #723 = Utf8               almacen
+   #724 = InterfaceMethodref #238.#725    // java/util/List.get:(I)Ljava/lang/Object;
+   #725 = NameAndType        #671:#726    // get:(I)Ljava/lang/Object;
+   #726 = Utf8               (I)Ljava/lang/Object;
+   #727 = Class              #728         // com/macnt/inv/dto/InvAlmacenDTO
+   #728 = Utf8               com/macnt/inv/dto/InvAlmacenDTO
+   #729 = Fieldref           #727.#610    // com/macnt/inv/dto/InvAlmacenDTO.clave:Ljava/lang/String;
+   #730 = Class              #731         // javax/swing/JComponent
+   #731 = Utf8               javax/swing/JComponent
+   #732 = Methodref          #103.#140    // com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo.limpiar:()V
+   #733 = Methodref          #88.#140     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.limpiar:()V
+   #734 = Methodref          #119.#140    // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion.limpiar:()V
+   #735 = Methodref          #197.#140    // com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes.limpiar:()V
+   #736 = Methodref          #331.#140    // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca.limpiar:()V
+   #737 = Methodref          #341.#140    // com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor.limpiar:()V
+   #738 = Methodref          #739.#740    // java/util/Calendar.getInstance:()Ljava/util/Calendar;
+   #739 = Class              #741         // java/util/Calendar
+   #740 = NameAndType        #742:#743    // getInstance:()Ljava/util/Calendar;
+   #741 = Utf8               java/util/Calendar
+   #742 = Utf8               getInstance
+   #743 = Utf8               ()Ljava/util/Calendar;
+   #744 = Methodref          #739.#745    // java/util/Calendar.getTime:()Ljava/util/Date;
+   #745 = NameAndType        #746:#537    // getTime:()Ljava/util/Date;
+   #746 = Utf8               getTime
+   #747 = Methodref          #274.#748    // com/macnt/v2/personalizados/PJXDatePicker.setDate:(Ljava/util/Date;)V
+   #748 = NameAndType        #749:#750    // setDate:(Ljava/util/Date;)V
+   #749 = Utf8               setDate
+   #750 = Utf8               (Ljava/util/Date;)V
+   #751 = Methodref          #739.#752    // java/util/Calendar.set:(II)V
+   #752 = NameAndType        #753:#478    // set:(II)V
+   #753 = Utf8               set
+   #754 = Methodref          #147.#755    // com/macnt/gen/adicionales/TablaAdicionalesArticulos.limpiarValores:()V
+   #755 = NameAndType        #756:#6      // limpiarValores:()V
+   #756 = Utf8               limpiarValores
+   #757 = Methodref          #156.#755    // com/macnt/gen/adicionales/TablaAdicionalesClasificacion.limpiarValores:()V
+   #758 = Methodref          #163.#755    // com/macnt/gen/adicionales/TablaAdicionalesAlmacen.limpiarValores:()V
+   #759 = Methodref          #316.#390    // javax/swing/JTextField.setText:(Ljava/lang/String;)V
+   #760 = Methodref          #527.#761    // com/macnt/query/ParametrosQuery.findValorWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+   #761 = NameAndType        #762:#763    // findValorWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+   #762 = Utf8               findValorWhere
+   #763 = Utf8               (Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+   #764 = Methodref          #88.#765     // com/macnt/v2/inv/busqueda/JBuscadorArticulos.setValorSeleccionadoPorClave:(Ljava/lang/String;)V
+   #765 = NameAndType        #766:#392    // setValorSeleccionadoPorClave:(Ljava/lang/String;)V
+   #766 = Utf8               setValorSeleccionadoPorClave
+   #767 = Fieldref           #768.#769    // java/util/Collections.EMPTY_LIST:Ljava/util/List;
+   #768 = Class              #770         // java/util/Collections
+   #769 = NameAndType        #771:#15     // EMPTY_LIST:Ljava/util/List;
+   #770 = Utf8               java/util/Collections
+   #771 = Utf8               EMPTY_LIST
+   #772 = InvokeDynamic      #19:#65      // #19:apply:()Ljava/util/function/Function;
+   #773 = Methodref          #197.#774    // com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes.setValoresPorID:(Ljava/util/List;)V
+   #774 = NameAndType        #775:#776    // setValoresPorID:(Ljava/util/List;)V
+   #775 = Utf8               setValoresPorID
+   #776 = Utf8               (Ljava/util/List;)V
+   #777 = Fieldref           #11.#778     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.log:Lorg/slf4j/Logger;
+   #778 = NameAndType        #779:#780    // log:Lorg/slf4j/Logger;
+   #779 = Utf8               log
+   #780 = Utf8               Lorg/slf4j/Logger;
+   #781 = InterfaceMethodref #782.#783    // org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #782 = Class              #784         // org/slf4j/Logger
+   #783 = NameAndType        #785:#175    // error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #784 = Utf8               org/slf4j/Logger
+   #785 = Utf8               error
+   #786 = InvokeDynamic      #20:#65      // #20:apply:()Ljava/util/function/Function;
+   #787 = Methodref          #331.#774    // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca.setValoresPorID:(Ljava/util/List;)V
+   #788 = InvokeDynamic      #21:#65      // #21:apply:()Ljava/util/function/Function;
+   #789 = Methodref          #341.#774    // com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor.setValoresPorID:(Ljava/util/List;)V
+   #790 = InterfaceMethodref #699.#791    // java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #791 = NameAndType        #671:#256    // get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #792 = Methodref          #48.#793     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento.valueOf:(Ljava/lang/String;)Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;
+   #793 = NameAndType        #794:#795    // valueOf:(Ljava/lang/String;)Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;
+   #794 = Utf8               valueOf
+   #795 = Utf8               (Ljava/lang/String;)Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;
+   #796 = Methodref          #57.#797     // com/macnt/v2/personalizados/PJComboBox.setSelectedItem:(Ljava/lang/Object;)V
+   #797 = NameAndType        #798:#799    // setSelectedItem:(Ljava/lang/Object;)V
+   #798 = Utf8               setSelectedItem
+   #799 = Utf8               (Ljava/lang/Object;)V
+   #800 = InvokeDynamic      #22:#801     // #22:accept:(Ljava/util/List;)Ljava/util/function/Consumer;
+   #801 = NameAndType        #802:#803    // accept:(Ljava/util/List;)Ljava/util/function/Consumer;
+   #802 = Utf8               accept
+   #803 = Utf8               (Ljava/util/List;)Ljava/util/function/Consumer;
+   #804 = Methodref          #16.#805     // com/macnt/rest/ConsumidorRestful.getAll:(Ljava/util/function/Consumer;)[Ljava/lang/Object;
+   #805 = NameAndType        #110:#806    // getAll:(Ljava/util/function/Consumer;)[Ljava/lang/Object;
+   #806 = Utf8               (Ljava/util/function/Consumer;)[Ljava/lang/Object;
+   #807 = Methodref          #119.#808    // com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion.setValoresSeleccionados:(Ljava/util/List;)V
+   #808 = NameAndType        #809:#776    // setValoresSeleccionados:(Ljava/util/List;)V
+   #809 = Utf8               setValoresSeleccionados
+   #810 = Methodref          #267.#811    // javax/swing/JLabel.setEnabled:(Z)V
+   #811 = NameAndType        #812:#357    // setEnabled:(Z)V
+   #812 = Utf8               setEnabled
+   #813 = Methodref          #274.#811    // com/macnt/v2/personalizados/PJXDatePicker.setEnabled:(Z)V
+   #814 = Methodref          #815.#816    // com/macnt/gen/tareas/TipoPeriodo.getFechaInicial:()Ljava/util/Date;
+   #815 = Class              #817         // com/macnt/gen/tareas/TipoPeriodo
+   #816 = NameAndType        #818:#537    // getFechaInicial:()Ljava/util/Date;
+   #817 = Utf8               com/macnt/gen/tareas/TipoPeriodo
+   #818 = Utf8               getFechaInicial
+   #819 = Methodref          #815.#820    // com/macnt/gen/tareas/TipoPeriodo.getFechaFinal:()Ljava/util/Date;
+   #820 = NameAndType        #821:#537    // getFechaFinal:()Ljava/util/Date;
+   #821 = Utf8               getFechaFinal
+   #822 = String             #823         // clave_completa#IN
+   #823 = Utf8               clave_completa#IN
+   #824 = Methodref          #825.#663    // com/macnt/rest/ParametrosRest.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #825 = Class              #826         // com/macnt/rest/ParametrosRest
+   #826 = Utf8               com/macnt/rest/ParametrosRest
+   #827 = Methodref          #828.#829    // java/lang/Long.valueOf:(Ljava/lang/String;)Ljava/lang/Long;
+   #828 = Class              #830         // java/lang/Long
+   #829 = NameAndType        #794:#831    // valueOf:(Ljava/lang/String;)Ljava/lang/Long;
+   #830 = Utf8               java/lang/Long
+   #831 = Utf8               (Ljava/lang/String;)Ljava/lang/Long;
+   #832 = Fieldref           #18.#224     // com/macnt/inv/dto/InvClasificacionDTO.id:Ljava/lang/Long;
+   #833 = Methodref          #828.#834    // java/lang/Long.longValue:()J
+   #834 = NameAndType        #835:#836    // longValue:()J
+   #835 = Utf8               longValue
+   #836 = Utf8               ()J
+   #837 = Fieldref           #838.#224    // com/macnt/com/dto/ComProveedorDTO.id:Ljava/lang/Long;
+   #838 = Class              #839         // com/macnt/com/dto/ComProveedorDTO
+   #839 = Utf8               com/macnt/com/dto/ComProveedorDTO
+   #840 = Fieldref           #841.#224    // com/macnt/inv/dto/InvMarcaDTO.id:Ljava/lang/Long;
+   #841 = Class              #842         // com/macnt/inv/dto/InvMarcaDTO
+   #842 = Utf8               com/macnt/inv/dto/InvMarcaDTO
+   #843 = Fieldref           #18.#844     // com/macnt/inv/dto/InvClasificacionDTO.clave_completa:Ljava/lang/String;
+   #844 = NameAndType        #845:#612    // clave_completa:Ljava/lang/String;
+   #845 = Utf8               clave_completa
+   #846 = Fieldref           #727.#224    // com/macnt/inv/dto/InvAlmacenDTO.id:Ljava/lang/Long;
+   #847 = Methodref          #48.#848     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento.getClaveIdioma:()Ljava/lang/String;
+   #848 = NameAndType        #849:#172    // getClaveIdioma:()Ljava/lang/String;
+   #849 = Utf8               getClaveIdioma
+   #850 = Methodref          #36.#851     // com/macnt/v2/app/Idioma.get:(Ljava/lang/String;)Ljava/lang/String;
+   #851 = NameAndType        #671:#541    // get:(Ljava/lang/String;)Ljava/lang/String;
+   #852 = Methodref          #630.#853    // java/lang/String.toUpperCase:()Ljava/lang/String;
+   #853 = NameAndType        #854:#172    // toUpperCase:()Ljava/lang/String;
+   #854 = Utf8               toUpperCase
+   #855 = Methodref          #856.#857    // org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+   #856 = Class              #858         // org/slf4j/LoggerFactory
+   #857 = NameAndType        #859:#860    // getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+   #858 = Utf8               org/slf4j/LoggerFactory
+   #859 = Utf8               getLogger
+   #860 = Utf8               (Ljava/lang/Class;)Lorg/slf4j/Logger;
+   #861 = Class              #862         // com/macnt/v2/rep/filtros/FiltroReporte
+   #862 = Utf8               com/macnt/v2/rep/filtros/FiltroReporte
+   #863 = Class              #864         // com/macnt/gen/tareas/FiltroReporteTareasProgramadas
+   #864 = Utf8               com/macnt/gen/tareas/FiltroReporteTareasProgramadas
+   #865 = Utf8               RuntimeInvisibleAnnotations
+   #866 = Utf8               Llombok/Generated;
+   #867 = Utf8               RuntimeVisibleAnnotations
+   #868 = Utf8               Lorg/springframework/beans/factory/annotation/Autowired;
+   #869 = Utf8               Signature
+   #870 = Utf8               Ljava/util/List<Ljava/lang/Long;>;
+   #871 = Utf8               Lcom/macnt/rest/ConsumidorRestful<Lcom/macnt/inv/dto/InvClasificacionDTO;>;
+   #872 = Utf8               Lcom/macnt/rest/ConsumidorRestful<Lcom/macnt/inv/dto/InvParametroClasificacionDTO;>;
+   #873 = Utf8               Code
+   #874 = Utf8               LineNumberTable
+   #875 = Utf8               LocalVariableTable
+   #876 = Utf8               this
+   #877 = Utf8               Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+   #878 = Utf8               parametrosClasif
+   #879 = Utf8               ex
+   #880 = Utf8               Lcom/macnt/exception/MacronnectServerException;
+   #881 = Utf8               StackMapTable
+   #882 = Utf8               getPanelFiltros
+   #883 = Utf8               ()Ljavax/swing/JPanel;
+   #884 = Utf8               restringirPorAlmacen
+   #885 = Utf8               Z
+   #886 = Utf8               Exceptions
+   #887 = Utf8               onArticuloCambio
+   #888 = Utf8               (Lcom/macnt/busqueda/BuscadorCambioEvent;)V
+   #889 = Utf8               evt
+   #890 = Utf8               Lcom/macnt/busqueda/BuscadorCambioEvent;
+   #891 = Utf8               articulo
+   #892 = Utf8               Lcom/macnt/inv/dto/InvArticuloDTO;
+   #893 = Utf8               MethodParameters
+   #894 = Utf8               gridBagConstraints
+   #895 = Utf8               Ljava/awt/GridBagConstraints;
+   #896 = Utf8               pnlMainLayout
+   #897 = Utf8               Ljava/awt/GridBagLayout;
+   #898 = Utf8               getParametrosQuery
+   #899 = Utf8               ()Lcom/macnt/query/ParametrosQuery;
+   #900 = Utf8               delArticulo
+   #901 = Utf8               alArticulo
+   #902 = Utf8               claves
+   #903 = Utf8               clasificaciones
+   #904 = Utf8               params
+   #905 = Utf8               Ljava/util/HashMap;
+   #906 = Utf8               ids
+   #907 = Utf8               [J
+   #908 = Utf8               parametrosQuery
+   #909 = Utf8               Lcom/macnt/query/ParametrosQuery;
+   #910 = Utf8               rutaEntidad
+   #911 = Utf8               rutaKardex
+   #912 = Utf8               almacenesSeleccionados
+   #913 = Utf8               descCorta
+   #914 = Utf8               LocalVariableTypeTable
+   #915 = Utf8               Ljava/util/List<Ljava/lang/String;>;
+   #916 = Utf8               Ljava/util/List<Lcom/macnt/inv/dto/InvClasificacionDTO;>;
+   #917 = Utf8               Ljava/util/List<Lcom/macnt/inv/dto/InvAlmacenDTO;>;
+   #918 = Utf8               getComponentesOrdenados
+   #919 = Utf8               ()[Ljavax/swing/JComponent;
+   #920 = Utf8               calendar
+   #921 = Utf8               Ljava/util/Calendar;
+   #922 = Utf8               setParametrosQuery
+   #923 = Utf8               (Lcom/macnt/query/ParametrosQuery;)V
+   #924 = Utf8               almacenesSeleccionadosIds
+   #925 = Utf8               marcasSeleccionadasIds
+   #926 = Utf8               proveedoresSeleccionadosIds
+   #927 = Utf8               parametros
+   #928 = Utf8               descripcionCorta
+   #929 = Utf8               marcasSeleccionadas
+   #930 = Utf8               proveedoresSeleccionados
+   #931 = Utf8               Ljava/lang/Object;
+   #932 = Utf8               clasificacionesSeleccionadas
+   #933 = Utf8               Ljava/util/List<*>;
+   #934 = Utf8               setModoTareaProgramada
+   #935 = Utf8               modoTareaProgramada
+   #936 = Utf8               aplicarPeriodo
+   #937 = Utf8               (Lcom/macnt/gen/tareas/TipoPeriodo;)V
+   #938 = Utf8               tipoPeriodo
+   #939 = Utf8               Lcom/macnt/gen/tareas/TipoPeriodo;
+   #940 = Utf8               lambda$setParametrosQuery$9
+   #941 = Utf8               (Ljava/util/List;Lcom/macnt/rest/ParametrosRest;)V
+   #942 = Utf8               p
+   #943 = Utf8               Lcom/macnt/rest/ParametrosRest;
+   #944 = Utf8               lambda$setParametrosQuery$8
+   #945 = Utf8               (Ljava/lang/Object;)Ljava/lang/Long;
+   #946 = Utf8               t
+   #947 = Utf8               lambda$setParametrosQuery$7
+   #948 = Utf8               lambda$setParametrosQuery$6
+   #949 = Utf8               lambda$getParametrosQuery$5
+   #950 = Utf8               (Lcom/macnt/inv/dto/InvClasificacionDTO;)J
+   #951 = Utf8               c
+   #952 = Utf8               Lcom/macnt/inv/dto/InvClasificacionDTO;
+   #953 = Utf8               lambda$getParametrosQuery$4
+   #954 = Utf8               (Lcom/macnt/com/dto/ComProveedorDTO;)Ljava/lang/Long;
+   #955 = Utf8               Lcom/macnt/com/dto/ComProveedorDTO;
+   #956 = Utf8               lambda$getParametrosQuery$3
+   #957 = Utf8               (Lcom/macnt/inv/dto/InvMarcaDTO;)Ljava/lang/Long;
+   #958 = Utf8               m
+   #959 = Utf8               Lcom/macnt/inv/dto/InvMarcaDTO;
+   #960 = Utf8               lambda$getParametrosQuery$2
+   #961 = Utf8               (Lcom/macnt/inv/dto/InvClasificacionDTO;)Ljava/lang/String;
+   #962 = Utf8               lambda$getParametrosQuery$1
+   #963 = Utf8               (Lcom/macnt/inv/dto/InvAlmacenDTO;)Ljava/lang/Long;
+   #964 = Utf8               a
+   #965 = Utf8               Lcom/macnt/inv/dto/InvAlmacenDTO;
+   #966 = Utf8               lambda$new$0
+   #967 = Utf8               (Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;)Ljava/lang/String;
+   #968 = Utf8               o
+   #969 = Utf8               Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;
+   #970 = Utf8               <clinit>
+   #971 = Utf8               SourceFile
+   #972 = Utf8               FiltroReporteInvAuxiliarArticulo.java
+   #973 = Utf8               Lorg/springframework/stereotype/Component;
+   #974 = Utf8               NestMembers
+   #975 = Class              #976         // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoExistencia
+   #976 = Utf8               com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoExistencia
+   #977 = Utf8               BootstrapMethods
+   #978 = MethodHandle       6:#979       // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #979 = Methodref          #980.#981    // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #980 = Class              #982         // java/lang/invoke/LambdaMetafactory
+   #981 = NameAndType        #983:#984    // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #982 = Utf8               java/lang/invoke/LambdaMetafactory
+   #983 = Utf8               metafactory
+   #984 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #985 = MethodType         #256         //  (Ljava/lang/Object;)Ljava/lang/Object;
+   #986 = MethodHandle       6:#987       // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$new$0:(Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;)Ljava/lang/String;
+   #987 = Methodref          #11.#988     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$new$0:(Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;)Ljava/lang/String;
+   #988 = NameAndType        #966:#967    // lambda$new$0:(Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;)Ljava/lang/String;
+   #989 = MethodType         #967         //  (Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;)Ljava/lang/String;
+   #990 = MethodType         #888         //  (Lcom/macnt/busqueda/BuscadorCambioEvent;)V
+   #991 = MethodHandle       5:#992       // REF_invokeVirtual com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.onArticuloCambio:(Lcom/macnt/busqueda/BuscadorCambioEvent;)V
+   #992 = Methodref          #11.#993     // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.onArticuloCambio:(Lcom/macnt/busqueda/BuscadorCambioEvent;)V
+   #993 = NameAndType        #887:#888    // onArticuloCambio:(Lcom/macnt/busqueda/BuscadorCambioEvent;)V
+   #994 = MethodHandle       6:#995       // REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+   #995 = Methodref          #996.#997    // java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+   #996 = Class              #998         // java/lang/invoke/StringConcatFactory
+   #997 = NameAndType        #540:#999    // makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+   #998 = Utf8               java/lang/invoke/StringConcatFactory
+   #999 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #1000 = String             #1001        // \u0001.fecha
+  #1001 = Utf8               \u0001.fecha
+  #1002 = String             #1003        // \u0001.genStatus
+  #1003 = Utf8               \u0001.genStatus
+  #1004 = String             #1005        // \u0001.invAlmacen.id
+  #1005 = Utf8               \u0001.invAlmacen.id
+  #1006 = MethodHandle       6:#1007      // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$1:(Lcom/macnt/inv/dto/InvAlmacenDTO;)Ljava/lang/Long;
+  #1007 = Methodref          #11.#1008    // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$1:(Lcom/macnt/inv/dto/InvAlmacenDTO;)Ljava/lang/Long;
+  #1008 = NameAndType        #962:#963    // lambda$getParametrosQuery$1:(Lcom/macnt/inv/dto/InvAlmacenDTO;)Ljava/lang/Long;
+  #1009 = MethodType         #963         //  (Lcom/macnt/inv/dto/InvAlmacenDTO;)Ljava/lang/Long;
+  #1010 = String             #1011        // \u0001.clave
+  #1011 = Utf8               \u0001.clave
+  #1012 = MethodHandle       6:#1013      // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$2:(Lcom/macnt/inv/dto/InvClasificacionDTO;)Ljava/lang/String;
+  #1013 = Methodref          #11.#1014    // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$2:(Lcom/macnt/inv/dto/InvClasificacionDTO;)Ljava/lang/String;
+  #1014 = NameAndType        #960:#961    // lambda$getParametrosQuery$2:(Lcom/macnt/inv/dto/InvClasificacionDTO;)Ljava/lang/String;
+  #1015 = MethodType         #961         //  (Lcom/macnt/inv/dto/InvClasificacionDTO;)Ljava/lang/String;
+  #1016 = String             #1017        // \u0001.invClasificacion.claveCompleta
+  #1017 = Utf8               \u0001.invClasificacion.claveCompleta
+  #1018 = String             #1019        // \u0001.invMarca.id
+  #1019 = Utf8               \u0001.invMarca.id
+  #1020 = MethodHandle       6:#1021      // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$3:(Lcom/macnt/inv/dto/InvMarcaDTO;)Ljava/lang/Long;
+  #1021 = Methodref          #11.#1022    // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$3:(Lcom/macnt/inv/dto/InvMarcaDTO;)Ljava/lang/Long;
+  #1022 = NameAndType        #956:#957    // lambda$getParametrosQuery$3:(Lcom/macnt/inv/dto/InvMarcaDTO;)Ljava/lang/Long;
+  #1023 = MethodType         #957         //  (Lcom/macnt/inv/dto/InvMarcaDTO;)Ljava/lang/Long;
+  #1024 = String             #1025        // \u0001.proveedorPrincipal.id
+  #1025 = Utf8               \u0001.proveedorPrincipal.id
+  #1026 = MethodHandle       6:#1027      // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$4:(Lcom/macnt/com/dto/ComProveedorDTO;)Ljava/lang/Long;
+  #1027 = Methodref          #11.#1028    // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$4:(Lcom/macnt/com/dto/ComProveedorDTO;)Ljava/lang/Long;
+  #1028 = NameAndType        #953:#954    // lambda$getParametrosQuery$4:(Lcom/macnt/com/dto/ComProveedorDTO;)Ljava/lang/Long;
+  #1029 = MethodType         #954         //  (Lcom/macnt/com/dto/ComProveedorDTO;)Ljava/lang/Long;
+  #1030 = String             #1031        // \u0001.nombreCorto
+  #1031 = Utf8               \u0001.nombreCorto
+  #1032 = String             #1033        // \u0001.lstInvAdicionalArticulos
+  #1033 = Utf8               \u0001.lstInvAdicionalArticulos
+  #1034 = String             #1035        // \u0001.invClasificacion.lstInvClasificacionAdicionales
+  #1035 = Utf8               \u0001.invClasificacion.lstInvClasificacionAdicionales
+  #1036 = String             #1037        // \u0001.invAlmacen.lstInvAlmAdicionales
+  #1037 = Utf8               \u0001.invAlmacen.lstInvAlmAdicionales
+  #1038 = MethodType         #1039        //  (Ljava/lang/Object;)J
+  #1039 = Utf8               (Ljava/lang/Object;)J
+  #1040 = MethodHandle       6:#1041      // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$5:(Lcom/macnt/inv/dto/InvClasificacionDTO;)J
+  #1041 = Methodref          #11.#1042    // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$5:(Lcom/macnt/inv/dto/InvClasificacionDTO;)J
+  #1042 = NameAndType        #949:#950    // lambda$getParametrosQuery$5:(Lcom/macnt/inv/dto/InvClasificacionDTO;)J
+  #1043 = MethodType         #950         //  (Lcom/macnt/inv/dto/InvClasificacionDTO;)J
+  #1044 = String             #1045        // \u0001.invClasificacion.id
+  #1045 = Utf8               \u0001.invClasificacion.id
+  #1046 = MethodHandle       6:#1047      // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$6:(Ljava/lang/Object;)Ljava/lang/Long;
+  #1047 = Methodref          #11.#1048    // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$6:(Ljava/lang/Object;)Ljava/lang/Long;
+  #1048 = NameAndType        #948:#945    // lambda$setParametrosQuery$6:(Ljava/lang/Object;)Ljava/lang/Long;
+  #1049 = MethodType         #945         //  (Ljava/lang/Object;)Ljava/lang/Long;
+  #1050 = MethodHandle       6:#1051      // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$7:(Ljava/lang/Object;)Ljava/lang/Long;
+  #1051 = Methodref          #11.#1052    // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$7:(Ljava/lang/Object;)Ljava/lang/Long;
+  #1052 = NameAndType        #947:#945    // lambda$setParametrosQuery$7:(Ljava/lang/Object;)Ljava/lang/Long;
+  #1053 = MethodHandle       6:#1054      // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$8:(Ljava/lang/Object;)Ljava/lang/Long;
+  #1054 = Methodref          #11.#1055    // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$8:(Ljava/lang/Object;)Ljava/lang/Long;
+  #1055 = NameAndType        #944:#945    // lambda$setParametrosQuery$8:(Ljava/lang/Object;)Ljava/lang/Long;
+  #1056 = MethodType         #799         //  (Ljava/lang/Object;)V
+  #1057 = MethodHandle       6:#1058      // REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$9:(Ljava/util/List;Lcom/macnt/rest/ParametrosRest;)V
+  #1058 = Methodref          #11.#1059    // com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$9:(Ljava/util/List;Lcom/macnt/rest/ParametrosRest;)V
+  #1059 = NameAndType        #940:#941    // lambda$setParametrosQuery$9:(Ljava/util/List;Lcom/macnt/rest/ParametrosRest;)V
+  #1060 = MethodType         #1061        //  (Lcom/macnt/rest/ParametrosRest;)V
+  #1061 = Utf8               (Lcom/macnt/rest/ParametrosRest;)V
+  #1062 = Utf8               InnerClasses
+  #1063 = Utf8               TipoMovimiento
+  #1064 = Class              #1065        // com/macnt/filtro/bloques/JFiltroPorBloques$Model
+  #1065 = Utf8               com/macnt/filtro/bloques/JFiltroPorBloques$Model
+  #1066 = Utf8               Model
+  #1067 = Utf8               TipoExistencia
+  #1068 = Class              #1069        // java/lang/invoke/MethodHandles$Lookup
+  #1069 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #1070 = Class              #1071        // java/lang/invoke/MethodHandles
+  #1071 = Utf8               java/lang/invoke/MethodHandles
+  #1072 = Utf8               Lookup
+{
+  public com.macnt.v2.inv.reportes.FiltroReporteInvAuxiliarArticulo();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method javax/swing/JPanel."<init>":()V
+         4: aload_0
+         5: new           #7                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+        12: putfield      #10                 // Field almacenesIdParaUsuario:Ljava/util/List;
+        15: aload_0
+        16: new           #16                 // class com/macnt/rest/ConsumidorRestful
+        19: dup
+        20: ldc           #18                 // class com/macnt/inv/dto/InvClasificacionDTO
+        22: invokespecial #20                 // Method com/macnt/rest/ConsumidorRestful."<init>":(Ljava/lang/Class;)V
+        25: putfield      #23                 // Field consumidorClasificaciones:Lcom/macnt/rest/ConsumidorRestful;
+        28: aload_0
+        29: new           #16                 // class com/macnt/rest/ConsumidorRestful
+        32: dup
+        33: ldc           #27                 // class com/macnt/inv/dto/InvParametroClasificacionDTO
+        35: invokespecial #20                 // Method com/macnt/rest/ConsumidorRestful."<init>":(Ljava/lang/Class;)V
+        38: putfield      #29                 // Field consumidorParamsClasif:Lcom/macnt/rest/ConsumidorRestful;
+        41: aload_0
+        42: invokevirtual #32                 // Method initComponents:()V
+        45: aload_0
+        46: invokestatic  #35                 // Method com/macnt/v2/app/Idioma.traducir:(Ljava/awt/Container;)V
+        49: aload_0
+        50: getfield      #41                 // Field cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+        53: new           #45                 // class javax/swing/DefaultComboBoxModel
+        56: dup
+        57: invokestatic  #47                 // Method com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento.values:()[Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;
+        60: invokespecial #53                 // Method javax/swing/DefaultComboBoxModel."<init>":([Ljava/lang/Object;)V
+        63: invokevirtual #56                 // Method com/macnt/v2/personalizados/PJComboBox.setModel:(Ljavax/swing/ComboBoxModel;)V
+        66: aload_0
+        67: getfield      #41                 // Field cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+        70: new           #62                 // class com/macropro/swing/StringListCellRenderer
+        73: dup
+        74: invokedynamic #64,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        79: invokespecial #68                 // Method com/macropro/swing/StringListCellRenderer."<init>":(Ljava/util/function/Function;)V
+        82: invokevirtual #71                 // Method com/macnt/v2/personalizados/PJComboBox.setRenderer:(Ljavax/swing/ListCellRenderer;)V
+        85: aload_0
+        86: getfield      #41                 // Field cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+        89: iconst_0
+        90: invokevirtual #75                 // Method com/macnt/v2/personalizados/PJComboBox.setSelectedIndex:(I)V
+        93: aload_0
+        94: getfield      #79                 // Field jbDelArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+        97: aload_0
+        98: invokedynamic #83,  0             // InvokeDynamic #1:onCambio:(Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;)Lcom/macnt/busqueda/BuscadorCambioListener;
+       103: invokevirtual #87                 // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.addCambioListener:(Lcom/macnt/busqueda/BuscadorCambioListener;)V
+       106: aload_0
+       107: getfield      #93                 // Field jfpcArticulos:Lcom/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo;
+       110: iconst_2
+       111: anewarray     #97                 // class java/awt/Component
+       114: dup
+       115: iconst_0
+       116: aload_0
+       117: getfield      #79                 // Field jbDelArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+       120: aastore
+       121: dup
+       122: iconst_1
+       123: aload_0
+       124: getfield      #99                 // Field jbAlArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+       127: aastore
+       128: invokevirtual #102                // Method com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo.setComponentesInhabilitar:([Ljava/awt/Component;)V
+       131: return
+      LineNumberTable:
+        line 52: 0
+        line 47: 4
+        line 49: 15
+        line 50: 28
+        line 53: 41
+        line 54: 45
+        line 55: 49
+        line 56: 66
+        line 57: 85
+        line 58: 93
+        line 59: 106
+        line 60: 131
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     132     0  this   Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+
+  public void inicializar();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=2, args_size=1
+         0: aload_0
+         1: getfield      #41                 // Field cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+         4: iconst_0
+         5: invokevirtual #75                 // Method com/macnt/v2/personalizados/PJComboBox.setSelectedIndex:(I)V
+         8: aload_0
+         9: getfield      #29                 // Field consumidorParamsClasif:Lcom/macnt/rest/ConsumidorRestful;
+        12: invokevirtual #108                // Method com/macnt/rest/ConsumidorRestful.getAll:()[Ljava/lang/Object;
+        15: checkcast     #112                // class "[Lcom/macnt/inv/dto/InvParametroClasificacionDTO;"
+        18: astore_1
+        19: aload_0
+        20: getfield      #114                // Field jbmClasificaciones:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion;
+        23: aload_1
+        24: invokevirtual #118                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion.setConfiguracion:([Lcom/macnt/inv/dto/InvParametroClasificacionDTO;)V
+        27: aload_0
+        28: getfield      #124                // Field jfpbClasificaciones:Lcom/macnt/filtro/bloques/JFiltroPorBloques;
+        31: new           #128                // class com/macnt/v2/inv/reportes/FiltroPorBloquesClasificacionModel
+        34: dup
+        35: invokespecial #130                // Method com/macnt/v2/inv/reportes/FiltroPorBloquesClasificacionModel."<init>":()V
+        38: invokevirtual #131                // Method com/macnt/filtro/bloques/JFiltroPorBloques.setModel:(Lcom/macnt/filtro/bloques/JFiltroPorBloques$Model;)V
+        41: aload_0
+        42: invokevirtual #136                // Method restringirAlmacenesPorUsuario:()V
+        45: aload_0
+        46: invokevirtual #139                // Method limpiar:()V
+        49: aload_0
+        50: getfield      #142                // Field pnlAdicionalesArticulos:Lcom/macnt/gen/adicionales/TablaAdicionalesArticulos;
+        53: invokevirtual #146                // Method com/macnt/gen/adicionales/TablaAdicionalesArticulos.inicializar:()V
+        56: aload_0
+        57: getfield      #151                // Field pnlAdicionalesClasificacion:Lcom/macnt/gen/adicionales/TablaAdicionalesClasificacion;
+        60: invokevirtual #155                // Method com/macnt/gen/adicionales/TablaAdicionalesClasificacion.inicializar:()V
+        63: aload_0
+        64: getfield      #158                // Field pnlAdicionalesAlmacen:Lcom/macnt/gen/adicionales/TablaAdicionalesAlmacen;
+        67: invokevirtual #162                // Method com/macnt/gen/adicionales/TablaAdicionalesAlmacen.inicializar:()V
+        70: goto          87
+        73: astore_1
+        74: new           #167                // class java/lang/RuntimeException
+        77: dup
+        78: aload_1
+        79: invokevirtual #169                // Method com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+        82: aload_1
+        83: invokespecial #173                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        86: athrow
+        87: return
+      Exception table:
+         from    to  target type
+             8    70    73   Class com/macnt/exception/MacronnectServerException
+      LineNumberTable:
+        line 64: 0
+        line 66: 8
+        line 67: 19
+        line 68: 27
+        line 69: 41
+        line 70: 45
+        line 71: 49
+        line 72: 56
+        line 73: 63
+        line 76: 70
+        line 74: 73
+        line 75: 74
+        line 77: 87
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           19      51     1 parametrosClasif   [Lcom/macnt/inv/dto/InvParametroClasificacionDTO;
+           74      13     1    ex   Lcom/macnt/exception/MacronnectServerException;
+            0      88     0  this   Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+      StackMapTable: number_of_entries = 2
+        frame_type = 247 /* same_locals_1_stack_item_frame_extended */
+          offset_delta = 73
+          stack = [ class com/macnt/exception/MacronnectServerException ]
+        frame_type = 13 /* same */
+
+  public javax.swing.JPanel getPanelFiltros();
+    descriptor: ()Ljavax/swing/JPanel;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: areturn
+      LineNumberTable:
+        line 81: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       2     0  this   Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+
+  public com.macnt.query.ParametrosQuery getParametrosQuery();
+    descriptor: ()Lcom/macnt/query/ParametrosQuery;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=10, args_size=1
+         0: aload_0
+         1: getfield      #10                 // Field almacenesIdParaUsuario:Ljava/util/List;
+         4: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+         9: ifne          33
+        12: aload_0
+        13: getfield      #192                // Field jbAlmacenes:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes;
+        16: invokevirtual #518                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes.isVacio:()Z
+        19: ifeq          33
+        22: new           #521                // class com/macnt/v2/exception/MensajeUsuarioException
+        25: dup
+        26: ldc_w         #523                // String Selecciona un almacen
+        29: invokespecial #525                // Method com/macnt/v2/exception/MensajeUsuarioException."<init>":(Ljava/lang/String;)V
+        32: athrow
+        33: new           #527                // class com/macnt/query/ParametrosQuery
+        36: dup
+        37: invokespecial #529                // Method com/macnt/query/ParametrosQuery."<init>":()V
+        40: astore_1
+        41: ldc_w         #530                // String com.macnt.inv.domain.InvArticulo
+        44: astore_2
+        45: ldc_w         #532                // String com.macnt.inv.domain.InvKardex
+        48: astore_3
+        49: aload_0
+        50: getfield      #277                // Field dpkFechaInicio:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        53: invokevirtual #534                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+        56: ifnull        82
+        59: aload_1
+        60: aload_3
+        61: invokedynamic #538,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        66: getstatic     #542                // Field com/macnt/query/Operador.MAYOR_O_IGUAL:Lcom/macnt/query/Operador;
+        69: aload_0
+        70: getfield      #277                // Field dpkFechaInicio:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        73: invokevirtual #534                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+        76: invokestatic  #548                // Method com/macnt/v2/app/utileria/Utilerias.getDateInicioDia:(Ljava/util/Date;)Ljava/util/Date;
+        79: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+        82: aload_0
+        83: getfield      #284                // Field dpkFechaFin:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        86: invokevirtual #534                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+        89: ifnull        115
+        92: aload_1
+        93: aload_3
+        94: invokedynamic #538,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        99: getstatic     #558                // Field com/macnt/query/Operador.MENOR_O_IGUAL:Lcom/macnt/query/Operador;
+       102: aload_0
+       103: getfield      #284                // Field dpkFechaFin:Lcom/macnt/v2/personalizados/PJXDatePicker;
+       106: invokevirtual #534                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+       109: invokestatic  #561                // Method com/macnt/v2/app/utileria/Utilerias.getDateFinDia:(Ljava/util/Date;)Ljava/util/Date;
+       112: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       115: aload_1
+       116: aload_3
+       117: invokedynamic #564,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       122: getstatic     #565                // Field com/macnt/query/Operador.IGUAL:Lcom/macnt/query/Operador;
+       125: getstatic     #568                // Field com/macnt/gen/enums/GenStatus.ACTIVO:Lcom/macnt/gen/enums/GenStatus;
+       128: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       131: aload_0
+       132: getfield      #192                // Field jbAlmacenes:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes;
+       135: invokevirtual #574                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes.getValoresSeleccionados:()Ljava/util/List;
+       138: astore        4
+       140: aload         4
+       142: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       147: ifne          188
+       150: aload_1
+       151: aload_3
+       152: invokedynamic #578,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       157: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       160: aload         4
+       162: invokeinterface #581,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       167: invokedynamic #585,  0            // InvokeDynamic #5:apply:()Ljava/util/function/Function;
+       172: invokeinterface #586,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       177: invokestatic  #592                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+       180: invokeinterface #598,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       185: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       188: aload_0
+       189: getfield      #93                 // Field jfpcArticulos:Lcom/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo;
+       192: invokevirtual #602                // Method com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo.esFiltroPorCodigosSeleccionado:()Z
+       195: ifeq          221
+       198: aload_1
+       199: aload_2
+       200: invokedynamic #605,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       205: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       208: aload_0
+       209: getfield      #93                 // Field jfpcArticulos:Lcom/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo;
+       212: invokevirtual #606                // Method com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo.getValoresCodigo:()Ljava/util/List;
+       215: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       218: goto          299
+       221: aload_0
+       222: getfield      #79                 // Field jbDelArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+       225: invokevirtual #247                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.getValorSeleccionado:()Ljava/util/Optional;
+       228: aconst_null
+       229: invokevirtual #251                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+       232: checkcast     #257                // class com/macnt/inv/dto/InvArticuloDTO
+       235: astore        5
+       237: aload         5
+       239: ifnull        260
+       242: aload_1
+       243: aload_2
+       244: invokedynamic #605,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       249: getstatic     #542                // Field com/macnt/query/Operador.MAYOR_O_IGUAL:Lcom/macnt/query/Operador;
+       252: aload         5
+       254: getfield      #609                // Field com/macnt/inv/dto/InvArticuloDTO.clave:Ljava/lang/String;
+       257: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       260: aload_0
+       261: getfield      #99                 // Field jbAlArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+       264: invokevirtual #247                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.getValorSeleccionado:()Ljava/util/Optional;
+       267: aconst_null
+       268: invokevirtual #251                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+       271: checkcast     #257                // class com/macnt/inv/dto/InvArticuloDTO
+       274: astore        6
+       276: aload         6
+       278: ifnull        299
+       281: aload_1
+       282: aload_2
+       283: invokedynamic #605,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       288: getstatic     #558                // Field com/macnt/query/Operador.MENOR_O_IGUAL:Lcom/macnt/query/Operador;
+       291: aload         6
+       293: getfield      #609                // Field com/macnt/inv/dto/InvArticuloDTO.clave:Ljava/lang/String;
+       296: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       299: aload_0
+       300: getfield      #114                // Field jbmClasificaciones:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion;
+       303: invokevirtual #613                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion.getValoresSeleccionados:()Ljava/util/List;
+       306: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       311: ifne          378
+       314: aload_0
+       315: getfield      #114                // Field jbmClasificaciones:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion;
+       318: invokevirtual #613                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion.getValoresSeleccionados:()Ljava/util/List;
+       321: astore        5
+       323: aload         5
+       325: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       330: ifne          378
+       333: aload         5
+       335: invokeinterface #581,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       340: invokedynamic #614,  0            // InvokeDynamic #7:apply:()Ljava/util/function/Function;
+       345: invokeinterface #586,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       350: invokestatic  #592                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+       353: invokeinterface #598,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       358: checkcast     #238                // class java/util/List
+       361: astore        6
+       363: aload_1
+       364: aload_2
+       365: invokedynamic #615,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       370: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       373: aload         6
+       375: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       378: aload_0
+       379: getfield      #334                // Field jbmMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca;
+       382: invokevirtual #616                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca.getValoresSeleccionados:()Ljava/util/List;
+       385: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       390: ifne          418
+       393: aload_1
+       394: aload_2
+       395: invokedynamic #617,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       400: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       403: aload_0
+       404: getfield      #334                // Field jbmMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca;
+       407: invokedynamic #618,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+       412: invokevirtual #619                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca.getValoresSeleccionados:(Ljava/util/function/Function;)Ljava/util/List;
+       415: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       418: aload_0
+       419: getfield      #344                // Field jbmProveedores:Lcom/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor;
+       422: invokevirtual #622                // Method com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor.getValoresSeleccionados:()Ljava/util/List;
+       425: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       430: ifne          458
+       433: aload_1
+       434: aload_2
+       435: invokedynamic #623,  0            // InvokeDynamic #11:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       440: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       443: aload_0
+       444: getfield      #344                // Field jbmProveedores:Lcom/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor;
+       447: invokedynamic #624,  0            // InvokeDynamic #12:apply:()Ljava/util/function/Function;
+       452: invokevirtual #625                // Method com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor.getValoresSeleccionados:(Ljava/util/function/Function;)Ljava/util/List;
+       455: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       458: aload_0
+       459: getfield      #319                // Field txtDescripcionCorta:Ljavax/swing/JTextField;
+       462: invokevirtual #626                // Method javax/swing/JTextField.getText:()Ljava/lang/String;
+       465: astore        5
+       467: aload         5
+       469: invokevirtual #629                // Method java/lang/String.trim:()Ljava/lang/String;
+       472: invokevirtual #634                // Method java/lang/String.isEmpty:()Z
+       475: ifne          493
+       478: aload_1
+       479: aload_2
+       480: invokedynamic #635,  0            // InvokeDynamic #13:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       485: getstatic     #565                // Field com/macnt/query/Operador.IGUAL:Lcom/macnt/query/Operador;
+       488: aload         5
+       490: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       493: aload_0
+       494: getfield      #142                // Field pnlAdicionalesArticulos:Lcom/macnt/gen/adicionales/TablaAdicionalesArticulos;
+       497: aload_1
+       498: aload_2
+       499: invokedynamic #636,  0            // InvokeDynamic #14:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       504: ldc_w         #637                // String caratula_adicionales_articulos_
+       507: invokevirtual #639                // Method com/macnt/gen/adicionales/TablaAdicionalesArticulos.aplicarFiltros:(Lcom/macnt/query/ParametrosQuery;Ljava/lang/String;Ljava/lang/String;)V
+       510: aload_0
+       511: getfield      #151                // Field pnlAdicionalesClasificacion:Lcom/macnt/gen/adicionales/TablaAdicionalesClasificacion;
+       514: aload_1
+       515: aload_2
+       516: invokedynamic #643,  0            // InvokeDynamic #15:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       521: ldc_w         #644                // String caratula_adicionales_clasificaciones_
+       524: invokevirtual #646                // Method com/macnt/gen/adicionales/TablaAdicionalesClasificacion.aplicarFiltros:(Lcom/macnt/query/ParametrosQuery;Ljava/lang/String;Ljava/lang/String;)V
+       527: aload_0
+       528: getfield      #158                // Field pnlAdicionalesAlmacen:Lcom/macnt/gen/adicionales/TablaAdicionalesAlmacen;
+       531: aload_1
+       532: aload_3
+       533: invokedynamic #647,  0            // InvokeDynamic #16:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       538: ldc_w         #648                // String caratula_adicionales_almacenes_
+       541: invokevirtual #650                // Method com/macnt/gen/adicionales/TablaAdicionalesAlmacen.aplicarFiltros:(Lcom/macnt/query/ParametrosQuery;Ljava/lang/String;Ljava/lang/String;)V
+       544: aload_0
+       545: getfield      #124                // Field jfpbClasificaciones:Lcom/macnt/filtro/bloques/JFiltroPorBloques;
+       548: invokevirtual #651                // Method com/macnt/filtro/bloques/JFiltroPorBloques.isPatronLibre:()Z
+       551: ifne          655
+       554: aload_0
+       555: getfield      #124                // Field jfpbClasificaciones:Lcom/macnt/filtro/bloques/JFiltroPorBloques;
+       558: invokevirtual #654                // Method com/macnt/filtro/bloques/JFiltroPorBloques.getPatron:()Ljava/lang/String;
+       561: astore        6
+       563: new           #657                // class java/util/HashMap
+       566: dup
+       567: invokespecial #659                // Method java/util/HashMap."<init>":()V
+       570: astore        7
+       572: aload         7
+       574: ldc_w         #660                // String patron
+       577: aload         6
+       579: invokevirtual #662                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       582: pop
+       583: aload_0
+       584: getfield      #23                 // Field consumidorClasificaciones:Lcom/macnt/rest/ConsumidorRestful;
+       587: ldc_w         #665                // String /por-patron
+       590: aload         7
+       592: ldc_w         #667                // class "[Lcom/macnt/inv/dto/InvClasificacionDTO;"
+       595: invokevirtual #669                // Method com/macnt/rest/ConsumidorRestful.get:(Ljava/lang/String;Ljava/util/Map;Ljava/lang/Class;)Ljava/lang/Object;
+       598: checkcast     #667                // class "[Lcom/macnt/inv/dto/InvClasificacionDTO;"
+       601: astore        8
+       603: aload         8
+       605: invokestatic  #673                // InterfaceMethod java/util/stream/Stream.of:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+       608: invokedynamic #677,  0            // InvokeDynamic #17:applyAsLong:()Ljava/util/function/ToLongFunction;
+       613: invokeinterface #681,  2          // InterfaceMethod java/util/stream/Stream.mapToLong:(Ljava/util/function/ToLongFunction;)Ljava/util/stream/LongStream;
+       618: invokeinterface #685,  1          // InterfaceMethod java/util/stream/LongStream.toArray:()[J
+       623: astore        9
+       625: aload_1
+       626: aload_2
+       627: invokedynamic #691,  0            // InvokeDynamic #18:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       632: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       635: aload         9
+       637: invokevirtual #554                // Method com/macnt/query/ParametrosQuery.agregarWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Object;)V
+       640: aload_1
+       641: invokevirtual #692                // Method com/macnt/query/ParametrosQuery.getPropiedades:()Ljava/util/Map;
+       644: ldc_w         #696                // String patron_clasificacion_por_bloques
+       647: aload         6
+       649: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       654: pop
+       655: goto          675
+       658: astore        6
+       660: new           #167                // class java/lang/RuntimeException
+       663: dup
+       664: aload         6
+       666: invokevirtual #169                // Method com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+       669: aload         6
+       671: invokespecial #173                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       674: athrow
+       675: aload_1
+       676: invokevirtual #692                // Method com/macnt/query/ParametrosQuery.getPropiedades:()Ljava/util/Map;
+       679: ldc_w         #701                // String filtro-por-codigos
+       682: aload_0
+       683: getfield      #93                 // Field jfpcArticulos:Lcom/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo;
+       686: invokevirtual #606                // Method com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo.getValoresCodigo:()Ljava/util/List;
+       689: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       694: pop
+       695: aload_1
+       696: invokevirtual #692                // Method com/macnt/query/ParametrosQuery.getPropiedades:()Ljava/util/Map;
+       699: ldc_w         #703                // String tipoFiltrado
+       702: aload_0
+       703: getfield      #41                 // Field cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+       706: invokevirtual #705                // Method com/macnt/v2/personalizados/PJComboBox.getSelectedItem:()Ljava/lang/Object;
+       709: invokevirtual #709                // Method java/lang/Object.toString:()Ljava/lang/String;
+       712: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       717: pop
+       718: aload_1
+       719: invokevirtual #692                // Method com/macnt/query/ParametrosQuery.getPropiedades:()Ljava/util/Map;
+       722: ldc_w         #714                // String fechaInicial
+       725: aload_0
+       726: getfield      #277                // Field dpkFechaInicio:Lcom/macnt/v2/personalizados/PJXDatePicker;
+       729: invokevirtual #534                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+       732: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       737: pop
+       738: aload_1
+       739: invokevirtual #692                // Method com/macnt/query/ParametrosQuery.getPropiedades:()Ljava/util/Map;
+       742: ldc_w         #716                // String fechaFinal
+       745: aload_0
+       746: getfield      #284                // Field dpkFechaFin:Lcom/macnt/v2/personalizados/PJXDatePicker;
+       749: invokevirtual #534                // Method com/macnt/v2/personalizados/PJXDatePicker.getDate:()Ljava/util/Date;
+       752: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       757: pop
+       758: aload         4
+       760: invokeinterface #718,  1          // InterfaceMethod java/util/List.size:()I
+       765: iconst_1
+       766: if_icmpne     796
+       769: aload_1
+       770: invokevirtual #692                // Method com/macnt/query/ParametrosQuery.getPropiedades:()Ljava/util/Map;
+       773: ldc_w         #722                // String almacen
+       776: aload         4
+       778: iconst_0
+       779: invokeinterface #724,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       784: checkcast     #727                // class com/macnt/inv/dto/InvAlmacenDTO
+       787: getfield      #729                // Field com/macnt/inv/dto/InvAlmacenDTO.clave:Ljava/lang/String;
+       790: invokeinterface #698,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       795: pop
+       796: aload_1
+       797: areturn
+      Exception table:
+         from    to  target type
+           544   655   658   Class com/macnt/exception/MacronnectServerException
+      LineNumberTable:
+        line 345: 0
+        line 346: 22
+        line 349: 33
+        line 351: 41
+        line 352: 45
+        line 354: 49
+        line 355: 59
+        line 358: 82
+        line 359: 92
+        line 362: 115
+        line 364: 131
+        line 365: 140
+        line 366: 150
+        line 369: 188
+        line 370: 198
+        line 372: 221
+        line 373: 237
+        line 374: 242
+        line 377: 260
+        line 378: 276
+        line 379: 281
+        line 383: 299
+        line 384: 314
+        line 385: 323
+        line 387: 333
+        line 388: 345
+        line 389: 350
+        line 391: 363
+        line 395: 378
+        line 396: 393
+        line 399: 418
+        line 400: 433
+        line 403: 458
+        line 404: 467
+        line 405: 478
+        line 408: 493
+        line 409: 510
+        line 410: 527
+        line 413: 544
+        line 415: 554
+        line 417: 563
+        line 418: 572
+        line 419: 583
+        line 421: 603
+        line 422: 613
+        line 423: 618
+        line 425: 625
+        line 426: 640
+        line 430: 655
+        line 428: 658
+        line 429: 660
+        line 432: 675
+        line 433: 695
+        line 434: 718
+        line 435: 738
+        line 437: 758
+        line 438: 769
+        line 441: 796
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          237      62     5 delArticulo   Lcom/macnt/inv/dto/InvArticuloDTO;
+          276      23     6 alArticulo   Lcom/macnt/inv/dto/InvArticuloDTO;
+          363      15     6 claves   Ljava/util/List;
+          323      55     5 clasificaciones   Ljava/util/List;
+          563      92     6 patron   Ljava/lang/String;
+          572      83     7 params   Ljava/util/HashMap;
+          603      52     8 clasificaciones   [Lcom/macnt/inv/dto/InvClasificacionDTO;
+          625      30     9   ids   [J
+          660      15     6    ex   Lcom/macnt/exception/MacronnectServerException;
+            0     798     0  this   Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+           41     757     1 parametrosQuery   Lcom/macnt/query/ParametrosQuery;
+           45     753     2 rutaEntidad   Ljava/lang/String;
+           49     749     3 rutaKardex   Ljava/lang/String;
+          140     658     4 almacenesSeleccionados   Ljava/util/List;
+          467     331     5 descCorta   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+          363      15     6 claves   Ljava/util/List<Ljava/lang/String;>;
+          323      55     5 clasificaciones   Ljava/util/List<Lcom/macnt/inv/dto/InvClasificacionDTO;>;
+          140     658     4 almacenesSeleccionados   Ljava/util/List<Lcom/macnt/inv/dto/InvAlmacenDTO;>;
+      StackMapTable: number_of_entries = 15
+        frame_type = 33 /* same */
+        frame_type = 254 /* append */
+          offset_delta = 48
+          locals = [ class com/macnt/query/ParametrosQuery, class java/lang/String, class java/lang/String ]
+        frame_type = 32 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 72
+          locals = [ class java/util/List ]
+        frame_type = 32 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 38
+          locals = [ class com/macnt/inv/dto/InvArticuloDTO ]
+        frame_type = 250 /* chop */
+          offset_delta = 38
+        frame_type = 251 /* same_frame_extended */
+          offset_delta = 78
+        frame_type = 39 /* same */
+        frame_type = 39 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 34
+          locals = [ class java/lang/String ]
+        frame_type = 251 /* same_frame_extended */
+          offset_delta = 161
+        frame_type = 66 /* same_locals_1_stack_item */
+          stack = [ class com/macnt/exception/MacronnectServerException ]
+        frame_type = 16 /* same */
+        frame_type = 251 /* same_frame_extended */
+          offset_delta = 120
+
+  public javax.swing.JComponent[] getComponentesOrdenados();
+    descriptor: ()[Ljavax/swing/JComponent;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=1, args_size=1
+         0: bipush        11
+         2: anewarray     #730                // class javax/swing/JComponent
+         5: dup
+         6: iconst_0
+         7: aload_0
+         8: getfield      #277                // Field dpkFechaInicio:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        11: aastore
+        12: dup
+        13: iconst_1
+        14: aload_0
+        15: getfield      #284                // Field dpkFechaFin:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        18: aastore
+        19: dup
+        20: iconst_2
+        21: aload_0
+        22: getfield      #79                 // Field jbDelArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+        25: aastore
+        26: dup
+        27: iconst_3
+        28: aload_0
+        29: getfield      #99                 // Field jbAlArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+        32: aastore
+        33: dup
+        34: iconst_4
+        35: aload_0
+        36: getfield      #114                // Field jbmClasificaciones:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion;
+        39: aastore
+        40: dup
+        41: iconst_5
+        42: aload_0
+        43: getfield      #334                // Field jbmMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca;
+        46: aastore
+        47: dup
+        48: bipush        6
+        50: aload_0
+        51: getfield      #344                // Field jbmProveedores:Lcom/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor;
+        54: aastore
+        55: dup
+        56: bipush        7
+        58: aload_0
+        59: getfield      #192                // Field jbAlmacenes:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes;
+        62: aastore
+        63: dup
+        64: bipush        8
+        66: aload_0
+        67: getfield      #319                // Field txtDescripcionCorta:Ljavax/swing/JTextField;
+        70: aastore
+        71: dup
+        72: bipush        9
+        74: aload_0
+        75: getfield      #124                // Field jfpbClasificaciones:Lcom/macnt/filtro/bloques/JFiltroPorBloques;
+        78: aastore
+        79: dup
+        80: bipush        10
+        82: aload_0
+        83: getfield      #41                 // Field cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+        86: aastore
+        87: areturn
+      LineNumberTable:
+        line 478: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      88     0  this   Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+
+  public void limpiar();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=1
+         0: aload_0
+         1: getfield      #41                 // Field cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+         4: iconst_0
+         5: invokevirtual #75                 // Method com/macnt/v2/personalizados/PJComboBox.setSelectedIndex:(I)V
+         8: aload_0
+         9: getfield      #93                 // Field jfpcArticulos:Lcom/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo;
+        12: invokevirtual #732                // Method com/macnt/v2/inv/reportes/JFiltroPorCodigosInvArticulo.limpiar:()V
+        15: aload_0
+        16: getfield      #79                 // Field jbDelArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+        19: invokevirtual #733                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.limpiar:()V
+        22: aload_0
+        23: getfield      #99                 // Field jbAlArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+        26: invokevirtual #733                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.limpiar:()V
+        29: aload_0
+        30: getfield      #114                // Field jbmClasificaciones:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion;
+        33: invokevirtual #734                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion.limpiar:()V
+        36: aload_0
+        37: getfield      #192                // Field jbAlmacenes:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes;
+        40: invokevirtual #735                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes.limpiar:()V
+        43: aload_0
+        44: getfield      #334                // Field jbmMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca;
+        47: invokevirtual #736                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca.limpiar:()V
+        50: aload_0
+        51: getfield      #344                // Field jbmProveedores:Lcom/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor;
+        54: invokevirtual #737                // Method com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor.limpiar:()V
+        57: invokestatic  #738                // Method java/util/Calendar.getInstance:()Ljava/util/Calendar;
+        60: astore_1
+        61: aload_0
+        62: getfield      #284                // Field dpkFechaFin:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        65: aload_1
+        66: invokevirtual #744                // Method java/util/Calendar.getTime:()Ljava/util/Date;
+        69: invokestatic  #561                // Method com/macnt/v2/app/utileria/Utilerias.getDateFinDia:(Ljava/util/Date;)Ljava/util/Date;
+        72: invokevirtual #747                // Method com/macnt/v2/personalizados/PJXDatePicker.setDate:(Ljava/util/Date;)V
+        75: aload_1
+        76: iconst_5
+        77: iconst_1
+        78: invokevirtual #751                // Method java/util/Calendar.set:(II)V
+        81: aload_0
+        82: getfield      #277                // Field dpkFechaInicio:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        85: aload_1
+        86: invokevirtual #744                // Method java/util/Calendar.getTime:()Ljava/util/Date;
+        89: invokestatic  #548                // Method com/macnt/v2/app/utileria/Utilerias.getDateInicioDia:(Ljava/util/Date;)Ljava/util/Date;
+        92: invokevirtual #747                // Method com/macnt/v2/personalizados/PJXDatePicker.setDate:(Ljava/util/Date;)V
+        95: aload_0
+        96: getfield      #142                // Field pnlAdicionalesArticulos:Lcom/macnt/gen/adicionales/TablaAdicionalesArticulos;
+        99: invokevirtual #754                // Method com/macnt/gen/adicionales/TablaAdicionalesArticulos.limpiarValores:()V
+       102: aload_0
+       103: getfield      #151                // Field pnlAdicionalesClasificacion:Lcom/macnt/gen/adicionales/TablaAdicionalesClasificacion;
+       106: invokevirtual #757                // Method com/macnt/gen/adicionales/TablaAdicionalesClasificacion.limpiarValores:()V
+       109: aload_0
+       110: getfield      #158                // Field pnlAdicionalesAlmacen:Lcom/macnt/gen/adicionales/TablaAdicionalesAlmacen;
+       113: invokevirtual #758                // Method com/macnt/gen/adicionales/TablaAdicionalesAlmacen.limpiarValores:()V
+       116: aload_0
+       117: getfield      #319                // Field txtDescripcionCorta:Ljavax/swing/JTextField;
+       120: ldc_w         #393                // String
+       123: invokevirtual #759                // Method javax/swing/JTextField.setText:(Ljava/lang/String;)V
+       126: return
+      LineNumberTable:
+        line 483: 0
+        line 484: 8
+        line 485: 15
+        line 486: 22
+        line 487: 29
+        line 488: 36
+        line 489: 43
+        line 490: 50
+        line 491: 57
+        line 492: 61
+        line 493: 75
+        line 494: 81
+        line 495: 95
+        line 496: 102
+        line 497: 109
+        line 498: 116
+        line 499: 126
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     127     0  this   Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+           61      66     1 calendar   Ljava/util/Calendar;
+
+  public void setParametrosQuery(com.macnt.query.ParametrosQuery);
+    descriptor: (Lcom/macnt/query/ParametrosQuery;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=11, args_size=2
+         0: ldc_w         #530                // String com.macnt.inv.domain.InvArticulo
+         3: astore_2
+         4: ldc_w         #532                // String com.macnt.inv.domain.InvKardex
+         7: astore_3
+         8: aload_0
+         9: getfield      #79                 // Field jbDelArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+        12: aload_1
+        13: aload_2
+        14: invokedynamic #605,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        19: getstatic     #542                // Field com/macnt/query/Operador.MAYOR_O_IGUAL:Lcom/macnt/query/Operador;
+        22: ldc_w         #630                // class java/lang/String
+        25: invokevirtual #760                // Method com/macnt/query/ParametrosQuery.findValorWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+        28: aconst_null
+        29: invokevirtual #251                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        32: checkcast     #630                // class java/lang/String
+        35: invokevirtual #764                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.setValorSeleccionadoPorClave:(Ljava/lang/String;)V
+        38: aload_0
+        39: getfield      #99                 // Field jbAlArticulo:Lcom/macnt/v2/inv/busqueda/JBuscadorArticulos;
+        42: aload_1
+        43: aload_2
+        44: invokedynamic #605,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        49: getstatic     #558                // Field com/macnt/query/Operador.MENOR_O_IGUAL:Lcom/macnt/query/Operador;
+        52: ldc_w         #630                // class java/lang/String
+        55: invokevirtual #760                // Method com/macnt/query/ParametrosQuery.findValorWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+        58: aconst_null
+        59: invokevirtual #251                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        62: checkcast     #630                // class java/lang/String
+        65: invokevirtual #764                // Method com/macnt/v2/inv/busqueda/JBuscadorArticulos.setValorSeleccionadoPorClave:(Ljava/lang/String;)V
+        68: aload_1
+        69: aload_2
+        70: invokedynamic #635,  0            // InvokeDynamic #13:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        75: getstatic     #565                // Field com/macnt/query/Operador.IGUAL:Lcom/macnt/query/Operador;
+        78: ldc_w         #630                // class java/lang/String
+        81: invokevirtual #760                // Method com/macnt/query/ParametrosQuery.findValorWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+        84: aconst_null
+        85: invokevirtual #251                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        88: checkcast     #630                // class java/lang/String
+        91: astore        4
+        93: aload         4
+        95: ifnull        107
+        98: aload_0
+        99: getfield      #319                // Field txtDescripcionCorta:Ljavax/swing/JTextField;
+       102: aload         4
+       104: invokevirtual #759                // Method javax/swing/JTextField.setText:(Ljava/lang/String;)V
+       107: aload_1
+       108: aload_3
+       109: invokedynamic #578,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       114: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       117: ldc           #238                // class java/util/List
+       119: invokevirtual #760                // Method com/macnt/query/ParametrosQuery.findValorWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+       122: getstatic     #767                // Field java/util/Collections.EMPTY_LIST:Ljava/util/List;
+       125: invokevirtual #251                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+       128: checkcast     #238                // class java/util/List
+       131: astore        5
+       133: aload         5
+       135: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       140: ifne          202
+       143: aload         5
+       145: invokeinterface #581,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       150: invokedynamic #772,  0            // InvokeDynamic #19:apply:()Ljava/util/function/Function;
+       155: invokeinterface #586,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       160: invokestatic  #592                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+       163: invokeinterface #598,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       168: checkcast     #238                // class java/util/List
+       171: astore        6
+       173: aload_0
+       174: getfield      #192                // Field jbAlmacenes:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes;
+       177: aload         6
+       179: invokevirtual #773                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleAlmacenes.setValoresPorID:(Ljava/util/List;)V
+       182: goto          202
+       185: astore        6
+       187: getstatic     #777                // Field log:Lorg/slf4j/Logger;
+       190: aload         6
+       192: invokevirtual #169                // Method com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+       195: aload         6
+       197: invokeinterface #781,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       202: aload_1
+       203: aload_2
+       204: invokedynamic #617,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       209: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       212: ldc           #238                // class java/util/List
+       214: invokevirtual #760                // Method com/macnt/query/ParametrosQuery.findValorWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+       217: getstatic     #767                // Field java/util/Collections.EMPTY_LIST:Ljava/util/List;
+       220: invokevirtual #251                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+       223: checkcast     #238                // class java/util/List
+       226: astore        6
+       228: aload         6
+       230: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       235: ifne          297
+       238: aload         6
+       240: invokeinterface #581,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       245: invokedynamic #786,  0            // InvokeDynamic #20:apply:()Ljava/util/function/Function;
+       250: invokeinterface #586,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       255: invokestatic  #592                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+       258: invokeinterface #598,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       263: checkcast     #238                // class java/util/List
+       266: astore        7
+       268: aload_0
+       269: getfield      #334                // Field jbmMarca:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca;
+       272: aload         7
+       274: invokevirtual #787                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleInvMarca.setValoresPorID:(Ljava/util/List;)V
+       277: goto          297
+       280: astore        7
+       282: getstatic     #777                // Field log:Lorg/slf4j/Logger;
+       285: aload         7
+       287: invokevirtual #169                // Method com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+       290: aload         7
+       292: invokeinterface #781,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       297: aload_1
+       298: aload_2
+       299: invokedynamic #623,  0            // InvokeDynamic #11:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       304: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       307: ldc           #238                // class java/util/List
+       309: invokevirtual #760                // Method com/macnt/query/ParametrosQuery.findValorWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+       312: getstatic     #767                // Field java/util/Collections.EMPTY_LIST:Ljava/util/List;
+       315: invokevirtual #251                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+       318: checkcast     #238                // class java/util/List
+       321: astore        7
+       323: aload         7
+       325: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       330: ifne          392
+       333: aload         7
+       335: invokeinterface #581,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       340: invokedynamic #788,  0            // InvokeDynamic #21:apply:()Ljava/util/function/Function;
+       345: invokeinterface #586,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       350: invokestatic  #592                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+       353: invokeinterface #598,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       358: checkcast     #238                // class java/util/List
+       361: astore        8
+       363: aload_0
+       364: getfield      #344                // Field jbmProveedores:Lcom/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor;
+       367: aload         8
+       369: invokevirtual #789                // Method com/macnt/v2/com/busqueda/JBuscadorMultipleComProveedor.setValoresPorID:(Ljava/util/List;)V
+       372: goto          392
+       375: astore        8
+       377: getstatic     #777                // Field log:Lorg/slf4j/Logger;
+       380: aload         8
+       382: invokevirtual #169                // Method com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+       385: aload         8
+       387: invokeinterface #781,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       392: aload_1
+       393: invokevirtual #692                // Method com/macnt/query/ParametrosQuery.getPropiedades:()Ljava/util/Map;
+       396: ldc_w         #703                // String tipoFiltrado
+       399: invokeinterface #790,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       404: astore        8
+       406: aload         8
+       408: ifnull        426
+       411: aload_0
+       412: getfield      #41                 // Field cmbFiltroMovimientos:Lcom/macnt/v2/personalizados/PJComboBox;
+       415: aload         8
+       417: invokevirtual #709                // Method java/lang/Object.toString:()Ljava/lang/String;
+       420: invokestatic  #792                // Method com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento.valueOf:(Ljava/lang/String;)Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;
+       423: invokevirtual #796                // Method com/macnt/v2/personalizados/PJComboBox.setSelectedItem:(Ljava/lang/Object;)V
+       426: aload_1
+       427: aload_2
+       428: invokedynamic #615,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       433: getstatic     #579                // Field com/macnt/query/Operador.IN:Lcom/macnt/query/Operador;
+       436: ldc           #238                // class java/util/List
+       438: invokevirtual #760                // Method com/macnt/query/ParametrosQuery.findValorWhere:(Ljava/lang/String;Lcom/macnt/query/Operador;Ljava/lang/Class;)Ljava/util/Optional;
+       441: getstatic     #767                // Field java/util/Collections.EMPTY_LIST:Ljava/util/List;
+       444: invokevirtual #251                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+       447: checkcast     #238                // class java/util/List
+       450: astore        9
+       452: aload         9
+       454: invokeinterface #237,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       459: ifne          513
+       462: aload_0
+       463: getfield      #23                 // Field consumidorClasificaciones:Lcom/macnt/rest/ConsumidorRestful;
+       466: aload         9
+       468: invokedynamic #800,  0            // InvokeDynamic #22:accept:(Ljava/util/List;)Ljava/util/function/Consumer;
+       473: invokevirtual #804                // Method com/macnt/rest/ConsumidorRestful.getAll:(Ljava/util/function/Consumer;)[Ljava/lang/Object;
+       476: checkcast     #667                // class "[Lcom/macnt/inv/dto/InvClasificacionDTO;"
+       479: invokestatic  #231                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+       482: astore        10
+       484: aload_0
+       485: getfield      #114                // Field jbmClasificaciones:Lcom/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion;
+       488: aload         10
+       490: invokevirtual #807                // Method com/macnt/v2/inv/busqueda/JBuscadorMultipleInvClasificacion.setValoresSeleccionados:(Ljava/util/List;)V
+       493: goto          513
+       496: astore        10
+       498: getstatic     #777                // Field log:Lorg/slf4j/Logger;
+       501: aload         10
+       503: invokevirtual #169                // Method com/macnt/exception/MacronnectServerException.getMessage:()Ljava/lang/String;
+       506: aload         10
+       508: invokeinterface #781,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       513: return
+      Exception table:
+         from    to  target type
+           143   182   185   Class com/macnt/exception/MacronnectServerException
+           238   277   280   Class com/macnt/exception/MacronnectServerException
+           333   372   375   Class com/macnt/exception/MacronnectServerException
+           462   493   496   Class com/macnt/exception/MacronnectServerException
+      LineNumberTable:
+        line 504: 0
+        line 505: 4
+        line 507: 8
+        line 508: 29
+        line 507: 35
+        line 510: 38
+        line 511: 59
+        line 510: 65
+        line 513: 68
+        line 514: 85
+        line 515: 93
+        line 516: 98
+        line 519: 107
+        line 520: 125
+        line 521: 133
+        line 523: 143
+        line 524: 155
+        line 525: 160
+        line 526: 173
+        line 529: 182
+        line 527: 185
+        line 528: 187
+        line 532: 202
+        line 533: 220
+        line 534: 228
+        line 536: 238
+        line 537: 250
+        line 538: 255
+        line 539: 268
+        line 542: 277
+        line 540: 280
+        line 541: 282
+        line 545: 297
+        line 546: 315
+        line 547: 323
+        line 549: 333
+        line 550: 345
+        line 551: 350
+        line 552: 363
+        line 555: 372
+        line 553: 375
+        line 554: 377
+        line 558: 392
+        line 559: 406
+        line 560: 411
+        line 563: 426
+        line 564: 444
+        line 565: 452
+        line 567: 462
+        line 568: 484
+        line 571: 493
+        line 569: 496
+        line 570: 498
+        line 573: 513
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          173       9     6 almacenesSeleccionadosIds   Ljava/util/List;
+          187      15     6    ex   Lcom/macnt/exception/MacronnectServerException;
+          268       9     7 marcasSeleccionadasIds   Ljava/util/List;
+          282      15     7    ex   Lcom/macnt/exception/MacronnectServerException;
+          363       9     8 proveedoresSeleccionadosIds   Ljava/util/List;
+          377      15     8    ex   Lcom/macnt/exception/MacronnectServerException;
+          484       9    10 clasificaciones   Ljava/util/List;
+          498      15    10    ex   Lcom/macnt/exception/MacronnectServerException;
+            0     514     0  this   Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+            0     514     1 parametros   Lcom/macnt/query/ParametrosQuery;
+            4     510     2 rutaEntidad   Ljava/lang/String;
+            8     506     3 rutaKardex   Ljava/lang/String;
+           93     421     4 descripcionCorta   Ljava/lang/String;
+          133     381     5 almacenesSeleccionados   Ljava/util/List;
+          228     286     6 marcasSeleccionadas   Ljava/util/List;
+          323     191     7 proveedoresSeleccionados   Ljava/util/List;
+          406     108     8 tipoFiltrado   Ljava/lang/Object;
+          452      62     9 clasificacionesSeleccionadas   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+          173       9     6 almacenesSeleccionadosIds   Ljava/util/List<Ljava/lang/Long;>;
+          268       9     7 marcasSeleccionadasIds   Ljava/util/List<Ljava/lang/Long;>;
+          363       9     8 proveedoresSeleccionadosIds   Ljava/util/List<Ljava/lang/Long;>;
+          484       9    10 clasificaciones   Ljava/util/List<Lcom/macnt/inv/dto/InvClasificacionDTO;>;
+          133     381     5 almacenesSeleccionados   Ljava/util/List<*>;
+          228     286     6 marcasSeleccionadas   Ljava/util/List<*>;
+          323     191     7 proveedoresSeleccionados   Ljava/util/List<*>;
+          452      62     9 clasificacionesSeleccionadas   Ljava/util/List<*>;
+      StackMapTable: number_of_entries = 10
+        frame_type = 254 /* append */
+          offset_delta = 107
+          locals = [ class java/lang/String, class java/lang/String, class java/lang/String ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 77
+          locals = [ class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo, class com/macnt/query/ParametrosQuery, class java/lang/String, class java/lang/String, class java/lang/String, class java/util/List ]
+          stack = [ class com/macnt/exception/MacronnectServerException ]
+        frame_type = 16 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 77
+          locals = [ class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo, class com/macnt/query/ParametrosQuery, class java/lang/String, class java/lang/String, class java/lang/String, class java/util/List, class java/util/List ]
+          stack = [ class com/macnt/exception/MacronnectServerException ]
+        frame_type = 16 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 77
+          locals = [ class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo, class com/macnt/query/ParametrosQuery, class java/lang/String, class java/lang/String, class java/lang/String, class java/util/List, class java/util/List, class java/util/List ]
+          stack = [ class com/macnt/exception/MacronnectServerException ]
+        frame_type = 16 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 33
+          locals = [ class java/lang/Object ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 69
+          locals = [ class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo, class com/macnt/query/ParametrosQuery, class java/lang/String, class java/lang/String, class java/lang/String, class java/util/List, class java/util/List, class java/util/List, class java/lang/Object, class java/util/List ]
+          stack = [ class com/macnt/exception/MacronnectServerException ]
+        frame_type = 16 /* same */
+    MethodParameters:
+      Name                           Flags
+      parametros
+
+  public void setModoTareaProgramada(boolean);
+    descriptor: (Z)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #270                // Field lblFechaInicial:Ljavax/swing/JLabel;
+         4: iload_1
+         5: ifne          12
+         8: iconst_1
+         9: goto          13
+        12: iconst_0
+        13: invokevirtual #810                // Method javax/swing/JLabel.setEnabled:(Z)V
+        16: aload_0
+        17: getfield      #281                // Field lblFechaFinal:Ljavax/swing/JLabel;
+        20: iload_1
+        21: ifne          28
+        24: iconst_1
+        25: goto          29
+        28: iconst_0
+        29: invokevirtual #810                // Method javax/swing/JLabel.setEnabled:(Z)V
+        32: aload_0
+        33: getfield      #277                // Field dpkFechaInicio:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        36: iload_1
+        37: ifne          44
+        40: iconst_1
+        41: goto          45
+        44: iconst_0
+        45: invokevirtual #813                // Method com/macnt/v2/personalizados/PJXDatePicker.setEnabled:(Z)V
+        48: aload_0
+        49: getfield      #284                // Field dpkFechaFin:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        52: iload_1
+        53: ifne          60
+        56: iconst_1
+        57: goto          61
+        60: iconst_0
+        61: invokevirtual #813                // Method com/macnt/v2/personalizados/PJXDatePicker.setEnabled:(Z)V
+        64: return
+      LineNumberTable:
+        line 577: 0
+        line 578: 16
+        line 579: 32
+        line 580: 48
+        line 582: 64
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      65     0  this   Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+            0      65     1 modoTareaProgramada   Z
+      StackMapTable: number_of_entries = 8
+        frame_type = 76 /* same_locals_1_stack_item */
+          stack = [ class javax/swing/JLabel ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo, int ]
+          stack = [ class javax/swing/JLabel, int ]
+        frame_type = 78 /* same_locals_1_stack_item */
+          stack = [ class javax/swing/JLabel ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo, int ]
+          stack = [ class javax/swing/JLabel, int ]
+        frame_type = 78 /* same_locals_1_stack_item */
+          stack = [ class com/macnt/v2/personalizados/PJXDatePicker ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo, int ]
+          stack = [ class com/macnt/v2/personalizados/PJXDatePicker, int ]
+        frame_type = 78 /* same_locals_1_stack_item */
+          stack = [ class com/macnt/v2/personalizados/PJXDatePicker ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo, int ]
+          stack = [ class com/macnt/v2/personalizados/PJXDatePicker, int ]
+    MethodParameters:
+      Name                           Flags
+      modoTareaProgramada
+
+  public void aplicarPeriodo(com.macnt.gen.tareas.TipoPeriodo);
+    descriptor: (Lcom/macnt/gen/tareas/TipoPeriodo;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #277                // Field dpkFechaInicio:Lcom/macnt/v2/personalizados/PJXDatePicker;
+         4: aload_1
+         5: invokevirtual #814                // Method com/macnt/gen/tareas/TipoPeriodo.getFechaInicial:()Ljava/util/Date;
+         8: invokevirtual #747                // Method com/macnt/v2/personalizados/PJXDatePicker.setDate:(Ljava/util/Date;)V
+        11: aload_0
+        12: getfield      #284                // Field dpkFechaFin:Lcom/macnt/v2/personalizados/PJXDatePicker;
+        15: aload_1
+        16: invokevirtual #819                // Method com/macnt/gen/tareas/TipoPeriodo.getFechaFinal:()Ljava/util/Date;
+        19: invokevirtual #747                // Method com/macnt/v2/personalizados/PJXDatePicker.setDate:(Ljava/util/Date;)V
+        22: return
+      LineNumberTable:
+        line 586: 0
+        line 587: 11
+        line 589: 22
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      23     0  this   Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo;
+            0      23     1 tipoPeriodo   Lcom/macnt/gen/tareas/TipoPeriodo;
+    MethodParameters:
+      Name                           Flags
+      tipoPeriodo
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: ldc           #11                 // class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo
+         2: invokestatic  #855                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+         5: putstatic     #777                // Field log:Lorg/slf4j/Logger;
+         8: return
+      LineNumberTable:
+        line 40: 0
+}
+SourceFile: "FiltroReporteInvAuxiliarArticulo.java"
+RuntimeVisibleAnnotations:
+  0: #973()
+    org.springframework.stereotype.Component
+NestMembers:
+  com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento
+  com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoExistencia
+BootstrapMethods:
+  0: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #985 (Ljava/lang/Object;)Ljava/lang/Object;
+      #986 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$new$0:(Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;)Ljava/lang/String;
+      #989 (Lcom/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento;)Ljava/lang/String;
+  1: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #990 (Lcom/macnt/busqueda/BuscadorCambioEvent;)V
+      #991 REF_invokeVirtual com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.onArticuloCambio:(Lcom/macnt/busqueda/BuscadorCambioEvent;)V
+      #990 (Lcom/macnt/busqueda/BuscadorCambioEvent;)V
+  2: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1000 \u0001.fecha
+  3: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1002 \u0001.genStatus
+  4: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1004 \u0001.invAlmacen.id
+  5: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #985 (Ljava/lang/Object;)Ljava/lang/Object;
+      #1006 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$1:(Lcom/macnt/inv/dto/InvAlmacenDTO;)Ljava/lang/Long;
+      #1009 (Lcom/macnt/inv/dto/InvAlmacenDTO;)Ljava/lang/Long;
+  6: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1010 \u0001.clave
+  7: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #985 (Ljava/lang/Object;)Ljava/lang/Object;
+      #1012 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$2:(Lcom/macnt/inv/dto/InvClasificacionDTO;)Ljava/lang/String;
+      #1015 (Lcom/macnt/inv/dto/InvClasificacionDTO;)Ljava/lang/String;
+  8: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1016 \u0001.invClasificacion.claveCompleta
+  9: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1018 \u0001.invMarca.id
+  10: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #985 (Ljava/lang/Object;)Ljava/lang/Object;
+      #1020 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$3:(Lcom/macnt/inv/dto/InvMarcaDTO;)Ljava/lang/Long;
+      #1023 (Lcom/macnt/inv/dto/InvMarcaDTO;)Ljava/lang/Long;
+  11: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1024 \u0001.proveedorPrincipal.id
+  12: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #985 (Ljava/lang/Object;)Ljava/lang/Object;
+      #1026 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$4:(Lcom/macnt/com/dto/ComProveedorDTO;)Ljava/lang/Long;
+      #1029 (Lcom/macnt/com/dto/ComProveedorDTO;)Ljava/lang/Long;
+  13: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1030 \u0001.nombreCorto
+  14: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1032 \u0001.lstInvAdicionalArticulos
+  15: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1034 \u0001.invClasificacion.lstInvClasificacionAdicionales
+  16: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1036 \u0001.invAlmacen.lstInvAlmAdicionales
+  17: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1038 (Ljava/lang/Object;)J
+      #1040 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$getParametrosQuery$5:(Lcom/macnt/inv/dto/InvClasificacionDTO;)J
+      #1043 (Lcom/macnt/inv/dto/InvClasificacionDTO;)J
+  18: #994 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1044 \u0001.invClasificacion.id
+  19: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #985 (Ljava/lang/Object;)Ljava/lang/Object;
+      #1046 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$6:(Ljava/lang/Object;)Ljava/lang/Long;
+      #1049 (Ljava/lang/Object;)Ljava/lang/Long;
+  20: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #985 (Ljava/lang/Object;)Ljava/lang/Object;
+      #1050 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$7:(Ljava/lang/Object;)Ljava/lang/Long;
+      #1049 (Ljava/lang/Object;)Ljava/lang/Long;
+  21: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #985 (Ljava/lang/Object;)Ljava/lang/Object;
+      #1053 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$8:(Ljava/lang/Object;)Ljava/lang/Long;
+      #1049 (Ljava/lang/Object;)Ljava/lang/Long;
+  22: #978 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #1056 (Ljava/lang/Object;)V
+      #1057 REF_invokeStatic com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo.lambda$setParametrosQuery$9:(Ljava/util/List;Lcom/macnt/rest/ParametrosRest;)V
+      #1060 (Lcom/macnt/rest/ParametrosRest;)V
+InnerClasses:
+  static final #1063= #48 of #11;         // TipoMovimiento=class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoMovimiento of class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo
+  public static #1066= #1064 of #132;     // Model=class com/macnt/filtro/bloques/JFiltroPorBloques$Model of class com/macnt/filtro/bloques/JFiltroPorBloques
+  static final #1067= #975 of #11;        // TipoExistencia=class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo$TipoExistencia of class com/macnt/v2/inv/reportes/FiltroReporteInvAuxiliarArticulo
+  public static final #1072= #1068 of #1070; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

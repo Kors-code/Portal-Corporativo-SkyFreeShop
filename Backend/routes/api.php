@@ -72,10 +72,10 @@ Route::get('/v1/ping', function () {
         Route::middleware('auth:sanctum')->group(function () {
             Route::get('me', [MobileAuthController::class, 'me']);
             Route::post('logout', [MobileAuthController::class, 'logout']);
-            Route::get('budgets', [BudgetController::class, 'index']);
-            Route::get('budgets/active', [BudgetController::class, 'active']);
-            Route::get('commissions/my', [CommissionReportController::class, 'myCommissions']);
-            Route::get('commissions/my/export', [CommissionReportController::class, 'myExport']);
+            Route::get('budgets', [\App\Http\Controllers\Api\BudgetContextController::class, 'index'])->middleware('budget.module');
+            Route::get('budgets/active', [\App\Http\Controllers\Api\BudgetContextController::class, 'active'])->middleware('budget.module');
+            Route::get('commissions/my', [CommissionReportController::class, 'myCommissions'])->middleware('permission:commissions.user.view');
+            Route::get('commissions/my/export', [CommissionReportController::class, 'myExport'])->middleware('permission:commissions.user.view');
         });
     });
 
@@ -193,25 +193,25 @@ Route::get('/v1/ping', function () {
     });
 
     Route::get('bank-imports', [BankImportBatchController::class, 'index'])
-        ->middleware('permission:accounting.bank-imports.view,imports.create');
+        ->middleware('permission:accounting.bank-imports.view');
     Route::post('bank-imports/import', [BankImportBatchController::class, 'import'])
-        ->middleware('permission:accounting.bank-imports.create,imports.create');
+        ->middleware('permission:accounting.bank-imports.create');
     Route::get('bank-imports/movements/audit', [BankImportBatchController::class, 'movementsAudit'])
-        ->middleware('permission:accounting.bank-imports.view,imports.create');
+        ->middleware('permission:accounting.bank-imports.view');
     Route::get('bank-imports/movements/export', [BankImportBatchController::class, 'exportMovements'])
-        ->middleware('permission:accounting.bank-imports.export,imports.manage');
+        ->middleware('permission:accounting.bank-imports.export');
     Route::get('bank-imports/movements', [BankImportBatchController::class, 'movements'])
-        ->middleware('permission:accounting.bank-imports.view,imports.create');
+        ->middleware('permission:accounting.bank-imports.view');
     Route::get('bank-imports/{id}', [BankImportBatchController::class, 'show'])
-        ->middleware('permission:accounting.bank-imports.view,imports.manage');
+        ->middleware('permission:accounting.bank-imports.view');
     Route::get('bank-imports/{id}/export', [BankImportBatchController::class, 'export'])
-        ->middleware('permission:accounting.bank-imports.export,imports.manage');
+        ->middleware('permission:accounting.bank-imports.export');
     Route::get('bank-imports/{id}/export-davibank', [BankImportBatchController::class, 'exportDavibank'])
-        ->middleware('permission:accounting.bank-imports.export,imports.manage');
+        ->middleware('permission:accounting.bank-imports.export');
     Route::delete('bank-imports/{id}', [BankImportBatchController::class, 'destroy'])
-        ->middleware('permission:accounting.bank-imports.manage,imports.manage');
+        ->middleware('permission:accounting.bank-imports.manage');
     Route::post('bank-imports/bulk-delete', [BankImportBatchController::class, 'bulkDestroy'])
-        ->middleware('permission:accounting.bank-imports.manage,imports.manage');
+        ->middleware('permission:accounting.bank-imports.manage');
 
     
     // SALES
@@ -303,14 +303,14 @@ Route::patch(
     // Budget 
         
     Route::get('/budgets', [BudgetController::class, 'index'])
-        ->middleware('permission:budget.view');
+        ->middleware('permission:budget.admin.view');
     Route::get('/budgets/active', [BudgetController::class, 'active'])
-        ->middleware('permission:budget.view');
-    Route::middleware('permission:budget.manage')->group(function () {
+        ->middleware('permission:budget.admin.view');
+    Route::middleware('permission:budget.edit')->group(function () {
         Route::post('/budgets', [BudgetController::class, 'store']);
         Route::put('/budgets/{id}', [BudgetController::class, 'update']);
-        Route::delete('/budgets/{id}', [BudgetController::class, 'destroy']);
     });
+    Route::delete('/budgets/{id}', [BudgetController::class, 'destroy'])->middleware('permission:budget.delete');
     Route::patch('/budgets/{id}/cashier-prize', [BudgetController::class, 'updateCashierPrize'])
         ->middleware('permission:budget.cashier.manage');
 

@@ -55,9 +55,9 @@ const entregaNav: NavItem[] = [
 ];
 
 const accountingNav: NavItem[] = [
-  { label: "Bancos", to: "/BankImportsManagerPage", permissions: ["accounting.bank-imports.view", "imports.create"] },
-  { label: "Movimientos", to: "/BankMovementsPage", permissions: ["accounting.bank-imports.view", "imports.create"] },
-  { label: "Davibank", to: "/davibank-converter", permissions: ["accounting.bank-imports.create", "imports.create"] },
+  { label: "Bancos", to: "/BankImportsManagerPage", permissions: ["accounting.bank-imports.view"] },
+  { label: "Movimientos", to: "/BankMovementsPage", permissions: ["accounting.bank-imports.view"] },
+  { label: "Davibank", to: "/davibank-converter", permissions: ["accounting.bank-imports.create"] },
 ];
 
 const peopleNav: NavItem[] = [
@@ -124,7 +124,7 @@ function resolveContext(pathname: string): NavContext {
       { label: "Presupuesto", to: "/budget", permissions: ["budget.admin.view"] },
       { label: "Inventario", to: "/inventarios/cobertura", permissions: ["inventarios.cobertura"] },
       { label: "Entregas", to: "/entregas", permissions: ["entregas.view"] },
-      { label: "Bancos", to: "/BankImportsManagerPage", permissions: ["accounting.bank-imports.view", "imports.create"] },
+      { label: "Bancos", to: "/BankImportsManagerPage", permissions: ["accounting.bank-imports.view"] },
       { label: "Personal", to: "/users", permissions: ["users.view"] },
     ],
   };

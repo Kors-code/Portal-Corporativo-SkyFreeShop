@@ -1,0 +1,81 @@
+[
+  {
+    "method": "POST",
+    "path": "/login",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 66,
+    "keys": [
+      "mensaje",
+      "estatus",
+      "ruta"
+    ],
+    "message": {
+      "mensaje": "Autenticado con éxito",
+      "estatus": 200
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/inventarios/almacenes",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 9796,
+    "count": 18
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/generales/monedas",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 1151,
+    "count": 3
+  },
+  {
+    "method": "POST",
+    "path": "/consulta/ventas/articulos",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 485844,
+    "keys": [
+      "clases_java",
+      "encabezados",
+      "valores",
+      "valoresSecundarios",
+      "informacion_adicional"
+    ],
+    "message": {}
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=0&fecha%5Bgte%5D=2026-10-19T00%3A00%3A00&fecha%5Blte%5D=2026-10-19T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 390000,
+    "count": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=200&fecha%5Bgte%5D=2026-10-19T00%3A00%3A00&fecha%5Blte%5D=2026-10-19T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 390136,
+    "count": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=400&fecha%5Bgte%5D=2026-10-19T00%3A00%3A00&fecha%5Blte%5D=2026-10-19T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 341290,
+    "count": 175
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ventas/documentos?limit=200&offset=600&fecha%5Bgte%5D=2026-10-19T00%3A00%3A00&fecha%5Blte%5D=2026-10-19T23%3A59%3A59",
+    "tenant": "COLOMBIA",
+    "status": 200,
+    "bytes": 2,
+    "count": 0
+  }
+]

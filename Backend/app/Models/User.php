@@ -56,6 +56,9 @@ class User extends Authenticatable
     // 🔥 MÉTODO CLAVE
     public function hasPermission($permission)
     {
+        if ($this->role === 'super_admin') {
+            return true;
+        }
         // 1. Permisos directos
         if ($this->permissions()->where('name', $permission)->exists()) {
             return true;
@@ -72,6 +75,9 @@ class User extends Authenticatable
     }
 public function getAllPermissions()
 {
+    if ($this->role === 'super_admin') {
+        return \App\Models\Permission::query()->get();
+    }
     $rolePermissions = collect();
 
     if ($this->roleModel) {

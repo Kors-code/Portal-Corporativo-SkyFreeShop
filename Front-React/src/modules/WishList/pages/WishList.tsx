@@ -1,6 +1,7 @@
 // CatalogMatchPage.tsx
 import { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
+import { hasPermission } from '../../../auth/auth';
 
 type Category = { id: string | number; name: string };
 type CatalogProduct = { id: number; product?: string; brand?: string; sku?: string; category?: string };
@@ -159,6 +160,7 @@ async function loadSellers() {
 
   // unified send
   async function handleEnviar() {
+    if (!hasPermission('wishlist.create')) return;
     setError(null);
 
     const key = cooldownKeyForSelection();
@@ -262,7 +264,7 @@ async function loadSellers() {
   // disable enviar when saving or current selection is cooling
   const currentKey = cooldownKeyForSelection();
   const currentRemaining = getRemainingSeconds(currentKey);
-  const enviarDisabled = saving || (currentRemaining > 0);
+  const enviarDisabled = !hasPermission('wishlist.create') || saving || (currentRemaining > 0);
 
   return (
     
@@ -436,6 +438,7 @@ async function loadSellers() {
       </div>
 
       {/* Enviar */}
+      {!hasPermission('wishlist.create') && <p className="mt-4 text-sm text-gray-600">Tu acceso permite consultar. No permite registrar solicitudes o selecciones.</p>}
       <div className="flex justify-end mt-4">
         <button
           onClick={handleEnviar}

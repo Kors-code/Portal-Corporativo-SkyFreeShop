@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
 import api from '../../../api/axios'; // tu instancia axios (baseURL '/api')
 import type { AxiosResponse, CancelTokenSource } from 'axios';
 import * as XLSX from 'xlsx';
+import { hasPermission } from '../../../auth/auth';
 
 /** Tipos */
 type Leader = {
@@ -35,6 +36,8 @@ const debounceMs = 600;
 
 /** Componente */
 export default function CommissionLeadersDashboard(): JSX.Element {
+  const canManage = hasPermission('budget.leader.manage');
+  const canEditSplit = hasPermission('budget.commissions.manage');
   // data
   const [budgets, setBudgets] = useState<BudgetItem[]>([]);
   const [leaders, setLeaders] = useState<Leader[]>([]);
@@ -83,7 +86,7 @@ export default function CommissionLeadersDashboard(): JSX.Element {
   }
 
   async function loadAbsences(leaderId:number) {
-    const res = await api.get(`/commission-leaders/${leaderId}/absences`);
+    const res = await api.get(`/budget/supervision/leaders/${leaderId}/absences`);
     return res.data?.data ?? [];
   }
 
@@ -93,9 +96,9 @@ export default function CommissionLeadersDashboard(): JSX.Element {
       setLoading(true);
       try {
         const [bRes, lRes, cRes] = await Promise.all([
-          api.get('/budgets'),
-          api.get('/commission-leaders'),
-          api.get('/commission-leaders/config').catch(() => ({ data: DEFAULT_CONFIG })),
+          api.get('/budget/context/targets'),
+          api.get('/budget/supervision/leaders'),
+          api.get('/budget/supervision/leaders/config').catch(() => ({ data: DEFAULT_CONFIG })),
         ]);
 
         // budgets: adapt payload
@@ -173,7 +176,9 @@ export default function CommissionLeadersDashboard(): JSX.Element {
         }
 
         const axiosOpts = source ? { cancelToken: source.token } : {};
-        const res: AxiosResponse = await api.post('/commission-leaders/calculate', payload, axiosOpts);
+        const res: AxiosResponse = canManage
+          ? await api.post('/commission-leaders/calculate', payload, axiosOpts)
+          : await api.get('/budget/supervision/leaders/summary', { ...axiosOpts, params: { budget_id: selectedBudget } });
         setRawCalc(res.data ?? null);
 
         // si el response trae progress con split, actualizamos (solo si viene distinto)
@@ -225,7 +230,7 @@ export default function CommissionLeadersDashboard(): JSX.Element {
     debounceTimer.current = window.setTimeout(() => {
       void doCalculate();
     }, debounceMs);
-  }, [selectedBudget, usePersistedLeaders, arrivalsPct, departuresPct, trmAvg, leaders, config, cancelOngoing]);
+  }, [selectedBudget, usePersistedLeaders, arrivalsPct, departuresPct, trmAvg, leaders, config, cancelOngoing, canManage]);
 
   // recalcular automáticamente cuando cambie presupuesto, split, persist flag o TRM
   useEffect(() => {
@@ -246,7 +251,7 @@ export default function CommissionLeadersDashboard(): JSX.Element {
 
     (async () => {
       try {
-        const res = await api.get(`/commissions/store-split/${selectedBudget}`);
+        const res = await api.get(`/budget/supervision/leaders/${selectedBudget}/store-split`);
 
         if (res.data) {
           setArrivalsPct(Number(res.data.arrivals_pct ?? 60));
@@ -444,7 +449,7 @@ export default function CommissionLeadersDashboard(): JSX.Element {
     try {
       let absences = [];
       if (l.id) {
-        const res = await api.get(`/commission-leaders/${l.id}/absences`);
+        const res = await api.get(`/budget/supervision/leaders/${l.id}/absences`);
         absences = res.data?.data ?? [];
       }
 
@@ -477,7 +482,7 @@ export default function CommissionLeadersDashboard(): JSX.Element {
         await api.post(`/commission-leaders`, payload);
       }
       // reload leaders
-      const res = await api.get('/commission-leaders');
+      const res = await api.get('/budget/supervision/leaders');
       const items = res.data?.data ?? [];
       setLeaders(items.map((l:any) => ({
         id: l.id ?? null,
@@ -504,7 +509,7 @@ export default function CommissionLeadersDashboard(): JSX.Element {
     try {
       await api.delete(`/commission-leaders/${id}`);
       // reload
-      const res = await api.get('/commission-leaders');
+      const res = await api.get('/budget/supervision/leaders');
       setLeaders((res.data?.data ?? []).map((l:any) => ({ id: l.id, name: l.name, type: l.type, commission_pct: l.commission_pct ?? null, pdvs: ['DEPARTURES','ARRIVALS'], notes: l.notes ?? null, absences: l.absences ?? [] })));
       setShowLeaderModal(false);
       setEditingLeader(null);
@@ -691,10 +696,10 @@ export default function CommissionLeadersDashboard(): JSX.Element {
         </div>
 
         <div className="flex items-center gap-2">
-          <button onClick={() => { setShowConfigModal(true); }} className="px-3 py-1 border rounded bg-white">Configuración</button>
-          <button onClick={openNewLeaderModal} className="px-3 py-1 rounded bg-emerald-600 text-white">Nuevo líder</button>
+          <button disabled={!canManage} onClick={() => { setShowConfigModal(true); }} className="px-3 py-1 border rounded bg-white">Configuración</button>
+          <button disabled={!canManage} onClick={openNewLeaderModal} className="px-3 py-1 rounded bg-emerald-600 text-white">Nuevo líder</button>
           <button onClick={() => { triggerCalculate({ force: true }); }} className={`px-3 py-1 rounded ${calcLoading ? 'bg-gray-400' : 'bg-indigo-600 text-white'}`}>{calcLoading ? 'Calculando...' : 'Forzar recálculo'}</button>
-          <button onClick={() => setShowSplitModal(true)} className="px-3 py-1 border rounded bg-yellow-50">Editar % por tienda</button>
+          <button disabled={!canEditSplit} onClick={() => setShowSplitModal(true)} className="px-3 py-1 border rounded bg-yellow-50">Editar % por tienda</button>
         </div>
       </header>
 
@@ -730,6 +735,7 @@ export default function CommissionLeadersDashboard(): JSX.Element {
 
             <button
               onClick={() => setShowSplitModal(true)}
+              disabled={!canEditSplit}
               className="text-xs px-2 py-1 border rounded bg-white hover:bg-gray-100"
             >
               Editar
@@ -752,7 +758,7 @@ export default function CommissionLeadersDashboard(): JSX.Element {
         {leaders.length === 0 ? <div className="text-sm text-gray-500">No hay líderes guardados.</div> : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {leaders.map(l => (
-              <div key={String(l.id ?? l.name)} className="border rounded p-3 hover:shadow cursor-pointer" onClick={() => openEditLeaderModal(l)}>
+              <div key={String(l.id ?? l.name)} className="border rounded p-3 hover:shadow" onClick={() => { if (canManage) openEditLeaderModal(l); }}>
                 <div className="flex items-center justify-between">
                   <div className="font-medium">{l.name}</div>
                   <div className="text-xs text-gray-500">{l.type === 'type_a' ? 'Líder A' : 'Líder B'}</div>

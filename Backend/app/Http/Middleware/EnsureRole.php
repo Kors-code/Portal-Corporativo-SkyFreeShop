@@ -14,7 +14,7 @@ class EnsureRole
         }
 
         // Verifica si el rol del usuario está dentro de los roles permitidos
-        if (!in_array(Auth::user()->role, $roles)) {
+        if (Auth::user()->role !== 'super_admin' && !in_array(Auth::user()->role, $roles, true)) {
             abort(403, 'No tienes permisos para acceder a esta sección.');
         }
 

@@ -8,7 +8,7 @@
   <title>Document</title>
 </head>
 <body>
-<a href="{{ route('Disciplina.show') }}" class="btn-primary">⬅️ Retroceder</a>
+<a href="{{ auth()->user()->hasPermission('disciplines.create') ? route('Disciplina.show') : route('welcome') }}" class="btn-primary">⬅️ Retroceder</a>
 <link rel="stylesheet" href="{{ asset('Disciplina/css/ListDisciplinas.css') }}">
 
 <h1>📋 Disciplinas Positivas</h1>
@@ -90,7 +90,7 @@
                     <td>{{ $Llamado->detalle }}</td>
                     <td>
                         @if ($Llamado->ruta_pdf)
-                            <a href="{{ route('descargar.pdf', ['path' => $Llamado->ruta_pdf]) }}" class="link-download">📄 Descargar</a>
+                            <a href="{{ route('descargar.pdf', ['path' => $Llamado->ruta_pdf, 'cedula' => $Llamado->cedula]) }}" class="link-download">📄 Descargar</a>
                         @else
                             —
                         @endif

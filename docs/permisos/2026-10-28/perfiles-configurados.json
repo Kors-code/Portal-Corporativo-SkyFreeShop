@@ -1,0 +1,75 @@
+{
+    "seller": {
+        "label": "Seller",
+        "description": "Consulta sus ventas, comisiones y metas.",
+        "match": [
+            "portal.view",
+            "panel.view",
+            "advisor-info.view",
+            "commissions.user.view",
+            "commission_profiles.my.view",
+            "wishlist.view",
+            "wishlist.create"
+        ]
+    },
+    "lider": {
+        "label": "Líder",
+        "description": "Minutas, generación de disciplinas, consulta por cédula y lectura de ventas de asesores.",
+        "match": [
+            "portal.view",
+            "panel.view",
+            "entregas.view",
+            "entregas.manage",
+            "disciplines.create",
+            "disciplines.lookup",
+            "budget.commissions.view",
+            "advisor-info.view"
+        ]
+    },
+    "administrativo": {
+        "label": "Administrativo",
+        "description": "Solo acceso al portal. Los módulos se habilitan por permisos.",
+        "match": [
+            "portal.view",
+            "panel.view"
+        ]
+    },
+    "cashier": {
+        "label": "Cajero",
+        "description": "Info asesores y solicitudes de Wish List.",
+        "match": [
+            "portal.view",
+            "panel.view",
+            "advisor-info.view",
+            "wishlist.view",
+            "wishlist.create"
+        ]
+    },
+    "especializado": {
+        "label": "Especializado",
+        "description": "Consulta propia de comisiones de Montblanc y Parbel.",
+        "match": [
+            "portal.view",
+            "panel.view",
+            "advisor-info.view",
+            "commissions.asesorSpecialist.view"
+        ]
+    },
+    "degustador": {
+        "label": "Degustador",
+        "description": "Consulta sus perfiles y reglas de comisión asignados.",
+        "match": [
+            "portal.view",
+            "panel.view",
+            "advisor-info.view",
+            "commission_profiles.my.view"
+        ]
+    },
+    "super_admin": {
+        "label": "Super Admin",
+        "description": "Acceso completo y administración de permisos.",
+        "match": [
+            "*"
+        ]
+    }
+}

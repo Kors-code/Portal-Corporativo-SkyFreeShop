@@ -1,0 +1,51 @@
+{
+  "fecha": "2026-10-19",
+  "tenant": "COLOMBIA",
+  "criterio": "NOTA DE VENTA ACTIVA; total del documento, conciliado con partidas. Sin conversion monetaria. Fecha de documentos como referencia para el dia.",
+  "tiendas": [
+    {
+      "tienda": "COLS1",
+      "almacenes": [
+        {
+          "id": 3,
+          "clave": "COLS1",
+          "nombre": "MDE DF DEPARTURES"
+        }
+      ],
+      "moneda": "USD",
+      "ventas": 420,
+      "partidas": 986,
+      "unidades": "1251.0",
+      "total": "36287.63",
+      "subtotal_partidas": "36291.63",
+      "fecha_primera_venta": "2026-10-19T00:08:49",
+      "fecha_ultima_venta": "2026-10-19T23:57:18",
+      "canceladas_excluidas": 0
+    },
+    {
+      "tienda": "COLS2",
+      "almacenes": [
+        {
+          "id": 4,
+          "clave": "COLS2",
+          "nombre": "MDE DF ARRIVALS"
+        }
+      ],
+      "moneda": "USD",
+      "ventas": 89,
+      "partidas": 225,
+      "unidades": "329.0",
+      "total": "7189.39",
+      "subtotal_partidas": "7189.39",
+      "fecha_primera_venta": "2026-10-19T06:40:38",
+      "fecha_ultima_venta": "2026-10-19T22:57:54",
+      "canceladas_excluidas": 1
+    }
+  ],
+  "validacion": {
+    "ventas_activas_toda_empresa": 574,
+    "partidas_toda_empresa": 1314,
+    "importes_conciliados": true,
+    "ventas_de_las_mismas_fechas_en_ambas_rutas": true
+  }
+}

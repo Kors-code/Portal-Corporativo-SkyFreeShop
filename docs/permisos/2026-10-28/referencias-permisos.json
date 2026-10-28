@@ -1,0 +1,5109 @@
+{
+  "date": "2026-10-28",
+  "scope": [
+    "Backend/routes",
+    "Backend/app",
+    "Backend/resources/views",
+    "Backend/database/migrations",
+    "Backend/database/seeders",
+    "Front-React/src"
+  ],
+  "method": "Rutas registradas en Laravel + referencias literales en codigo y migraciones. No consulta catalogo ni asignaciones en produccion. Las referencias literales pueden ser configuracion, nombres de rutas coincidentes o comentarios; no todas son controles de autorizacion.",
+  "summary": [
+    {
+      "name": "accounting.bank-imports.create",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 2,
+      "literalReferences": 14
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 3,
+      "literalReferences": 10
+    },
+    {
+      "name": "accounting.bank-imports.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 2,
+      "literalReferences": 7
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 6,
+      "literalReferences": 30
+    },
+    {
+      "name": "accounting.view",
+      "status": "solo_configuracion_localizada",
+      "registeredRoutes": 0,
+      "literalReferences": 2
+    },
+    {
+      "name": "advisor-info.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 5,
+      "literalReferences": 19
+    },
+    {
+      "name": "budget.admin.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 1,
+      "literalReferences": 18
+    },
+    {
+      "name": "budget.advisors.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 4,
+      "literalReferences": 6
+    },
+    {
+      "name": "budget.advisors.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 6,
+      "literalReferences": 10
+    },
+    {
+      "name": "budget.cashier.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 3,
+      "literalReferences": 8
+    },
+    {
+      "name": "budget.cashier.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 7,
+      "literalReferences": 18
+    },
+    {
+      "name": "budget.commissions.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 19,
+      "literalReferences": 42
+    },
+    {
+      "name": "budget.commissions.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 16,
+      "literalReferences": 41
+    },
+    {
+      "name": "budget.leader.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 8,
+      "literalReferences": 11
+    },
+    {
+      "name": "budget.leader.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 4,
+      "literalReferences": 10
+    },
+    {
+      "name": "budget.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 4,
+      "literalReferences": 8
+    },
+    {
+      "name": "budget.specialists.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 1,
+      "literalReferences": 3
+    },
+    {
+      "name": "budget.specialists.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 3,
+      "literalReferences": 9
+    },
+    {
+      "name": "budget.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 2,
+      "literalReferences": 24
+    },
+    {
+      "name": "candidates.export",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 1,
+      "literalReferences": 2
+    },
+    {
+      "name": "candidates.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 15,
+      "literalReferences": 12
+    },
+    {
+      "name": "candidates.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 7,
+      "literalReferences": 10
+    },
+    {
+      "name": "commission_profiles.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 4,
+      "literalReferences": 9
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 1,
+      "literalReferences": 11
+    },
+    {
+      "name": "commission_profiles.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 5,
+      "literalReferences": 14
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 2,
+      "literalReferences": 12
+    },
+    {
+      "name": "commissions.user.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 3,
+      "literalReferences": 14
+    },
+    {
+      "name": "disciplines.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 3,
+      "literalReferences": 4
+    },
+    {
+      "name": "disciplines.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 10,
+      "literalReferences": 14
+    },
+    {
+      "name": "entregas.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 11,
+      "literalReferences": 14
+    },
+    {
+      "name": "entregas.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 15,
+      "literalReferences": 42
+    },
+    {
+      "name": "imports.create",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 20,
+      "literalReferences": 52
+    },
+    {
+      "name": "imports.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 12,
+      "literalReferences": 16
+    },
+    {
+      "name": "inventarios.alertas",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 16,
+      "literalReferences": 13
+    },
+    {
+      "name": "inventarios.alertas_cobertura",
+      "status": "historico_eliminado_en_migracion",
+      "registeredRoutes": 0,
+      "literalReferences": 1
+    },
+    {
+      "name": "inventarios.cobertura",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 5,
+      "literalReferences": 19
+    },
+    {
+      "name": "inventarios.importes",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 11,
+      "literalReferences": 20
+    },
+    {
+      "name": "inventory-alerts.manage",
+      "status": "historico_eliminado_en_migracion",
+      "registeredRoutes": 0,
+      "literalReferences": 3
+    },
+    {
+      "name": "inventory-alerts.view",
+      "status": "historico_eliminado_en_migracion",
+      "registeredRoutes": 0,
+      "literalReferences": 3
+    },
+    {
+      "name": "panel.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 4,
+      "literalReferences": 25
+    },
+    {
+      "name": "passenger-intelligence.forecast",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 1,
+      "literalReferences": 3
+    },
+    {
+      "name": "passenger-intelligence.import",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 3,
+      "literalReferences": 5
+    },
+    {
+      "name": "passenger-intelligence.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 9,
+      "literalReferences": 7
+    },
+    {
+      "name": "passenger-intelligence.signals.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 1,
+      "literalReferences": 3
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 13,
+      "literalReferences": 9
+    },
+    {
+      "name": "permissions.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 2,
+      "literalReferences": 4
+    },
+    {
+      "name": "permissions.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 4,
+      "literalReferences": 11
+    },
+    {
+      "name": "portal.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 3,
+      "literalReferences": 19
+    },
+    {
+      "name": "reports.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 4,
+      "literalReferences": 4
+    },
+    {
+      "name": "users.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 13,
+      "literalReferences": 15
+    },
+    {
+      "name": "users.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 7,
+      "literalReferences": 15
+    },
+    {
+      "name": "vacancies.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 7,
+      "literalReferences": 5
+    },
+    {
+      "name": "vacancies.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 2,
+      "literalReferences": 4
+    },
+    {
+      "name": "visualizations.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 25,
+      "literalReferences": 55
+    },
+    {
+      "name": "wishlist.manage",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 1,
+      "literalReferences": 5
+    },
+    {
+      "name": "wishlist.view",
+      "status": "exigido_en_rutas_registradas",
+      "registeredRoutes": 10,
+      "literalReferences": 26
+    }
+  ],
+  "occurrences": [
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/routes/api.php",
+      "line": 84,
+      "text": "Route::middleware('permission:advisor-info.view')->group(function () {"
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "file": "Backend/routes/api.php",
+      "line": 91,
+      "text": "Route::middleware('permission:passenger-intelligence.view')->group(function () {"
+    },
+    {
+      "name": "passenger-intelligence.import",
+      "file": "Backend/routes/api.php",
+      "line": 106,
+      "text": "Route::middleware('permission:passenger-intelligence.import')->group(function () {"
+    },
+    {
+      "name": "passenger-intelligence.manage",
+      "file": "Backend/routes/api.php",
+      "line": 112,
+      "text": "Route::middleware('permission:passenger-intelligence.manage')->group(function () {"
+    },
+    {
+      "name": "passenger-intelligence.manage",
+      "file": "Backend/routes/api.php",
+      "line": 123,
+      "text": "->middleware('permission:passenger-intelligence.manage,passenger-intelligence.forecast');"
+    },
+    {
+      "name": "passenger-intelligence.forecast",
+      "file": "Backend/routes/api.php",
+      "line": 123,
+      "text": "->middleware('permission:passenger-intelligence.manage,passenger-intelligence.forecast');"
+    },
+    {
+      "name": "passenger-intelligence.manage",
+      "file": "Backend/routes/api.php",
+      "line": 126,
+      "text": "->middleware('permission:passenger-intelligence.manage,passenger-intelligence.signals.manage');"
+    },
+    {
+      "name": "passenger-intelligence.signals.manage",
+      "file": "Backend/routes/api.php",
+      "line": 126,
+      "text": "->middleware('permission:passenger-intelligence.manage,passenger-intelligence.signals.manage');"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/routes/api.php",
+      "line": 128,
+      "text": "Route::middleware('permission:inventarios.importes')->group(function () {"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/routes/api.php",
+      "line": 136,
+      "text": "Route::middleware('permission:entregas.view')->group(function () {"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Backend/routes/api.php",
+      "line": 150,
+      "text": "Route::middleware('permission:entregas.manage')->group(function () {"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/api.php",
+      "line": 164,
+      "text": "Route::middleware('permission:imports.create')->group(function () {"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 170,
+      "text": "Route::middleware('permission:imports.manage')->group(function () {"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/api.php",
+      "line": 177,
+      "text": "Route::middleware('permission:users.manage')->group(function () {"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/api.php",
+      "line": 184,
+      "text": "Route::middleware('permission:imports.create')->group(function () {"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 190,
+      "text": "Route::middleware('permission:imports.manage')->group(function () {"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/api.php",
+      "line": 196,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/api.php",
+      "line": 196,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Backend/routes/api.php",
+      "line": 198,
+      "text": "->middleware('permission:accounting.bank-imports.create,imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/api.php",
+      "line": 198,
+      "text": "->middleware('permission:accounting.bank-imports.create,imports.create');"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/api.php",
+      "line": 200,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/api.php",
+      "line": 200,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Backend/routes/api.php",
+      "line": 202,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 202,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/api.php",
+      "line": 204,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/api.php",
+      "line": 204,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/api.php",
+      "line": 206,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 206,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Backend/routes/api.php",
+      "line": 208,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 208,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Backend/routes/api.php",
+      "line": 210,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 210,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 212,
+      "text": "->middleware('permission:accounting.bank-imports.manage,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 212,
+      "text": "->middleware('permission:accounting.bank-imports.manage,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 214,
+      "text": "->middleware('permission:accounting.bank-imports.manage,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/api.php",
+      "line": 214,
+      "text": "->middleware('permission:accounting.bank-imports.manage,imports.manage');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 223,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/api.php",
+      "line": 224,
+      "text": "Route::middleware('permission:budget.commissions.manage')->group(function () {"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 233,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 235,
+      "text": "->middleware('permission:budget.commissions.view,commissions.user.view');"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/routes/api.php",
+      "line": 235,
+      "text": "->middleware('permission:budget.commissions.view,commissions.user.view');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/api.php",
+      "line": 236,
+      "text": "Route::middleware('permission:budget.commissions.manage')->group(function () {"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/api.php",
+      "line": 244,
+      "text": "->middleware('permission:budget.cashier.view');"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/api.php",
+      "line": 246,
+      "text": "->middleware('permission:budget.cashier.view');"
+    },
+    {
+      "name": "budget.cashier.manage",
+      "file": "Backend/routes/api.php",
+      "line": 248,
+      "text": "->middleware('permission:budget.cashier.manage');"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Backend/routes/api.php",
+      "line": 252,
+      "text": "->middleware('permission:commission_profiles.my.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 254,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Backend/routes/api.php",
+      "line": 254,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 256,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Backend/routes/api.php",
+      "line": 256,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 258,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Backend/routes/api.php",
+      "line": 258,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 260,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Backend/routes/api.php",
+      "line": 260,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 262,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Backend/routes/api.php",
+      "line": 262,
+      "text": "->middleware('permission:budget.commissions.view,commission_profiles.view');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/api.php",
+      "line": 263,
+      "text": "Route::middleware('permission:budget.commissions.manage,commission_profiles.manage')->group(function () {"
+    },
+    {
+      "name": "commission_profiles.manage",
+      "file": "Backend/routes/api.php",
+      "line": 263,
+      "text": "Route::middleware('permission:budget.commissions.manage,commission_profiles.manage')->group(function () {"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 271,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 273,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/api.php",
+      "line": 275,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/api.php",
+      "line": 276,
+      "text": "Route::middleware('permission:budget.commissions.manage')->group(function () {"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/api.php",
+      "line": 282,
+      "text": "Route::middleware('permission:budget.commissions.manage')->group(function () {"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/routes/api.php",
+      "line": 288,
+      "text": "Route::middleware('permission:inventarios.importes')->group(function () {"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/routes/api.php",
+      "line": 294,
+      "text": "Route::middleware('permission:inventarios.cobertura')->group(function () {"
+    },
+    {
+      "name": "budget.cashier.manage",
+      "file": "Backend/routes/api.php",
+      "line": 301,
+      "text": ")->middleware('permission:budget.cashier.manage');"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/routes/api.php",
+      "line": 306,
+      "text": "->middleware('permission:budget.view');"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/routes/api.php",
+      "line": 308,
+      "text": "->middleware('permission:budget.view');"
+    },
+    {
+      "name": "budget.manage",
+      "file": "Backend/routes/api.php",
+      "line": 309,
+      "text": "Route::middleware('permission:budget.manage')->group(function () {"
+    },
+    {
+      "name": "budget.cashier.manage",
+      "file": "Backend/routes/api.php",
+      "line": 315,
+      "text": "->middleware('permission:budget.cashier.manage');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 324,
+      "text": ")->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/api.php",
+      "line": 330,
+      "text": ")->middleware('permission:budget.cashier.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/api.php",
+      "line": 336,
+      "text": ")->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/routes/web.php",
+      "line": 62,
+      "text": "->middleware(['auth', 'permission:portal.view']);"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/routes/web.php",
+      "line": 75,
+      "text": "->middleware(['auth', 'permission:portal.view']);"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/routes/web.php",
+      "line": 79,
+      "text": "->middleware(['auth', 'permission:portal.view']);"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 82,
+      "text": "->middleware(['auth', 'permission:users.manage', 'throttle:10,1'])"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 88,
+      "text": "->middleware(['auth', 'permission:users.manage', 'throttle:6,1'])"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 95,
+      "text": "->middleware(['auth', 'permission:accounting.bank-imports.create,imports.create', 'throttle:30,1'])"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 95,
+      "text": "->middleware(['auth', 'permission:accounting.bank-imports.create,imports.create', 'throttle:30,1'])"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/routes/web.php",
+      "line": 101,
+      "text": "->middleware('permission:inventarios.importes');"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/routes/web.php",
+      "line": 103,
+      "text": "->middleware('permission:inventarios.importes');"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/routes/web.php",
+      "line": 105,
+      "text": "->middleware('permission:inventarios.cobertura');"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/routes/web.php",
+      "line": 107,
+      "text": "->middleware('permission:inventarios.cobertura');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 109,
+      "text": "->middleware('permission:imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 111,
+      "text": "->middleware('permission:imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 113,
+      "text": "->middleware('permission:imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 115,
+      "text": "->middleware('permission:imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 117,
+      "text": "->middleware('permission:imports.create');"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/routes/web.php",
+      "line": 119,
+      "text": "->middleware('permission:inventarios.importes');"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/routes/web.php",
+      "line": 121,
+      "text": "->middleware('permission:inventarios.cobertura');"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/routes/web.php",
+      "line": 123,
+      "text": "->middleware('permission:inventarios.cobertura');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 184,
+      "text": "->middleware(['permission:candidates.manage']);"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 188,
+      "text": "->middleware(['permission:candidates.manage']);"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 192,
+      "text": "->middleware(['permission:users.manage'])->name('usuarios.create');"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 195,
+      "text": "->middleware(['permission:users.manage'])->name('users.store');"
+    },
+    {
+      "name": "users.view",
+      "file": "Backend/routes/web.php",
+      "line": 198,
+      "text": "->middleware(['permission:users.view'])->name('view-users');"
+    },
+    {
+      "name": "users.view",
+      "file": "Backend/routes/web.php",
+      "line": 201,
+      "text": "->middleware(['permission:users.view'])->name('ver_user');"
+    },
+    {
+      "name": "users.view",
+      "file": "Backend/routes/web.php",
+      "line": 206,
+      "text": "->middleware(['permission:users.view'])->name('users.index');"
+    },
+    {
+      "name": "users.view",
+      "file": "Backend/routes/web.php",
+      "line": 209,
+      "text": "->middleware(['permission:users.view'])->name('users.export');"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 212,
+      "text": "->middleware(['permission:users.manage'])->name('users.destroy');"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 215,
+      "text": "->middleware(['permission:users.manage'])->name('users.edit');"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 218,
+      "text": "->middleware(['permission:users.manage'])->name('users.update');"
+    },
+    {
+      "name": "users.view",
+      "file": "Backend/routes/web.php",
+      "line": 221,
+      "text": "->middleware(['permission:users.view'])->name('photo.show');"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Backend/routes/web.php",
+      "line": 228,
+      "text": "->middleware(['permission:candidates.view'])->name('candidatos.index');"
+    },
+    {
+      "name": "candidates.export",
+      "file": "Backend/routes/web.php",
+      "line": 231,
+      "text": "->middleware(['permission:candidates.export'])->name('candidatos.export');"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Backend/routes/web.php",
+      "line": 234,
+      "text": "->middleware(['permission:candidates.view'])->name('candidatos.cv');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 237,
+      "text": "->middleware(['permission:candidates.manage'])->name('candidatos.correo');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 240,
+      "text": "->middleware(['permission:candidates.manage'])->name('candidatos.rechazar');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 243,
+      "text": "->middleware(['permission:candidates.manage'])->name('candidatos.aprobar');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 246,
+      "text": "->middleware(['permission:candidates.manage'])->name('candidatos.visto');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 249,
+      "text": "->middleware(['permission:candidates.manage'])->name('candidatos.pendiente');"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Backend/routes/web.php",
+      "line": 252,
+      "text": "->middleware(['permission:candidates.view'])->name('panel.candidatos');"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Backend/routes/web.php",
+      "line": 255,
+      "text": "->middleware(['permission:candidates.view'])->name('candidatos.provenientes-correo');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 258,
+      "text": "->middleware(['permission:candidates.manage'])->name('candidatos.provenientes-correo.reasignar');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 261,
+      "text": "->middleware(['permission:candidates.manage'])->name('candidatos.provenientes-correo.visto');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 264,
+      "text": "->middleware(['permission:candidates.manage'])->name('candidatos.provenientes-correo.pendiente');"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Backend/routes/web.php",
+      "line": 267,
+      "text": "->middleware(['permission:candidates.view'])->name('candidatos.aprobados.list');"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Backend/routes/web.php",
+      "line": 270,
+      "text": "->middleware(['permission:candidates.view'])->name('candidatos.rechazados.list');"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Backend/routes/web.php",
+      "line": 273,
+      "text": "->middleware(['permission:candidates.view'])->name('candidatos.show');"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Backend/routes/web.php",
+      "line": 277,
+      "text": "->middleware(['permission:candidates.manage']);"
+    },
+    {
+      "name": "vacancies.manage",
+      "file": "Backend/routes/web.php",
+      "line": 280,
+      "text": "->middleware(['permission:vacancies.manage'])->name('vacante.create');"
+    },
+    {
+      "name": "vacancies.view",
+      "file": "Backend/routes/web.php",
+      "line": 283,
+      "text": "->middleware(['permission:vacancies.view'])->name('vacantes.index');"
+    },
+    {
+      "name": "vacancies.view",
+      "file": "Backend/routes/web.php",
+      "line": 286,
+      "text": "->middleware(['permission:vacancies.view'])->name('vacantes.inicio');"
+    },
+    {
+      "name": "vacancies.manage",
+      "file": "Backend/routes/web.php",
+      "line": 289,
+      "text": "->middleware(['permission:vacancies.manage'])->name('vacantes.store');"
+    },
+    {
+      "name": "vacancies.manage",
+      "file": "Backend/routes/web.php",
+      "line": 292,
+      "text": "->middleware(['permission:vacancies.manage'])->name('vacantes.habilitar');"
+    },
+    {
+      "name": "vacancies.manage",
+      "file": "Backend/routes/web.php",
+      "line": 296,
+      "text": "->middleware(['permission:vacancies.manage']);"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 299,
+      "text": "->middleware(['permission:users.manage'])->name('enviarVerificacion');"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 304,
+      "text": "->middleware(['permission:disciplines.view']);"
+    },
+    {
+      "name": "disciplines.manage",
+      "file": "Backend/routes/web.php",
+      "line": 307,
+      "text": "->middleware(['permission:disciplines.manage'])"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 311,
+      "text": "->middleware(['permission:disciplines.view'])"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 316,
+      "text": "->middleware(['permission:imports.create']);"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 320,
+      "text": "->middleware(['permission:imports.create']);"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 324,
+      "text": "->middleware(['permission:disciplines.view']);"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 328,
+      "text": "->middleware(['permission:disciplines.view']);"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 332,
+      "text": "->middleware(['permission:disciplines.view']);"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 336,
+      "text": "->middleware(['permission:disciplines.view']);"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 340,
+      "text": "->middleware(['permission:disciplines.view']);"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 344,
+      "text": "->middleware(['permission:disciplines.view']);"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 348,
+      "text": "->middleware(['permission:disciplines.view']);"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/routes/web.php",
+      "line": 352,
+      "text": "->middleware(['permission:disciplines.view']);"
+    },
+    {
+      "name": "disciplines.manage",
+      "file": "Backend/routes/web.php",
+      "line": 356,
+      "text": "->middleware(['permission:disciplines.manage']);"
+    },
+    {
+      "name": "disciplines.manage",
+      "file": "Backend/routes/web.php",
+      "line": 360,
+      "text": "->middleware(['permission:disciplines.manage']);"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/routes/web.php",
+      "line": 365,
+      "text": "->middleware(['permission:panel.view']);"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 380,
+      "text": "->middleware('permission:permissions.view');"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 383,
+      "text": "->middleware('permission:permissions.view');"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Backend/routes/web.php",
+      "line": 387,
+      "text": "->middleware('permission:budget.advisors.view');"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 391,
+      "text": "->middleware('permission:permissions.view');"
+    },
+    {
+      "name": "permissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 394,
+      "text": "->middleware('permission:permissions.manage');"
+    },
+    {
+      "name": "permissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 397,
+      "text": "->middleware('permission:permissions.manage');"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 400,
+      "text": "->middleware('permission:permissions.view');"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 404,
+      "text": "->middleware('permission:users.manage');"
+    },
+    {
+      "name": "users.view",
+      "file": "Backend/routes/web.php",
+      "line": 407,
+      "text": "->middleware('permission:users.view');"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 410,
+      "text": "->middleware('permission:users.manage');"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 413,
+      "text": "->middleware('permission:users.manage');"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 416,
+      "text": "->middleware('permission:users.manage');"
+    },
+    {
+      "name": "users.manage",
+      "file": "Backend/routes/web.php",
+      "line": 419,
+      "text": "->middleware('permission:users.manage');"
+    },
+    {
+      "name": "reports.view",
+      "file": "Backend/routes/web.php",
+      "line": 423,
+      "text": "->middleware('permission:reports.view');"
+    },
+    {
+      "name": "reports.view",
+      "file": "Backend/routes/web.php",
+      "line": 426,
+      "text": "->middleware('permission:reports.view');"
+    },
+    {
+      "name": "reports.view",
+      "file": "Backend/routes/web.php",
+      "line": 429,
+      "text": "->middleware('permission:reports.view');"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/web.php",
+      "line": 432,
+      "text": "->middleware('permission:budget.cashier.view');"
+    },
+    {
+      "name": "reports.view",
+      "file": "Backend/routes/web.php",
+      "line": 435,
+      "text": "->middleware('permission:reports.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 438,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 441,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 444,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 447,
+      "text": "->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 450,
+      "text": "->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 453,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 456,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 459,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 462,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 465,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 468,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 471,
+      "text": "->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 474,
+      "text": "->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 477,
+      "text": "->middleware('permission:visualizations.view');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 480,
+      "text": "->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 483,
+      "text": "->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 486,
+      "text": "->middleware(['permission:visualizations.view', 'ensure.role:super_admin']);"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/routes/web.php",
+      "line": 489,
+      "text": "Route::middleware(['permission:entregas.view'])->group(function () {"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Backend/routes/web.php",
+      "line": 503,
+      "text": "Route::middleware(['permission:entregas.manage'])->group(function () {"
+    },
+    {
+      "name": "budget.cashier.manage",
+      "file": "Backend/routes/web.php",
+      "line": 517,
+      "text": "->middleware('permission:budget.cashier.manage');"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/routes/web.php",
+      "line": 521,
+      "text": "->middleware('permission:budget.view');"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/routes/web.php",
+      "line": 524,
+      "text": "->middleware('permission:budget.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 527,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 530,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/web.php",
+      "line": 533,
+      "text": "->middleware('permission:budget.cashier.view');"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/web.php",
+      "line": 536,
+      "text": "->middleware('permission:budget.cashier.view');"
+    },
+    {
+      "name": "budget.manage",
+      "file": "Backend/routes/web.php",
+      "line": 539,
+      "text": "->middleware('permission:budget.manage');"
+    },
+    {
+      "name": "budget.manage",
+      "file": "Backend/routes/web.php",
+      "line": 542,
+      "text": "->middleware('permission:budget.manage');"
+    },
+    {
+      "name": "budget.manage",
+      "file": "Backend/routes/web.php",
+      "line": 545,
+      "text": "->middleware('permission:budget.manage');"
+    },
+    {
+      "name": "budget.cashier.manage",
+      "file": "Backend/routes/web.php",
+      "line": 548,
+      "text": "->middleware('permission:budget.cashier.manage');"
+    },
+    {
+      "name": "budget.manage",
+      "file": "Backend/routes/web.php",
+      "line": 551,
+      "text": "->middleware('permission:budget.manage');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 556,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 559,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 562,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 565,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 568,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/routes/web.php",
+      "line": 571,
+      "text": "->middleware('permission:commissions.user.view');"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/routes/web.php",
+      "line": 574,
+      "text": "->middleware('permission:commissions.user.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 577,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 580,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 583,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 586,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 589,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 592,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 595,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 598,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 603,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 606,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 609,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 612,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 615,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 618,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 622,
+      "text": "->middleware('permission:budget.commissions.view');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 625,
+      "text": "->middleware('permission:budget.commissions.manage');"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Backend/routes/web.php",
+      "line": 629,
+      "text": "->middleware('permission:budget.leader.view');"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Backend/routes/web.php",
+      "line": 632,
+      "text": "->middleware('permission:budget.leader.manage');"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Backend/routes/web.php",
+      "line": 635,
+      "text": "->middleware('permission:budget.leader.manage');"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Backend/routes/web.php",
+      "line": 638,
+      "text": "->middleware('permission:budget.leader.manage');"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Backend/routes/web.php",
+      "line": 641,
+      "text": "->middleware('permission:budget.leader.view');"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Backend/routes/web.php",
+      "line": 644,
+      "text": "->middleware('permission:budget.leader.manage');"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Backend/routes/web.php",
+      "line": 647,
+      "text": "->middleware('permission:budget.leader.manage');"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Backend/routes/web.php",
+      "line": 650,
+      "text": "->middleware('permission:budget.leader.view');"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Backend/routes/web.php",
+      "line": 653,
+      "text": "->middleware('permission:budget.leader.manage');"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Backend/routes/web.php",
+      "line": 656,
+      "text": "->middleware('permission:budget.leader.manage');"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Backend/routes/web.php",
+      "line": 659,
+      "text": "->middleware('permission:budget.leader.manage');"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/web.php",
+      "line": 665,
+      "text": "->middleware('permission:budget.cashier.view');"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/web.php",
+      "line": 668,
+      "text": "->middleware('permission:budget.cashier.view');"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Backend/routes/web.php",
+      "line": 671,
+      "text": "->middleware(['permission:commissions.asesorSpecialist.view']);"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Backend/routes/web.php",
+      "line": 674,
+      "text": "->middleware('permission:budget.advisors.view');"
+    },
+    {
+      "name": "budget.specialists.view",
+      "file": "Backend/routes/web.php",
+      "line": 677,
+      "text": "->middleware('permission:budget.specialists.view');"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Backend/routes/web.php",
+      "line": 680,
+      "text": "->middleware('permission:budget.advisors.view');"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Backend/routes/web.php",
+      "line": 683,
+      "text": "->middleware('permission:budget.advisors.view');"
+    },
+    {
+      "name": "budget.advisors.manage",
+      "file": "Backend/routes/web.php",
+      "line": 686,
+      "text": "->middleware('permission:budget.advisors.manage');"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Backend/routes/web.php",
+      "line": 689,
+      "text": "->middleware('permission:budget.advisors.view');"
+    },
+    {
+      "name": "budget.advisors.manage",
+      "file": "Backend/routes/web.php",
+      "line": 692,
+      "text": "->middleware('permission:budget.advisors.manage');"
+    },
+    {
+      "name": "budget.advisors.manage",
+      "file": "Backend/routes/web.php",
+      "line": 695,
+      "text": "->middleware('permission:budget.advisors.manage');"
+    },
+    {
+      "name": "budget.advisors.manage",
+      "file": "Backend/routes/web.php",
+      "line": 698,
+      "text": "->middleware('permission:budget.advisors.manage');"
+    },
+    {
+      "name": "budget.specialists.manage",
+      "file": "Backend/routes/web.php",
+      "line": 701,
+      "text": "->middleware('permission:budget.specialists.manage');"
+    },
+    {
+      "name": "budget.specialists.view",
+      "file": "Backend/routes/web.php",
+      "line": 704,
+      "text": "->middleware('permission:budget.specialists.view');"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 709,
+      "text": "->middleware('permission:wishlist.view');"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 712,
+      "text": "->middleware('permission:wishlist.view');"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 715,
+      "text": "->middleware('permission:wishlist.view');"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 718,
+      "text": "->middleware('permission:wishlist.view');"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 721,
+      "text": "->middleware('permission:wishlist.view');"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 724,
+      "text": "->middleware('permission:wishlist.view');"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 727,
+      "text": "->middleware('permission:wishlist.view');"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 730,
+      "text": "->middleware('permission:wishlist.view');"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 733,
+      "text": "->middleware('permission:wishlist.view');"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Backend/routes/web.php",
+      "line": 738,
+      "text": "Route::middleware(['permission:inventarios.alertas'])->prefix('inventory-alerts')->group(function () {"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Backend/routes/web.php",
+      "line": 748,
+      "text": "Route::middleware(['permission:inventarios.alertas'])->prefix('inventory-alerts')->group(function () {"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 760,
+      "text": "Route::middleware(['permission:imports.create'])->group(function () {"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/web.php",
+      "line": 768,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 768,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 770,
+      "text": "->middleware('permission:accounting.bank-imports.create,imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 770,
+      "text": "->middleware('permission:accounting.bank-imports.create,imports.create');"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/web.php",
+      "line": 772,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 772,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Backend/routes/web.php",
+      "line": 774,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/web.php",
+      "line": 774,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/web.php",
+      "line": 776,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 776,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.create');"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/web.php",
+      "line": 778,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/web.php",
+      "line": 778,
+      "text": "->middleware('permission:accounting.bank-imports.view,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Backend/routes/web.php",
+      "line": 780,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/web.php",
+      "line": 780,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Backend/routes/web.php",
+      "line": 782,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/web.php",
+      "line": 782,
+      "text": "->middleware('permission:accounting.bank-imports.export,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.manage",
+      "file": "Backend/routes/web.php",
+      "line": 784,
+      "text": "->middleware('permission:accounting.bank-imports.manage,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/web.php",
+      "line": 784,
+      "text": "->middleware('permission:accounting.bank-imports.manage,imports.manage');"
+    },
+    {
+      "name": "accounting.bank-imports.manage",
+      "file": "Backend/routes/web.php",
+      "line": 786,
+      "text": "->middleware('permission:accounting.bank-imports.manage,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/web.php",
+      "line": 786,
+      "text": "->middleware('permission:accounting.bank-imports.manage,imports.manage');"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Backend/routes/web.php",
+      "line": 788,
+      "text": "Route::middleware(['permission:imports.manage'])->group(function () {"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/routes/web.php",
+      "line": 803,
+      "text": "->middleware(['permission:panel.view']);"
+    },
+    {
+      "name": "users.view",
+      "file": "Backend/routes/web.php",
+      "line": 806,
+      "text": "->middleware(['permission:users.view']);"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/routes/web.php",
+      "line": 809,
+      "text": "->middleware(['permission:wishlist.view']);"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 812,
+      "text": "->middleware(['permission:imports.create']);"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/web.php",
+      "line": 815,
+      "text": "->middleware(['permission:accounting.bank-imports.view,imports.create']);"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 815,
+      "text": "->middleware(['permission:accounting.bank-imports.view,imports.create']);"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/routes/web.php",
+      "line": 817,
+      "text": "->middleware(['permission:accounting.bank-imports.view,imports.create']);"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 817,
+      "text": "->middleware(['permission:accounting.bank-imports.view,imports.create']);"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Backend/routes/web.php",
+      "line": 820,
+      "text": "->middleware(['permission:budget.admin.view']);"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/routes/web.php",
+      "line": 823,
+      "text": "->middleware(['permission:budget.commissions.view']);"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/web.php",
+      "line": 826,
+      "text": "->middleware(['permission:budget.cashier.view']);"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/routes/web.php",
+      "line": 829,
+      "text": "->middleware(['permission:budget.cashier.view']);"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 832,
+      "text": "->middleware(['permission:budget.commissions.manage']);"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Backend/routes/web.php",
+      "line": 835,
+      "text": "->middleware(['permission:commissions.asesorSpecialist.view']);"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/routes/web.php",
+      "line": 838,
+      "text": "->middleware(['permission:budget.commissions.manage']);"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Backend/routes/web.php",
+      "line": 841,
+      "text": "->middleware(['permission:budget.leader.view']);"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/routes/web.php",
+      "line": 844,
+      "text": "->middleware(['permission:inventarios.cobertura']);"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Backend/routes/web.php",
+      "line": 847,
+      "text": "->middleware(['permission:inventarios.alertas']);"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/routes/web.php",
+      "line": 850,
+      "text": "->middleware(['permission:inventarios.importes']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 855,
+      "text": "->middleware(['permission:visualizations.view']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 858,
+      "text": "->middleware(['permission:visualizations.view']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 861,
+      "text": "->middleware(['permission:visualizations.view']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 864,
+      "text": "->middleware(['permission:visualizations.view']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 867,
+      "text": "->middleware(['permission:visualizations.view']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 870,
+      "text": "->middleware(['permission:visualizations.view']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 873,
+      "text": "->middleware(['permission:visualizations.view']);"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/routes/web.php",
+      "line": 876,
+      "text": "->middleware(['permission:visualizations.view']);"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/routes/web.php",
+      "line": 879,
+      "text": "->middleware(['permission:advisor-info.view']);"
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "file": "Backend/routes/web.php",
+      "line": 882,
+      "text": "->middleware(['permission:passenger-intelligence.view']);"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/routes/web.php",
+      "line": 886,
+      "text": "->middleware(['permission:entregas.view']);"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/routes/web.php",
+      "line": 889,
+      "text": "->middleware(['permission:entregas.view']);"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Backend/routes/web.php",
+      "line": 892,
+      "text": "->middleware(['permission:entregas.manage']);"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/routes/web.php",
+      "line": 895,
+      "text": "->middleware(['permission:entregas.view']);"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/routes/web.php",
+      "line": 898,
+      "text": "->middleware(['permission:entregas.view']);"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/routes/web.php",
+      "line": 901,
+      "text": "->middleware(['permission:commissions.user.view']);"
+    },
+    {
+      "name": "wishlist.manage",
+      "file": "Backend/routes/web.php",
+      "line": 904,
+      "text": "->middleware(['permission:wishlist.manage']);"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Backend/routes/web.php",
+      "line": 907,
+      "text": "->middleware(['permission:budget.advisors.view']);"
+    },
+    {
+      "name": "budget.specialists.view",
+      "file": "Backend/routes/web.php",
+      "line": 910,
+      "text": "->middleware(['permission:budget.specialists.view']);"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/routes/web.php",
+      "line": 914,
+      "text": "->middleware(['permission:panel.view']);"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/routes/web.php",
+      "line": 926,
+      "text": "->middleware(['permission:imports.create']);"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/routes/web.php",
+      "line": 934,
+      "text": "})->middleware(['permission:panel.view']);"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/app/Http/Controllers/Api/CommissionReportController.php",
+      "line": 84,
+      "text": "return $user->hasPermission('budget.commissions.view')"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/app/Http/Controllers/Api/CommissionReportController.php",
+      "line": 85,
+      "text": "|| $user->hasPermission('budget.commissions.manage');"
+    },
+    {
+      "name": "budget.cashier.manage",
+      "file": "Backend/app/Http/Controllers/Api/ReportController.php",
+      "line": 55,
+      "text": "return $user->hasPermission('budget.cashier.manage');"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/app/Http/Controllers/EntregaController.php",
+      "line": 102,
+      "text": "return method_exists($user, 'hasPermission') && $user->hasPermission('entregas.view');"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Backend/app/Http/Controllers/EntregaController.php",
+      "line": 266,
+      "text": "? $user->hasPermission('entregas.manage')"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Backend/app/Http/Controllers/EntregaController.php",
+      "line": 309,
+      "text": "return method_exists($user, 'hasPermission') && $user->hasPermission('entregas.manage');"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 35,
+      "text": "'permissions' => ['commissions.user.view'],"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 41,
+      "text": "'permissions' => ['commissions.asesorSpecialist.view'],"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 47,
+      "text": "'permissions' => ['commission_profiles.my.view'],"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 53,
+      "text": "'permissions' => ['wishlist.view'],"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 75,
+      "text": "'permissions' => ['entregas.view'],"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 81,
+      "text": "'permissions' => ['entregas.view'],"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 93,
+      "text": "'permissions' => ['accounting.bank-imports.create', 'imports.create'],"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 93,
+      "text": "'permissions' => ['accounting.bank-imports.create', 'imports.create'],"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 99,
+      "text": "'permissions' => ['accounting.bank-imports.view', 'imports.create'],"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 99,
+      "text": "'permissions' => ['accounting.bank-imports.view', 'imports.create'],"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 105,
+      "text": "'permissions' => ['accounting.bank-imports.view', 'imports.create'],"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 105,
+      "text": "'permissions' => ['accounting.bank-imports.view', 'imports.create'],"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 117,
+      "text": "'permissions' => ['budget.commissions.manage'],"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 123,
+      "text": "'permissions' => ['budget.admin.view'],"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 129,
+      "text": "'permissions' => ['budget.commissions.view'],"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 135,
+      "text": "'permissions' => ['imports.create'],"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 147,
+      "text": "'permissions' => ['inventarios.cobertura'],"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 153,
+      "text": "'permissions' => ['inventarios.alertas'],"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 159,
+      "text": "'permissions' => ['inventarios.importes'],"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 171,
+      "text": "'permissions' => ['commissions.user.view'],"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 180,
+      "text": "'permissions' => ['commissions.asesorSpecialist.view'],"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 188,
+      "text": "'permissions' => ['commission_profiles.my.view'],"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 196,
+      "text": "'permissions' => ['wishlist.view'],"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 204,
+      "text": "'permissions' => ['budget.commissions.manage'],"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 212,
+      "text": "'permissions' => ['budget.admin.view'],"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 221,
+      "text": "'permissions' => ['budget.commissions.view'],"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 229,
+      "text": "'permissions' => ['imports.create'],"
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 246,
+      "text": "'permissions' => ['passenger-intelligence.view'],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 255,
+      "text": "'permissions' => ['visualizations.view'],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 263,
+      "text": "'permissions' => ['visualizations.view'],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 271,
+      "text": "'permissions' => ['visualizations.view'],"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 279,
+      "text": "'permissions' => ['inventarios.cobertura'],"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 288,
+      "text": "'permissions' => ['inventarios.alertas'],"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 296,
+      "text": "'permissions' => ['inventarios.importes'],"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 304,
+      "text": "'permissions' => ['accounting.bank-imports.create', 'imports.create'],"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 304,
+      "text": "'permissions' => ['accounting.bank-imports.create', 'imports.create'],"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 312,
+      "text": "'permissions' => ['accounting.bank-imports.view', 'imports.create'],"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 312,
+      "text": "'permissions' => ['accounting.bank-imports.view', 'imports.create'],"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 320,
+      "text": "'permissions' => ['accounting.bank-imports.view', 'imports.create'],"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 320,
+      "text": "'permissions' => ['accounting.bank-imports.view', 'imports.create'],"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 342,
+      "text": "'permissions' => ['entregas.view'],"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 350,
+      "text": "'permissions' => ['entregas.view'],"
+    },
+    {
+      "name": "users.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 358,
+      "text": "'permissions' => ['users.view'],"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 382,
+      "text": "'permissions' => ['commissions.asesorSpecialist.view'],"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 389,
+      "text": "'permissions' => ['commissions.user.view'],"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 405,
+      "text": "'permissions' => ['commissions.user.view'],"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 413,
+      "text": "'permissions' => ['budget.commissions.view'],"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 421,
+      "text": "'permissions' => ['budget.commissions.manage'],"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 429,
+      "text": "'permissions' => ['commission_profiles.my.view'],"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Backend/app/Http/Controllers/ShowInicioController.php",
+      "line": 437,
+      "text": "'permissions' => ['budget.admin.view'],"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 13,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 14,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 15,
+      "text": "'entregas.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 16,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 19,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 20,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 21,
+      "text": "'entregas.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 22,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 25,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 26,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 27,
+      "text": "'disciplines.view',"
+    },
+    {
+      "name": "imports.create",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 28,
+      "text": "'imports.create',"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 29,
+      "text": "'wishlist.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 30,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 31,
+      "text": "'entregas.view',"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 32,
+      "text": "'entregas.manage',"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 33,
+      "text": "'visualizations.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 36,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 37,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 38,
+      "text": "'budget.view',"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 39,
+      "text": "'commissions.user.view',"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 40,
+      "text": "'commission_profiles.my.view',"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 41,
+      "text": "'wishlist.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 42,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 45,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 46,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 47,
+      "text": "'budget.view',"
+    },
+    {
+      "name": "budget.specialists.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 48,
+      "text": "'budget.specialists.view',"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 49,
+      "text": "'commissions.asesorSpecialist.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 50,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 53,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 54,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 55,
+      "text": "'budget.view',"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 56,
+      "text": "'budget.cashier.view',"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 57,
+      "text": "'candidates.view',"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 58,
+      "text": "'wishlist.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 59,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 62,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 63,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 64,
+      "text": "'budget.admin.view',"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 65,
+      "text": "'budget.view',"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 66,
+      "text": "'budget.commissions.view',"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 67,
+      "text": "'budget.cashier.view',"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 68,
+      "text": "'budget.advisors.view',"
+    },
+    {
+      "name": "budget.specialists.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 69,
+      "text": "'budget.specialists.view',"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 70,
+      "text": "'commissions.asesorSpecialist.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/app/Services/RolePermissionPresetService.php",
+      "line": 71,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/database/migrations/2026_06_04_000001_add_visualizations_view_permission.php",
+      "line": 10,
+      "text": "$permissionId = DB::table('permissions')->where('name', 'visualizations.view')->value('id');"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/database/migrations/2026_06_04_000001_add_visualizations_view_permission.php",
+      "line": 14,
+      "text": "'name' => 'visualizations.view',"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Backend/database/migrations/2026_06_04_000001_add_visualizations_view_permission.php",
+      "line": 41,
+      "text": "$permissionId = DB::table('permissions')->where('name', 'visualizations.view')->value('id');"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/database/migrations/2026_06_04_000002_add_entregas_permissions.php",
+      "line": 12,
+      "text": "foreach (['entregas.view', 'entregas.manage'] as $permissionName) {"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Backend/database/migrations/2026_06_04_000002_add_entregas_permissions.php",
+      "line": 12,
+      "text": "foreach (['entregas.view', 'entregas.manage'] as $permissionName) {"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/database/migrations/2026_06_04_000002_add_entregas_permissions.php",
+      "line": 48,
+      "text": "->whereIn('name', ['entregas.view', 'entregas.manage'])"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Backend/database/migrations/2026_06_04_000002_add_entregas_permissions.php",
+      "line": 48,
+      "text": "->whereIn('name', ['entregas.view', 'entregas.manage'])"
+    },
+    {
+      "name": "inventory-alerts.view",
+      "file": "Backend/database/migrations/2026_07_10_000001_create_inventory_alerts_tables.php",
+      "line": 115,
+      "text": "->whereIn('name', ['inventory-alerts.view', 'inventory-alerts.manage'])"
+    },
+    {
+      "name": "inventory-alerts.manage",
+      "file": "Backend/database/migrations/2026_07_10_000001_create_inventory_alerts_tables.php",
+      "line": 115,
+      "text": "->whereIn('name', ['inventory-alerts.view', 'inventory-alerts.manage'])"
+    },
+    {
+      "name": "inventory-alerts.view",
+      "file": "Backend/database/migrations/2026_07_10_000001_create_inventory_alerts_tables.php",
+      "line": 129,
+      "text": "foreach (['inventory-alerts.view', 'inventory-alerts.manage'] as $permissionName) {"
+    },
+    {
+      "name": "inventory-alerts.manage",
+      "file": "Backend/database/migrations/2026_07_10_000001_create_inventory_alerts_tables.php",
+      "line": 129,
+      "text": "foreach (['inventory-alerts.view', 'inventory-alerts.manage'] as $permissionName) {"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/database/migrations/2026_07_22_000001_grant_entregas_view_to_administrativo.php",
+      "line": 12,
+      "text": "foreach (['panel.view', 'entregas.view'] as $permissionName) {"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/database/migrations/2026_07_22_000001_grant_entregas_view_to_administrativo.php",
+      "line": 12,
+      "text": "foreach (['panel.view', 'entregas.view'] as $permissionName) {"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/database/migrations/2026_07_22_000001_grant_entregas_view_to_administrativo.php",
+      "line": 48,
+      "text": "->whereIn('name', ['panel.view', 'entregas.view'])"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/database/migrations/2026_07_22_000001_grant_entregas_view_to_administrativo.php",
+      "line": 48,
+      "text": "->whereIn('name', ['panel.view', 'entregas.view'])"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/database/migrations/2026_07_22_000002_grant_entregas_view_to_admin_role.php",
+      "line": 12,
+      "text": "foreach (['panel.view', 'entregas.view'] as $permissionName) {"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/database/migrations/2026_07_22_000002_grant_entregas_view_to_admin_role.php",
+      "line": 12,
+      "text": "foreach (['panel.view', 'entregas.view'] as $permissionName) {"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/database/migrations/2026_07_22_000002_grant_entregas_view_to_admin_role.php",
+      "line": 48,
+      "text": "->whereIn('name', ['panel.view', 'entregas.view'])"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Backend/database/migrations/2026_07_22_000002_grant_entregas_view_to_admin_role.php",
+      "line": 48,
+      "text": "->whereIn('name', ['panel.view', 'entregas.view'])"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/database/migrations/2026_07_27_000001_add_inventory_module_permissions.php",
+      "line": 10,
+      "text": "foreach (['inventarios.cobertura', 'inventarios.alertas', 'inventarios.importes'] as $permissionName) {"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Backend/database/migrations/2026_07_27_000001_add_inventory_module_permissions.php",
+      "line": 10,
+      "text": "foreach (['inventarios.cobertura', 'inventarios.alertas', 'inventarios.importes'] as $permissionName) {"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/database/migrations/2026_07_27_000001_add_inventory_module_permissions.php",
+      "line": 10,
+      "text": "foreach (['inventarios.cobertura', 'inventarios.alertas', 'inventarios.importes'] as $permissionName) {"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/database/migrations/2026_07_27_000001_add_inventory_module_permissions.php",
+      "line": 26,
+      "text": "->whereIn('name', ['inventarios.cobertura', 'inventarios.alertas', 'inventarios.importes'])"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Backend/database/migrations/2026_07_27_000001_add_inventory_module_permissions.php",
+      "line": 26,
+      "text": "->whereIn('name', ['inventarios.cobertura', 'inventarios.alertas', 'inventarios.importes'])"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/database/migrations/2026_07_27_000001_add_inventory_module_permissions.php",
+      "line": 26,
+      "text": "->whereIn('name', ['inventarios.cobertura', 'inventarios.alertas', 'inventarios.importes'])"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Backend/database/migrations/2026_07_27_010000_sync_inventory_permissions.php",
+      "line": 9,
+      "text": "'inventarios.cobertura',"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Backend/database/migrations/2026_07_27_010000_sync_inventory_permissions.php",
+      "line": 10,
+      "text": "'inventarios.alertas',"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Backend/database/migrations/2026_07_27_010000_sync_inventory_permissions.php",
+      "line": 11,
+      "text": "'inventarios.importes',"
+    },
+    {
+      "name": "inventory-alerts.view",
+      "file": "Backend/database/migrations/2026_07_27_010000_sync_inventory_permissions.php",
+      "line": 37,
+      "text": "'inventory-alerts.view',"
+    },
+    {
+      "name": "inventory-alerts.manage",
+      "file": "Backend/database/migrations/2026_07_27_010000_sync_inventory_permissions.php",
+      "line": 38,
+      "text": "'inventory-alerts.manage',"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Backend/database/migrations/2026_07_27_020000_add_budget_admin_view_permission.php",
+      "line": 8,
+      "text": "private string $permission = 'budget.admin.view';"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 9,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 10,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 11,
+      "text": "'budget.view',"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 12,
+      "text": "'commissions.user.view',"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 13,
+      "text": "'wishlist.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 17,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 18,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "budget.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 19,
+      "text": "'budget.view',"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 20,
+      "text": "'budget.cashier.view',"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Backend/database/migrations/2026_07_28_000001_grant_seller_cashier_portal_permissions.php",
+      "line": 21,
+      "text": "'wishlist.view',"
+    },
+    {
+      "name": "accounting.view",
+      "file": "Backend/database/migrations/2026_07_30_030000_add_accounting_bank_permissions.php",
+      "line": 9,
+      "text": "'accounting.view',"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Backend/database/migrations/2026_07_30_030000_add_accounting_bank_permissions.php",
+      "line": 10,
+      "text": "'accounting.bank-imports.view',"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Backend/database/migrations/2026_07_30_030000_add_accounting_bank_permissions.php",
+      "line": 11,
+      "text": "'accounting.bank-imports.create',"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Backend/database/migrations/2026_07_30_030000_add_accounting_bank_permissions.php",
+      "line": 12,
+      "text": "'accounting.bank-imports.export',"
+    },
+    {
+      "name": "accounting.bank-imports.manage",
+      "file": "Backend/database/migrations/2026_07_30_030000_add_accounting_bank_permissions.php",
+      "line": 13,
+      "text": "'accounting.bank-imports.manage',"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Backend/database/migrations/2026_08_11_010000_add_budget_leader_permissions.php",
+      "line": 9,
+      "text": "'budget.leader.view',"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Backend/database/migrations/2026_08_11_010000_add_budget_leader_permissions.php",
+      "line": 10,
+      "text": "'budget.leader.manage',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Backend/database/migrations/2026_08_13_000001_add_advisor_info_permission.php",
+      "line": 8,
+      "text": "private string $permission = 'advisor-info.view';"
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "file": "Backend/database/migrations/2026_08_18_000001_create_passenger_intelligence_tables.php",
+      "line": 11,
+      "text": "'passenger-intelligence.view',"
+    },
+    {
+      "name": "passenger-intelligence.import",
+      "file": "Backend/database/migrations/2026_08_18_000001_create_passenger_intelligence_tables.php",
+      "line": 12,
+      "text": "'passenger-intelligence.import',"
+    },
+    {
+      "name": "passenger-intelligence.manage",
+      "file": "Backend/database/migrations/2026_08_18_000001_create_passenger_intelligence_tables.php",
+      "line": 13,
+      "text": "'passenger-intelligence.manage',"
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "file": "Backend/database/migrations/2026_08_18_000001_create_passenger_intelligence_tables.php",
+      "line": 136,
+      "text": "$this->grantToRoles([$permissionIds['passenger-intelligence.view']], $viewRoles);"
+    },
+    {
+      "name": "passenger-intelligence.import",
+      "file": "Backend/database/migrations/2026_08_18_000001_create_passenger_intelligence_tables.php",
+      "line": 138,
+      "text": "$permissionIds['passenger-intelligence.import'],"
+    },
+    {
+      "name": "passenger-intelligence.manage",
+      "file": "Backend/database/migrations/2026_08_18_000001_create_passenger_intelligence_tables.php",
+      "line": 139,
+      "text": "$permissionIds['passenger-intelligence.manage'],"
+    },
+    {
+      "name": "passenger-intelligence.forecast",
+      "file": "Backend/database/migrations/2026_08_27_000002_add_passenger_intelligence_ai_permissions.php",
+      "line": 9,
+      "text": "'passenger-intelligence.forecast',"
+    },
+    {
+      "name": "passenger-intelligence.signals.manage",
+      "file": "Backend/database/migrations/2026_08_27_000002_add_passenger_intelligence_ai_permissions.php",
+      "line": 10,
+      "text": "'passenger-intelligence.signals.manage',"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Backend/database/migrations/2026_09_04_000001_create_commission_profiles_tables.php",
+      "line": 66,
+      "text": "foreach (['commission_profiles.view', 'commission_profiles.manage'] as $permissionName) {"
+    },
+    {
+      "name": "commission_profiles.manage",
+      "file": "Backend/database/migrations/2026_09_04_000001_create_commission_profiles_tables.php",
+      "line": 66,
+      "text": "foreach (['commission_profiles.view', 'commission_profiles.manage'] as $permissionName) {"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Backend/database/migrations/2026_09_04_000001_create_commission_profiles_tables.php",
+      "line": 84,
+      "text": "->whereIn('name', ['commission_profiles.view', 'commission_profiles.manage'])"
+    },
+    {
+      "name": "commission_profiles.manage",
+      "file": "Backend/database/migrations/2026_09_04_000001_create_commission_profiles_tables.php",
+      "line": 84,
+      "text": "->whereIn('name', ['commission_profiles.view', 'commission_profiles.manage'])"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Backend/database/migrations/2026_10_14_000001_add_my_commission_profiles_permission.php",
+      "line": 8,
+      "text": "private const PERMISSION = 'commission_profiles.my.view';"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 33,
+      "text": "{ label: \"Presupuestos\", to: \"/budget\", permissions: [\"budget.admin.view\"] },"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 34,
+      "text": "{ label: \"Ventas asesores\", to: \"/CommissionCardsPage\", permissions: [\"budget.commissions.view\"] },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 35,
+      "text": "{ label: \"Categorias\", to: \"/commissions/categories\", permissions: [\"budget.commissions.manage\"] },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 36,
+      "text": "{ label: \"Configurar perfiles\", to: \"/commissions/profiles\", permissions: [\"budget.commissions.manage\", \"commission_profiles.manage\"] },"
+    },
+    {
+      "name": "commission_profiles.manage",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 36,
+      "text": "{ label: \"Configurar perfiles\", to: \"/commissions/profiles\", permissions: [\"budget.commissions.manage\", \"commission_profiles.manage\"] },"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 37,
+      "text": "{ label: \"Comisionables\", to: \"/commissions/profile-earners\", permissions: [\"budget.commissions.view\", \"commission_profiles.view\"] },"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 37,
+      "text": "{ label: \"Comisionables\", to: \"/commissions/profile-earners\", permissions: [\"budget.commissions.view\", \"commission_profiles.view\"] },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 38,
+      "text": "{ label: \"Especializados\", to: \"/commissions/DualCommissionAdmin\", permissions: [\"budget.commissions.manage\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 39,
+      "text": "{ label: \"Importar turnos y ventas\", to: \"/ImportsManagerPage\", permissions: [\"imports.create\"] },"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 43,
+      "text": "{ label: \"Cobertura\", to: \"/inventarios/cobertura\", permissions: [\"inventarios.cobertura\"] },"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 44,
+      "text": "{ label: \"Alertas\", to: \"/inventarios/alertas\", permissions: [\"inventarios.alertas\"] },"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 45,
+      "text": "{ label: \"Importar inventario\", to: \"/InventoryImportsManagerPage\", permissions: [\"inventarios.importes\"] },"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 46,
+      "text": "{ label: \"Catalogo\", to: \"/CatalogImportCard\", permissions: [\"inventarios.importes\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 50,
+      "text": "{ label: \"Panel entregas\", to: \"/entregas\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 51,
+      "text": "{ label: \"Nueva acta\", to: \"/entregas/nuevo\", permissions: [\"entregas.manage\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 52,
+      "text": "{ label: \"Recibir\", to: \"/entregas/recibir\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 53,
+      "text": "{ label: \"Activas\", to: \"/entregas/activas\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 54,
+      "text": "{ label: \"Listado\", to: \"/entregas/listado\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 58,
+      "text": "{ label: \"Bancos\", to: \"/BankImportsManagerPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 58,
+      "text": "{ label: \"Bancos\", to: \"/BankImportsManagerPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 59,
+      "text": "{ label: \"Movimientos\", to: \"/BankMovementsPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 59,
+      "text": "{ label: \"Movimientos\", to: \"/BankMovementsPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 60,
+      "text": "{ label: \"Davibank\", to: \"/davibank-converter\", permissions: [\"accounting.bank-imports.create\", \"imports.create\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 60,
+      "text": "{ label: \"Davibank\", to: \"/davibank-converter\", permissions: [\"accounting.bank-imports.create\", \"imports.create\"] },"
+    },
+    {
+      "name": "users.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 64,
+      "text": "{ label: \"Personal\", to: \"/users\", permissions: [\"users.view\"] },"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 65,
+      "text": "{ label: \"Permisos\", to: \"/AdminPermissionsPanel\", permissions: [\"permissions.view\"] },"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 66,
+      "text": "{ label: \"Wish List\", to: \"/CatalogMatchPage\", permissions: [\"wishlist.view\"] },"
+    },
+    {
+      "name": "wishlist.manage",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 67,
+      "text": "{ label: \"Admin Wish List\", to: \"/AdminWishList\", permissions: [\"wishlist.manage\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 71,
+      "text": "{ label: \"Hub\", to: \"/visualizaciones\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 72,
+      "text": "{ label: \"Daily sales\", to: \"/visualizaciones/cierre-caja\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 73,
+      "text": "{ label: \"Ventas tiendas\", to: \"/visualizaciones/ventas-tiendas\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 74,
+      "text": "{ label: \"Ventas asesores\", to: \"/visualizaciones/ventas-asesores\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 75,
+      "text": "{ label: \"Inventario\", to: \"/visualizaciones/inventario\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 124,
+      "text": "{ label: \"Presupuesto\", to: \"/budget\", permissions: [\"budget.admin.view\"] },"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 125,
+      "text": "{ label: \"Inventario\", to: \"/inventarios/cobertura\", permissions: [\"inventarios.cobertura\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 126,
+      "text": "{ label: \"Entregas\", to: \"/entregas\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 127,
+      "text": "{ label: \"Bancos\", to: \"/BankImportsManagerPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 127,
+      "text": "{ label: \"Bancos\", to: \"/BankImportsManagerPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "users.view",
+      "file": "Front-React/src/components/Navbar.tsx",
+      "line": 128,
+      "text": "{ label: \"Personal\", to: \"/users\", permissions: [\"users.view\"] },"
+    },
+    {
+      "name": "budget.manage",
+      "file": "Front-React/src/modules/budgets/pages/BudgetPage.tsx",
+      "line": 24,
+      "text": "const canManageBudgets = hasPermission('budget.manage');"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/budgets/pages/BudgetPage.tsx",
+      "line": 25,
+      "text": "const canManageCategories = hasPermission('budget.commissions.manage');"
+    },
+    {
+      "name": "passenger-intelligence.import",
+      "file": "Front-React/src/modules/passengerIntelligence/pages/PassengerIntelligencePage.tsx",
+      "line": 222,
+      "text": "const canImport = hasPermission(\"passenger-intelligence.import\");"
+    },
+    {
+      "name": "passenger-intelligence.manage",
+      "file": "Front-React/src/modules/passengerIntelligence/pages/PassengerIntelligencePage.tsx",
+      "line": 223,
+      "text": "const canManage = hasPermission(\"passenger-intelligence.manage\");"
+    },
+    {
+      "name": "passenger-intelligence.forecast",
+      "file": "Front-React/src/modules/passengerIntelligence/pages/PassengerIntelligencePage.tsx",
+      "line": 224,
+      "text": "const canForecast = canManage || hasPermission(\"passenger-intelligence.forecast\");"
+    },
+    {
+      "name": "passenger-intelligence.signals.manage",
+      "file": "Front-React/src/modules/passengerIntelligence/pages/PassengerIntelligencePage.tsx",
+      "line": 225,
+      "text": "const canManageSignals = canManage || hasPermission(\"passenger-intelligence.signals.manage\");"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 23,
+      "text": "{ label: \"Presupuestos\", to: \"/budget\", permissions: [\"budget.admin.view\"] },"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 24,
+      "text": "{ label: \"Ventas asesores\", to: \"/CommissionCardsPage\", permissions: [\"budget.commissions.view\"] },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 25,
+      "text": "{ label: \"Categorías\", to: \"/commissions/categories\", permissions: [\"budget.commissions.manage\"] },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 26,
+      "text": "{ label: \"Configurar perfiles\", to: \"/commissions/profiles\", permissions: [\"budget.commissions.manage\", \"commission_profiles.manage\"] },"
+    },
+    {
+      "name": "commission_profiles.manage",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 26,
+      "text": "{ label: \"Configurar perfiles\", to: \"/commissions/profiles\", permissions: [\"budget.commissions.manage\", \"commission_profiles.manage\"] },"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 27,
+      "text": "{ label: \"Comisionables\", to: \"/commissions/profile-earners\", permissions: [\"budget.commissions.view\", \"commission_profiles.view\"] },"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 27,
+      "text": "{ label: \"Comisionables\", to: \"/commissions/profile-earners\", permissions: [\"budget.commissions.view\", \"commission_profiles.view\"] },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 28,
+      "text": "{ label: \"Especializados\", to: \"/commissions/DualCommissionAdmin\", permissions: [\"budget.commissions.manage\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 29,
+      "text": "{ label: \"Importar turnos y ventas\", to: \"/ImportsManagerPage\", permissions: [\"imports.create\"] },"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 33,
+      "text": "{ label: \"Cobertura\", to: \"/inventarios/cobertura\", permissions: [\"inventarios.cobertura\"] },"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 34,
+      "text": "{ label: \"Alertas\", to: \"/inventarios/alertas\", permissions: [\"inventarios.alertas\"] },"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 35,
+      "text": "{ label: \"Importar inventario\", to: \"/InventoryImportsManagerPage\", permissions: [\"inventarios.importes\"] },"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 36,
+      "text": "{ label: \"Catálogo\", to: \"/CatalogImportCard\", permissions: [\"inventarios.importes\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 40,
+      "text": "{ label: \"Panel entregas\", to: \"/entregas\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 41,
+      "text": "{ label: \"Nueva acta\", to: \"/entregas/nuevo\", permissions: [\"entregas.manage\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 42,
+      "text": "{ label: \"Recibir\", to: \"/entregas/recibir\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 43,
+      "text": "{ label: \"Activas\", to: \"/entregas/activas\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 44,
+      "text": "{ label: \"Listado\", to: \"/entregas/listado\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 48,
+      "text": "{ label: \"Bancos\", to: \"/BankImportsManagerPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 48,
+      "text": "{ label: \"Bancos\", to: \"/BankImportsManagerPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 49,
+      "text": "{ label: \"Movimientos\", to: \"/BankMovementsPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 49,
+      "text": "{ label: \"Movimientos\", to: \"/BankMovementsPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 50,
+      "text": "{ label: \"Davibank\", to: \"/davibank-converter\", permissions: [\"accounting.bank-imports.create\", \"imports.create\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 50,
+      "text": "{ label: \"Davibank\", to: \"/davibank-converter\", permissions: [\"accounting.bank-imports.create\", \"imports.create\"] },"
+    },
+    {
+      "name": "users.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 54,
+      "text": "{ label: \"Personal\", to: \"/users\", permissions: [\"users.view\"] },"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 55,
+      "text": "{ label: \"Permisos\", to: \"/AdminPermissionsPanel\", permissions: [\"permissions.view\"] },"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 56,
+      "text": "{ label: \"Wish List\", to: \"/CatalogMatchPage\", permissions: [\"wishlist.view\"] },"
+    },
+    {
+      "name": "wishlist.manage",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 57,
+      "text": "{ label: \"Admin Wish List\", to: \"/AdminWishList\", permissions: [\"wishlist.manage\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 61,
+      "text": "{ label: \"Hub\", to: \"/visualizaciones\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 62,
+      "text": "{ label: \"Daily sales\", to: \"/visualizaciones/cierre-caja\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 63,
+      "text": "{ label: \"Ventas tiendas\", to: \"/visualizaciones/ventas-tiendas\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 64,
+      "text": "{ label: \"Ventas asesores\", to: \"/visualizaciones/ventas-asesores\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 65,
+      "text": "{ label: \"Inventario\", to: \"/visualizaciones/inventario\", permissions: [\"visualizations.view\"] },"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 106,
+      "text": "{ label: \"Presupuesto\", to: \"/budget\", permissions: [\"budget.admin.view\"] },"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 107,
+      "text": "{ label: \"Inventario\", to: \"/inventarios/cobertura\", permissions: [\"inventarios.cobertura\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 108,
+      "text": "{ label: \"Entregas\", to: \"/entregas\", permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 109,
+      "text": "{ label: \"Bancos\", to: \"/BankImportsManagerPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 109,
+      "text": "{ label: \"Bancos\", to: \"/BankImportsManagerPage\", permissions: [\"accounting.bank-imports.view\", \"imports.create\"] },"
+    },
+    {
+      "name": "users.view",
+      "file": "Front-React/src/modules/portal/moduleNav.ts",
+      "line": 110,
+      "text": "{ label: \"Personal\", to: \"/users\", permissions: [\"users.view\"] },"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 67,
+      "text": "{ id: \"mis-comisiones\", title: \"Mis comisiones\", description: \"Cumplimiento, ventas y comisiones del mes.\", href: \"/panel/CommisionsUser\", icon: TrendingUp, permissions: [\"commissions.user.view\"], keywords: \"asesores ventas\" },"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 68,
+      "text": "{ id: \"mis-comisiones-especialista\", title: \"Mis comisiones de especialista\", description: \"Vista personal para asesores especializados.\", href: \"/panel/commissions/SpecialistCommissionsPanel\", icon: BadgePercent, permissions: [\"commissions.asesorSpecialist.view\"], keywords: \"especializado\" },"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 69,
+      "text": "{ id: \"mis-metas\", title: \"Mis metas\", description: \"Perfiles asignados, metas y comisiones por presupuesto.\", href: \"/panel/commissions/my-profiles\", icon: Target, permissions: [\"commission_profiles.my.view\"], keywords: \"perfiles\" },"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 78,
+      "text": "{ id: \"presupuestos\", title: \"Presupuestos\", description: \"Crea, configura y administra presupuestos corporativos.\", href: \"/panel/budget\", icon: Wallet, permissions: [\"budget.admin.view\"], keywords: \"metas\" },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 79,
+      "text": "{ id: \"reglas-comision\", title: \"Reglas de comisión\", description: \"Comisiones por proveedor, categoría y personas asignadas.\", href: \"/panel/commissions/profiles\", icon: Scale, permissions: [\"budget.commissions.manage\", \"commission_profiles.manage\"], keywords: \"perfiles de comision\" },"
+    },
+    {
+      "name": "commission_profiles.manage",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 79,
+      "text": "{ id: \"reglas-comision\", title: \"Reglas de comisión\", description: \"Comisiones por proveedor, categoría y personas asignadas.\", href: \"/panel/commissions/profiles\", icon: Scale, permissions: [\"budget.commissions.manage\", \"commission_profiles.manage\"], keywords: \"perfiles de comision\" },"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 80,
+      "text": "{ id: \"desempeno-asesores\", title: \"Desempeño de asesores\", description: \"Ventas, KPI y comisiones por asesor.\", href: \"/panel/CommissionCardsPage\", icon: Gauge, permissions: [\"budget.commissions.view\"], keywords: \"kpi asesores\" },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 81,
+      "text": "{ id: \"carga-ventas\", title: \"Carga de ventas\", description: \"Importa ventas, consulta lotes y procesos cargados.\", href: \"/panel/ImportsManagerPage\", icon: FileUp, permissions: [\"imports.create\"], keywords: \"importes importar\" },"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 82,
+      "text": "{ id: \"info-asesores\", title: \"Info asesores\", description: \"Material informativo por proveedor.\", href: \"/panel/info-asesores\", icon: BookOpen, permissions: [\"advisor-info.view\"], keywords: \"documentos proveedores\" },"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 83,
+      "text": "{ id: \"lideres\", title: \"Comisiones de líderes\", description: \"Seguimiento de ventas y comisiones de líderes.\", href: \"/panel/commissions/CommissionLeadersPage\", icon: Users, permissions: [\"budget.leader.view\"], navOnly: true },"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 84,
+      "text": "{ id: \"wish-list\", title: \"Wish List\", description: \"Solicitudes de clientes, catálogo y coincidencias.\", href: \"/panel/CatalogMatchPage\", icon: Star, permissions: [\"wishlist.view\"], keywords: \"deseos catalogo\" },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 85,
+      "text": "{ id: \"categorias-comision\", title: \"Categorías\", description: \"Comisiones por categoría.\", href: \"/panel/commissions/categories\", icon: Scale, permissions: [\"budget.commissions.manage\"], navOnly: true },"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 86,
+      "text": "{ id: \"comisionables\", title: \"Comisionables\", description: \"Personas que comisionan por perfil.\", href: \"/panel/commissions/profile-earners\", icon: Users, permissions: [\"budget.commissions.view\", \"commission_profiles.view\"], navOnly: true },"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 86,
+      "text": "{ id: \"comisionables\", title: \"Comisionables\", description: \"Personas que comisionan por perfil.\", href: \"/panel/commissions/profile-earners\", icon: Users, permissions: [\"budget.commissions.view\", \"commission_profiles.view\"], navOnly: true },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 87,
+      "text": "{ id: \"especializados-admin\", title: \"Especializados\", description: \"Comisión dual de especializados.\", href: \"/panel/commissions/DualCommissionAdmin\", icon: BadgePercent, permissions: [\"budget.commissions.manage\"], navOnly: true },"
+    },
+    {
+      "name": "wishlist.manage",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 88,
+      "text": "{ id: \"admin-wish-list\", title: \"Admin Wish List\", description: \"Administración de la Wish List.\", href: \"/panel/AdminWishList\", icon: Star, permissions: [\"wishlist.manage\"], navOnly: true },"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 97,
+      "text": "{ id: \"cobertura\", title: \"Cobertura\", description: \"Días disponibles, riesgo y sugeridos por SKU y tienda.\", href: \"/panel/inventarios/cobertura\", icon: PackageSearch, permissions: [\"inventarios.cobertura\"], keywords: \"stock dias\" },"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 98,
+      "text": "{ id: \"alertas\", title: \"Alertas\", description: \"Seguimiento y notificaciones de productos críticos.\", href: \"/panel/inventarios/alertas\", icon: Bell, permissions: [\"inventarios.alertas\"], keywords: \"criticos\" },"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 99,
+      "text": "{ id: \"carga-inventario\", title: \"Carga de inventario\", description: \"Historial y carga de movimientos por tienda.\", href: \"/panel/InventoryImportsManagerPage\", icon: Warehouse, permissions: [\"inventarios.importes\"], keywords: \"importar inventario\" },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 100,
+      "text": "{ id: \"tablero-inventario\", title: \"Tablero de inventario\", description: \"Stock por proveedor, marca y estado.\", href: \"/panel/visualizaciones/inventario\", icon: LayoutDashboard, permissions: [\"visualizations.view\"], roles: [\"super_admin\", \"lider\"], keywords: \"vista monitoreo\" },"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 101,
+      "text": "{ id: \"catalogo\", title: \"Catálogo\", description: \"Carga del catálogo de productos.\", href: \"/panel/CatalogImportCard\", icon: FileUp, permissions: [\"inventarios.importes\"], navOnly: true },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 111,
+      "text": "{ id: \"cierre-caja\", title: \"Daily sales\", description: \"Ventas, cumplimiento y movimiento diario.\", href: \"/panel/visualizaciones/cierre-caja\", icon: Receipt, permissions: [\"visualizations.view\"], roles: [\"super_admin\", \"lider\"], keywords: \"caja cierre ventas daily sales\", aliases: [\"/visualizaciones/daily-sales\"] },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 112,
+      "text": "{ id: \"ventas-tienda\", title: \"Ventas por tienda\", description: \"Desempeño por sede y periodo.\", href: \"/panel/visualizaciones/ventas-tiendas\", icon: Store, permissions: [\"visualizations.view\"], roles: [\"super_admin\", \"lider\"], keywords: \"sedes\" },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 113,
+      "text": "{ id: \"analitica-categorias\", title: \"Analítica por categorías\", description: \"Meta y cumplimiento proyectado por categoría y tienda.\", href: \"/panel/visualizaciones/categorias-analytics\", icon: BarChart3, permissions: [\"visualizations.view\"], roles: [\"super_admin\", \"lider\"], keywords: \"proyeccion categorias metas tiendas\" },"
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 114,
+      "text": "{ id: \"pasajeros-mde\", title: \"Pasajeros MDE\", description: \"Flujo internacional y composición colombiano/extranjero.\", href: \"/panel/passenger-intelligence\", icon: Plane, permissions: [\"passenger-intelligence.view\"], keywords: \"passenger intelligence aeropuerto\" },"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 115,
+      "text": "{ id: \"ventas-asesores\", title: \"Ventas por asesor\", description: \"Ventas por asesor y periodo.\", href: \"/panel/visualizaciones/ventas-asesores\", icon: TrendingUp, permissions: [\"visualizations.view\"], roles: [\"super_admin\", \"lider\"], navOnly: true },"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 124,
+      "text": "{ id: \"convertir-extractos\", title: \"Convertir extractos\", description: \"Carga extractos bancarios y conviértelos al formato operativo.\", href: \"/panel/davibank-converter\", icon: FileSpreadsheet, permissions: [\"accounting.bank-imports.create\", \"imports.create\"], keywords: \"importar bancos davivienda\" },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 124,
+      "text": "{ id: \"convertir-extractos\", title: \"Convertir extractos\", description: \"Carga extractos bancarios y conviértelos al formato operativo.\", href: \"/panel/davibank-converter\", icon: FileSpreadsheet, permissions: [\"accounting.bank-imports.create\", \"imports.create\"], keywords: \"importar bancos davivienda\" },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 125,
+      "text": "{ id: \"historial-bancos\", title: \"Historial de cargas bancarias\", description: \"Lotes y archivos bancarios procesados.\", href: \"/panel/BankImportsManagerPage\", icon: Building2, permissions: [\"accounting.bank-imports.view\", \"imports.create\"], keywords: \"bancos lotes\" },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 125,
+      "text": "{ id: \"historial-bancos\", title: \"Historial de cargas bancarias\", description: \"Lotes y archivos bancarios procesados.\", href: \"/panel/BankImportsManagerPage\", icon: Building2, permissions: [\"accounting.bank-imports.view\", \"imports.create\"], keywords: \"bancos lotes\" },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 126,
+      "text": "{ id: \"movimientos-bancarios\", title: \"Movimientos bancarios\", description: \"Movimientos normalizados, filtros y exportes contables.\", href: \"/panel/BankMovementsPage\", icon: ListChecks, permissions: [\"accounting.bank-imports.view\", \"imports.create\"], keywords: \"contabilidad\" },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 126,
+      "text": "{ id: \"movimientos-bancarios\", title: \"Movimientos bancarios\", description: \"Movimientos normalizados, filtros y exportes contables.\", href: \"/panel/BankMovementsPage\", icon: ListChecks, permissions: [\"accounting.bank-imports.view\", \"imports.create\"], keywords: \"contabilidad\" },"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 135,
+      "text": "{ id: \"disciplina-positiva\", title: \"Disciplina positiva\", description: \"Seguimiento interno y bienestar laboral.\", href: \"/DisciplinaPositiva\", icon: HeartHandshake, permissions: [\"disciplines.view\"], keywords: \"bienestar\" },"
+    },
+    {
+      "name": "vacancies.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 136,
+      "text": "{ id: \"portal-empleo\", title: \"Portal de empleo\", description: \"Vacantes, candidatos y procesos de selección.\", href: \"/inicio\", icon: Briefcase, permissions: [\"vacancies.view\"], keywords: \"vacantes candidatos\" },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 137,
+      "text": "{ id: \"minutas-enviadas\", title: \"Minutas enviadas\", description: \"Crea minutas de entrega y haz seguimiento.\", href: \"/panel/EntregasDashboardPage\", icon: ClipboardCheck, permissions: [\"entregas.view\"], keywords: \"actas entrega\", aliases: [\"/entregas\", \"/CrearEntregaPage\", \"/DetalleEntregaPage\", \"/ListadoEntregasPage\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 138,
+      "text": "{ id: \"minutas-recibir\", title: \"Minutas por recibir\", description: \"Actas enviadas a líderes para revisión y recepción.\", href: \"/panel/entregas/recibir\", icon: Inbox, permissions: [\"entregas.view\"], keywords: \"actas recibir\" },"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 139,
+      "text": "{ id: \"nueva-acta\", title: \"Nueva acta\", description: \"Crea una nueva minuta de entrega.\", href: \"/panel/entregas/nuevo\", icon: ClipboardCheck, permissions: [\"entregas.manage\"], navOnly: true },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 140,
+      "text": "{ id: \"actas-activas\", title: \"Actas activas\", description: \"Actas activas y responsables.\", href: \"/panel/entregas/activas\", icon: ListChecks, permissions: [\"entregas.view\"], navOnly: true },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 141,
+      "text": "{ id: \"listado-actas\", title: \"Listado\", description: \"Todas las actas.\", href: \"/panel/entregas/listado\", icon: ListChecks, permissions: [\"entregas.view\"], navOnly: true },"
+    },
+    {
+      "name": "users.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 150,
+      "text": "{ id: \"usuarios\", title: \"Usuarios\", description: \"Administra los usuarios del sistema.\", href: \"/panel/users\", icon: Users, permissions: [\"users.view\"], keywords: \"gestion\" },"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Front-React/src/modules/portal/portalModules.ts",
+      "line": 151,
+      "text": "{ id: \"roles-permisos\", title: \"Roles y permisos\", description: \"Roles, permisos y accesos especiales.\", href: \"/panel/AdminPermissionsPanel\", icon: ShieldCheck, permissions: [\"permissions.view\"], keywords: \"accesos\" },"
+    },
+    {
+      "name": "portal.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 19,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 20,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 26,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 27,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 28,
+      "text": "'disciplines.view',"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 29,
+      "text": "'imports.create',"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 30,
+      "text": "'wishlist.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 31,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 32,
+      "text": "'entregas.view',"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 33,
+      "text": "'entregas.manage',"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 34,
+      "text": "'visualizations.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 40,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 41,
+      "text": "'budget.view',"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 42,
+      "text": "'commissions.user.view',"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 43,
+      "text": "'wishlist.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 44,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 50,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 51,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 52,
+      "text": "'budget.view',"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 53,
+      "text": "'budget.cashier.view',"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 54,
+      "text": "'candidates.view',"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 55,
+      "text": "'wishlist.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 56,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 62,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 63,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 64,
+      "text": "'budget.admin.view',"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 65,
+      "text": "'budget.view',"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 66,
+      "text": "'budget.commissions.view',"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 67,
+      "text": "'budget.cashier.view',"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 68,
+      "text": "'budget.advisors.view',"
+    },
+    {
+      "name": "budget.specialists.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 69,
+      "text": "'budget.specialists.view',"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 70,
+      "text": "'commissions.asesorSpecialist.view',"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 71,
+      "text": "'advisor-info.view',"
+    },
+    {
+      "name": "portal.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 77,
+      "text": "'portal.view',"
+    },
+    {
+      "name": "panel.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 78,
+      "text": "'panel.view',"
+    },
+    {
+      "name": "accounting.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 79,
+      "text": "'accounting.view',"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 80,
+      "text": "'accounting.bank-imports.view',"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 81,
+      "text": "'accounting.bank-imports.create',"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Front-React/src/modules/users/pages/AdminPermissionsPanel.tsx",
+      "line": 82,
+      "text": "'accounting.bank-imports.export',"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 19,
+      "text": "presupuestos: [view(['budget.admin.view'], 'Puede consultar periodos y metas. No puede crear, modificar, eliminar ni cerrar presupuestos.'), full(['budget.admin.view', 'budget.manage'], 'Puede consultar, crear, modificar, eliminar y cerrar presupuestos.')],"
+    },
+    {
+      "name": "budget.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 19,
+      "text": "presupuestos: [view(['budget.admin.view'], 'Puede consultar periodos y metas. No puede crear, modificar, eliminar ni cerrar presupuestos.'), full(['budget.admin.view', 'budget.manage'], 'Puede consultar, crear, modificar, eliminar y cerrar presupuestos.')],"
+    },
+    {
+      "name": "commission_profiles.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 20,
+      "text": "'reglas-comision': [full(['commission_profiles.manage'], 'Puede crear, modificar, activar, desactivar y eliminar perfiles y reglas de comisión.')],"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 21,
+      "text": "'desempeno-asesores': [view(['budget.commissions.view'], 'Puede consultar ventas, cumplimiento y comisiones de asesores.')],"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 22,
+      "text": "'carga-ventas': [edit(['imports.create'], 'Puede consultar lotes y cargar turnos y ventas.'), full(['imports.create', 'imports.manage'], 'Puede cargar información y administrar los lotes, incluidas sus eliminaciones.')],"
+    },
+    {
+      "name": "imports.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 22,
+      "text": "'carga-ventas': [edit(['imports.create'], 'Puede consultar lotes y cargar turnos y ventas.'), full(['imports.create', 'imports.manage'], 'Puede cargar información y administrar los lotes, incluidas sus eliminaciones.')],"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 23,
+      "text": "'info-asesores': [view(['advisor-info.view'])],"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 24,
+      "text": "lideres: [view(['budget.leader.view']), full(['budget.leader.view', 'budget.leader.manage'], 'Puede consultar y administrar líderes, asignaciones y configuración de comisiones.')],"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 24,
+      "text": "lideres: [view(['budget.leader.view']), full(['budget.leader.view', 'budget.leader.manage'], 'Puede consultar y administrar líderes, asignaciones y configuración de comisiones.')],"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 25,
+      "text": "'wish-list': [view(['wishlist.view'])],"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 26,
+      "text": "'categorias-comision': [full(['budget.commissions.manage'], 'Puede consultar y administrar categorías y comisiones. Este permiso también habilita otras vistas de configuración de comisiones.')],"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 27,
+      "text": "comisionables: [view(['commission_profiles.view'])],"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 28,
+      "text": "'especializados-admin': [full(['budget.commissions.manage', 'budget.advisors.manage', 'budget.specialists.manage'], 'Puede gestionar la comisión dual, presupuestos de asesores y asignaciones de especialistas. Incluye las acciones de eliminación disponibles.')],"
+    },
+    {
+      "name": "budget.advisors.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 28,
+      "text": "'especializados-admin': [full(['budget.commissions.manage', 'budget.advisors.manage', 'budget.specialists.manage'], 'Puede gestionar la comisión dual, presupuestos de asesores y asignaciones de especialistas. Incluye las acciones de eliminación disponibles.')],"
+    },
+    {
+      "name": "budget.specialists.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 28,
+      "text": "'especializados-admin': [full(['budget.commissions.manage', 'budget.advisors.manage', 'budget.specialists.manage'], 'Puede gestionar la comisión dual, presupuestos de asesores y asignaciones de especialistas. Incluye las acciones de eliminación disponibles.')],"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 29,
+      "text": "'admin-wish-list': [full(['wishlist.view', 'wishlist.manage'], 'Puede consultar y administrar solicitudes y catálogo de Wish List.')],"
+    },
+    {
+      "name": "wishlist.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 29,
+      "text": "'admin-wish-list': [full(['wishlist.view', 'wishlist.manage'], 'Puede consultar y administrar solicitudes y catálogo de Wish List.')],"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 30,
+      "text": "cobertura: [view(['inventarios.cobertura'])],"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 31,
+      "text": "alertas: [full(['inventarios.alertas'], 'Puede consultar y gestionar alertas de inventario. El permiso actual agrupa estas acciones.')],"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 32,
+      "text": "'carga-inventario': [full(['inventarios.importes'], 'Puede consultar, cargar y administrar importes de inventario y catálogo.')],"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 33,
+      "text": "catalogo: [full(['inventarios.importes'], 'Puede cargar y administrar el catálogo. Comparte acceso con Carga de inventario.')],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 34,
+      "text": "'tablero-inventario': [view(['visualizations.view'])],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 35,
+      "text": "'tableros-ejecutivos': [view(['visualizations.view'])],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 36,
+      "text": "'cierre-caja': [view(['visualizations.view'])],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 37,
+      "text": "'ventas-tienda': [view(['visualizations.view'])],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 38,
+      "text": "'analitica-categorias': [view(['visualizations.view'])],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 39,
+      "text": "'ventas-asesores': [view(['visualizations.view'])],"
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 40,
+      "text": "'pasajeros-mde': [view(['passenger-intelligence.view']), edit(['passenger-intelligence.view', 'passenger-intelligence.import'], 'Puede consultar e importar información de pasajeros.'), full(['passenger-intelligence.view', 'passenger-intelligence.import', 'passenger-intelligence.manage'], 'Puede consultar, importar y administrar la información y configuración de pasajeros.')],"
+    },
+    {
+      "name": "passenger-intelligence.import",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 40,
+      "text": "'pasajeros-mde': [view(['passenger-intelligence.view']), edit(['passenger-intelligence.view', 'passenger-intelligence.import'], 'Puede consultar e importar información de pasajeros.'), full(['passenger-intelligence.view', 'passenger-intelligence.import', 'passenger-intelligence.manage'], 'Puede consultar, importar y administrar la información y configuración de pasajeros.')],"
+    },
+    {
+      "name": "passenger-intelligence.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 40,
+      "text": "'pasajeros-mde': [view(['passenger-intelligence.view']), edit(['passenger-intelligence.view', 'passenger-intelligence.import'], 'Puede consultar e importar información de pasajeros.'), full(['passenger-intelligence.view', 'passenger-intelligence.import', 'passenger-intelligence.manage'], 'Puede consultar, importar y administrar la información y configuración de pasajeros.')],"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 41,
+      "text": "'convertir-extractos': [edit(['accounting.bank-imports.create'], 'Puede cargar y convertir extractos bancarios.')],"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 42,
+      "text": "'historial-bancos': [view(['accounting.bank-imports.view']), full(['accounting.bank-imports.view', 'accounting.bank-imports.create', 'accounting.bank-imports.export', 'accounting.bank-imports.manage'], 'Puede consultar, cargar, exportar y administrar lotes bancarios.')],"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 42,
+      "text": "'historial-bancos': [view(['accounting.bank-imports.view']), full(['accounting.bank-imports.view', 'accounting.bank-imports.create', 'accounting.bank-imports.export', 'accounting.bank-imports.manage'], 'Puede consultar, cargar, exportar y administrar lotes bancarios.')],"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 42,
+      "text": "'historial-bancos': [view(['accounting.bank-imports.view']), full(['accounting.bank-imports.view', 'accounting.bank-imports.create', 'accounting.bank-imports.export', 'accounting.bank-imports.manage'], 'Puede consultar, cargar, exportar y administrar lotes bancarios.')],"
+    },
+    {
+      "name": "accounting.bank-imports.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 42,
+      "text": "'historial-bancos': [view(['accounting.bank-imports.view']), full(['accounting.bank-imports.view', 'accounting.bank-imports.create', 'accounting.bank-imports.export', 'accounting.bank-imports.manage'], 'Puede consultar, cargar, exportar y administrar lotes bancarios.')],"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 43,
+      "text": "'movimientos-bancarios': [view(['accounting.bank-imports.view']), full(['accounting.bank-imports.view', 'accounting.bank-imports.export', 'accounting.bank-imports.manage'], 'Puede consultar, exportar y administrar movimientos bancarios.')],"
+    },
+    {
+      "name": "accounting.bank-imports.export",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 43,
+      "text": "'movimientos-bancarios': [view(['accounting.bank-imports.view']), full(['accounting.bank-imports.view', 'accounting.bank-imports.export', 'accounting.bank-imports.manage'], 'Puede consultar, exportar y administrar movimientos bancarios.')],"
+    },
+    {
+      "name": "accounting.bank-imports.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 43,
+      "text": "'movimientos-bancarios': [view(['accounting.bank-imports.view']), full(['accounting.bank-imports.view', 'accounting.bank-imports.export', 'accounting.bank-imports.manage'], 'Puede consultar, exportar y administrar movimientos bancarios.')],"
+    },
+    {
+      "name": "disciplines.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 44,
+      "text": "'disciplina-positiva': [view(['disciplines.view']), full(['disciplines.view', 'disciplines.manage'], 'Puede consultar y gestionar formularios y registros disciplinarios.')],"
+    },
+    {
+      "name": "disciplines.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 44,
+      "text": "'disciplina-positiva': [view(['disciplines.view']), full(['disciplines.view', 'disciplines.manage'], 'Puede consultar y gestionar formularios y registros disciplinarios.')],"
+    },
+    {
+      "name": "vacancies.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 45,
+      "text": "'portal-empleo': [view(['vacancies.view']), full(['vacancies.view', 'vacancies.manage'], 'Puede consultar, publicar y administrar vacantes.')],"
+    },
+    {
+      "name": "vacancies.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 45,
+      "text": "'portal-empleo': [view(['vacancies.view']), full(['vacancies.view', 'vacancies.manage'], 'Puede consultar, publicar y administrar vacantes.')],"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 46,
+      "text": "'minutas-enviadas': [view(['entregas.view']), full(['entregas.view', 'entregas.manage'], 'Puede consultar, crear y gestionar minutas de entrega.')],"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 46,
+      "text": "'minutas-enviadas': [view(['entregas.view']), full(['entregas.view', 'entregas.manage'], 'Puede consultar, crear y gestionar minutas de entrega.')],"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 47,
+      "text": "'minutas-recibir': [view(['entregas.view'])],"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 48,
+      "text": "'nueva-acta': [full(['entregas.view', 'entregas.manage'], 'Puede crear y gestionar actas de entrega.')],"
+    },
+    {
+      "name": "entregas.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 48,
+      "text": "'nueva-acta': [full(['entregas.view', 'entregas.manage'], 'Puede crear y gestionar actas de entrega.')],"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 49,
+      "text": "'actas-activas': [view(['entregas.view'])],"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 50,
+      "text": "'listado-actas': [view(['entregas.view'])],"
+    },
+    {
+      "name": "users.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 51,
+      "text": "usuarios: [view(['users.view']), full(['users.view', 'users.manage'], 'Puede consultar, crear, modificar y eliminar usuarios.')],"
+    },
+    {
+      "name": "users.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 51,
+      "text": "usuarios: [view(['users.view']), full(['users.view', 'users.manage'], 'Puede consultar, crear, modificar y eliminar usuarios.')],"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 52,
+      "text": "'roles-permisos': [full(['permissions.view', 'permissions.manage'], 'Puede consultar y administrar accesos. La administración también exige el rol Super Admin.')],"
+    },
+    {
+      "name": "permissions.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 52,
+      "text": "'roles-permisos': [full(['permissions.view', 'permissions.manage'], 'Puede consultar y administrar accesos. La administración también exige el rol Super Admin.')],"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 53,
+      "text": "'mis-comisiones': [view(['commissions.user.view'], 'Puede consultar sus propias ventas y comisiones.')],"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 54,
+      "text": "'mis-comisiones-especialista': [view(['commissions.asesorSpecialist.view'], 'Puede consultar sus comisiones de especialista. Se incluye la consulta de presupuestos y especialistas necesaria para cargar la vista.')],"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 55,
+      "text": "'mis-metas': [view(['commission_profiles.my.view'], 'Puede consultar sus perfiles, metas y comisiones asignados.')],"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 59,
+      "text": "'budget.admin.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 59,
+      "text": "'budget.admin.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 60,
+      "text": "'budget.manage': ['budget.view', 'budget.admin.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 60,
+      "text": "'budget.manage': ['budget.view', 'budget.admin.view'],"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 60,
+      "text": "'budget.manage': ['budget.view', 'budget.admin.view'],"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 61,
+      "text": "'budget.commissions.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 61,
+      "text": "'budget.commissions.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 62,
+      "text": "'budget.commissions.manage': ['budget.commissions.view'],"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 62,
+      "text": "'budget.commissions.manage': ['budget.commissions.view'],"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 63,
+      "text": "'budget.advisors.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 63,
+      "text": "'budget.advisors.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.advisors.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 64,
+      "text": "'budget.advisors.manage': ['budget.advisors.view'],"
+    },
+    {
+      "name": "budget.advisors.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 64,
+      "text": "'budget.advisors.manage': ['budget.advisors.view'],"
+    },
+    {
+      "name": "budget.specialists.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 65,
+      "text": "'budget.specialists.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 65,
+      "text": "'budget.specialists.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.specialists.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 66,
+      "text": "'budget.specialists.manage': ['budget.specialists.view'],"
+    },
+    {
+      "name": "budget.specialists.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 66,
+      "text": "'budget.specialists.manage': ['budget.specialists.view'],"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 67,
+      "text": "'budget.leader.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 67,
+      "text": "'budget.leader.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.leader.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 68,
+      "text": "'budget.leader.manage': ['budget.leader.view'],"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 68,
+      "text": "'budget.leader.manage': ['budget.leader.view'],"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 69,
+      "text": "'budget.cashier.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 69,
+      "text": "'budget.cashier.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.cashier.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 70,
+      "text": "'budget.cashier.manage': ['budget.cashier.view'],"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 70,
+      "text": "'budget.cashier.manage': ['budget.cashier.view'],"
+    },
+    {
+      "name": "commissions.user.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 71,
+      "text": "'commissions.user.view': ['budget.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 71,
+      "text": "'commissions.user.view': ['budget.view'],"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 74,
+      "text": "'commissions.asesorSpecialist.view': ['budget.view', 'budget.specialists.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 74,
+      "text": "'commissions.asesorSpecialist.view': ['budget.view', 'budget.specialists.view'],"
+    },
+    {
+      "name": "budget.specialists.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 74,
+      "text": "'commissions.asesorSpecialist.view': ['budget.view', 'budget.specialists.view'],"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 75,
+      "text": "'commission_profiles.my.view': ['budget.view', 'panel.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 75,
+      "text": "'commission_profiles.my.view': ['budget.view', 'panel.view'],"
+    },
+    {
+      "name": "panel.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 75,
+      "text": "'commission_profiles.my.view': ['budget.view', 'panel.view'],"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 76,
+      "text": "'commission_profiles.view': ['budget.view', 'panel.view'],"
+    },
+    {
+      "name": "budget.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 76,
+      "text": "'commission_profiles.view': ['budget.view', 'panel.view'],"
+    },
+    {
+      "name": "panel.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 76,
+      "text": "'commission_profiles.view': ['budget.view', 'panel.view'],"
+    },
+    {
+      "name": "commission_profiles.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 77,
+      "text": "'commission_profiles.manage': ['commission_profiles.view'],"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 77,
+      "text": "'commission_profiles.manage': ['commission_profiles.view'],"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 78,
+      "text": "'permissions.view': ['panel.view'],"
+    },
+    {
+      "name": "panel.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 78,
+      "text": "'permissions.view': ['panel.view'],"
+    },
+    {
+      "name": "permissions.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 79,
+      "text": "'permissions.manage': ['permissions.view'],"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 79,
+      "text": "'permissions.manage': ['permissions.view'],"
+    },
+    {
+      "name": "visualizations.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 95,
+      "text": "gates: module.permissions ?? ['visualizations.view'], levels,"
+    },
+    {
+      "name": "portal.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 103,
+      "text": "{ id: 'portal', title: 'Acceso al portal', description: 'Entrada al portal y a las rutas generales del panel.', gates: ['portal.view', 'panel.view'], names: ['portal.view', 'panel.view'], levels: [view(['portal.view', 'panel.view'])] },"
+    },
+    {
+      "name": "panel.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 103,
+      "text": "{ id: 'portal', title: 'Acceso al portal', description: 'Entrada al portal y a las rutas generales del panel.', gates: ['portal.view', 'panel.view'], names: ['portal.view', 'panel.view'], levels: [view(['portal.view', 'panel.view'])] },"
+    },
+    {
+      "name": "budget.cashier.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 104,
+      "text": "{ id: 'cashier', title: 'Premios de cajeros', description: 'Vista adicional de premios y configuración de caja.', gates: ['budget.cashier.view'], names: ['budget.cashier.view', 'budget.cashier.manage'], levels: [view(['budget.cashier.view']), full(['budget.cashier.view', 'budget.cashier.manage'], 'Puede consultar y administrar premios de cajeros.')] },"
+    },
+    {
+      "name": "budget.cashier.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 104,
+      "text": "{ id: 'cashier', title: 'Premios de cajeros', description: 'Vista adicional de premios y configuración de caja.', gates: ['budget.cashier.view'], names: ['budget.cashier.view', 'budget.cashier.manage'], levels: [view(['budget.cashier.view']), full(['budget.cashier.view', 'budget.cashier.manage'], 'Puede consultar y administrar premios de cajeros.')] },"
+    },
+    {
+      "name": "candidates.view",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 105,
+      "text": "{ id: 'candidates', title: 'Hojas de vida', description: 'Consulta y gestión de candidatos.', gates: ['candidates.view'], names: ['candidates.view', 'candidates.manage', 'candidates.export'], levels: [view(['candidates.view']), full(['candidates.view', 'candidates.manage', 'candidates.export'], 'Puede consultar, exportar y gestionar candidatos y sus postulaciones.')] },"
+    },
+    {
+      "name": "candidates.manage",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 105,
+      "text": "{ id: 'candidates', title: 'Hojas de vida', description: 'Consulta y gestión de candidatos.', gates: ['candidates.view'], names: ['candidates.view', 'candidates.manage', 'candidates.export'], levels: [view(['candidates.view']), full(['candidates.view', 'candidates.manage', 'candidates.export'], 'Puede consultar, exportar y gestionar candidatos y sus postulaciones.')] },"
+    },
+    {
+      "name": "candidates.export",
+      "file": "Front-React/src/modules/users/permissionViews.ts",
+      "line": 105,
+      "text": "{ id: 'candidates', title: 'Hojas de vida', description: 'Consulta y gestión de candidatos.', gates: ['candidates.view'], names: ['candidates.view', 'candidates.manage', 'candidates.export'], levels: [view(['candidates.view']), full(['candidates.view', 'candidates.manage', 'candidates.export'], 'Puede consultar, exportar y gestionar candidatos y sus postulaciones.')] },"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 39,
+      "text": "{ title: \"Presupuesto\", to: \"/budget\", description: \"Crea, configura y edita presupuestos por periodo.\", Icon: FileSpreadsheet, permissions: [\"budget.admin.view\"] },"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 40,
+      "text": "{ title: \"Seguimiento asesores\", to: \"/CommissionCardsPage\", description: \"Resumen de ventas, KPI y comisiones.\", Icon: Target, permissions: [\"budget.commissions.view\"] },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 41,
+      "text": "{ title: \"Perfiles de comision\", to: \"/commissions/profiles\", description: \"Reglas flexibles por proveedor, categoria y persona.\", Icon: Users, permissions: [\"budget.commissions.manage\"] },"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 42,
+      "text": "{ title: \"Perfiles\", to: \"/commissions/my-profiles\", description: \"Mis perfiles y comisiones por presupuesto.\", Icon: BadgeDollarSign, permissions: [\"commission_profiles.my.view\"] },"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 43,
+      "text": "{ title: \"Quienes comisionan\", to: \"/commissions/profile-earners\", description: \"Personas con comision calculada y exportable.\", Icon: BadgeDollarSign, permissions: [\"budget.commissions.view\"] },"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 44,
+      "text": "{ title: \"Asesores especializados\", to: \"/commissions/DualCommissionAdmin\", description: \"Distribucion y seguimiento por categoria.\", Icon: Users, permissions: [\"budget.commissions.manage\"] },"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 45,
+      "text": "{ title: \"Importar turnos y ventas\", to: \"/ImportsManagerPage\", description: \"Carga, consulta y correccion de archivos comerciales.\", Icon: Import, permissions: [\"imports.create\"] },"
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 53,
+      "text": "{ title: \"Cobertura de inventario\", to: \"/inventarios/cobertura\", description: \"Dias disponibles, riesgo y sugeridos por SKU.\", Icon: Boxes, permissions: [\"inventarios.cobertura\"] },"
+    },
+    {
+      "name": "inventarios.alertas",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 54,
+      "text": "{ title: \"Alertas de inventario\", to: \"/inventarios/alertas\", description: \"Listas de seguimiento y notificaciones.\", Icon: PackageSearch, permissions: [\"inventarios.alertas\"] },"
+    },
+    {
+      "name": "inventarios.importes",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 55,
+      "text": "{ title: \"Importar inventario\", to: \"/InventoryImportsManagerPage\", description: \"Historico y carga de movimientos de inventario.\", Icon: Import, permissions: [\"inventarios.importes\"] },"
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 63,
+      "text": "{ title: \"Minutas de entrega\", to: \"/entregas\", description: \"Recibe, crea y consulta actas de turno.\", Icon: ClipboardList, permissions: [\"entregas.view\"] },"
+    },
+    {
+      "name": "users.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 64,
+      "text": "{ title: \"Gestion de personal\", to: \"/users\", description: \"Administra personal y accesos del sistema.\", Icon: Users, permissions: [\"users.view\"] },"
+    },
+    {
+      "name": "permissions.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 65,
+      "text": "{ title: \"Permisos\", to: \"/AdminPermissionsPanel\", description: \"Roles, modulos y autorizaciones del portal.\", Icon: ShieldCheck, permissions: [\"permissions.view\"] },"
+    },
+    {
+      "name": "wishlist.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 66,
+      "text": "{ title: \"Wish List\", to: \"/CatalogMatchPage\", description: \"Solicitudes y catalogo de productos.\", Icon: HeartHandshake, permissions: [\"wishlist.view\"] },"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 67,
+      "text": "{ title: \"Info asesores\", to: \"/info-asesores\", description: \"Material informativo por proveedor desde OneDrive.\", Icon: BookOpen, permissions: [\"advisor-info.view\"] },"
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 68,
+      "text": "{ title: \"Passenger Intelligence\", to: \"/passenger-intelligence\", description: \"Flujo internacional MDE y composicion estimada.\", Icon: Plane, permissions: [\"passenger-intelligence.view\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 76,
+      "text": "{ title: \"Bancos\", to: \"/BankImportsManagerPage\", description: \"Historial de importaciones bancarias.\", Icon: Banknote, permissions: [\"accounting.bank-imports.view\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 77,
+      "text": "{ title: \"Movimientos bancarios\", to: \"/BankMovementsPage\", description: \"Filtros por banco, dias y descarga CSV.\", Icon: WalletCards, permissions: [\"accounting.bank-imports.view\"] },"
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 78,
+      "text": "{ title: \"Conversor Davibank\", to: \"/davibank-converter\", description: \"Convierte extractos al formato operativo.\", Icon: FileSpreadsheet, permissions: [\"accounting.bank-imports.create\"] },"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 104,
+      "text": "{hasAnyPermission([\"budget.admin.view\"]) && ("
+    },
+    {
+      "name": "inventarios.cobertura",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 110,
+      "text": "{hasAnyPermission([\"inventarios.cobertura\"]) && ("
+    },
+    {
+      "name": "entregas.view",
+      "file": "Front-React/src/pages/HomePage.tsx",
+      "line": 116,
+      "text": "{hasAnyPermission([\"entregas.view\"]) && ("
+    },
+    {
+      "name": "accounting.bank-imports.create",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 81,
+      "text": "<Route path=\"/davibank-converter\" element={<PermissionGate permission={[\"accounting.bank-imports.create\", \"imports.create\"]}><DavibankConverterPage /></PermissionGate>} />"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 81,
+      "text": "<Route path=\"/davibank-converter\" element={<PermissionGate permission={[\"accounting.bank-imports.create\", \"imports.create\"]}><DavibankConverterPage /></PermissionGate>} />"
+    },
+    {
+      "name": "commissions.asesorSpecialist.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 87,
+      "text": "<Route path=\"/commissions/SpecialistCommissionsPanel\" element={<PermissionGate permission=\"commissions.asesorSpecialist.view\"><SpecialistCommissionsPanel /></PermissionGate>} />"
+    },
+    {
+      "name": "commission_profiles.my.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 88,
+      "text": "<Route path=\"/commissions/my-profiles\" element={<PermissionGate permission=\"commission_profiles.my.view\"><div className=\"min-h-screen bg-slate-50 p-4 sm:p-6\"><MyProfileCommissionsPage /></div></PermissionGate>} />"
+    },
+    {
+      "name": "budget.admin.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 98,
+      "text": "<Route path=\"/budget\" element={<PermissionGate permission=\"budget.admin.view\"><BudgetPage /></PermissionGate>} />"
+    },
+    {
+      "name": "advisor-info.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 109,
+      "text": "<Route path=\"/info-asesores\" element={<PermissionGate permission=\"advisor-info.view\"><AdvisorInfoPage /></PermissionGate>} />"
+    },
+    {
+      "name": "passenger-intelligence.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 110,
+      "text": "<Route path=\"/passenger-intelligence\" element={<PermissionGate permission=\"passenger-intelligence.view\"><PassengerIntelligencePage /></PermissionGate>} />"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 128,
+      "text": "<Route path=\"/BankImportsManagerPage\" element={<PermissionGate permission={[\"accounting.bank-imports.view\", \"imports.create\"]}><BankImportsManagerPage /></PermissionGate>} />"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 128,
+      "text": "<Route path=\"/BankImportsManagerPage\" element={<PermissionGate permission={[\"accounting.bank-imports.view\", \"imports.create\"]}><BankImportsManagerPage /></PermissionGate>} />"
+    },
+    {
+      "name": "accounting.bank-imports.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 129,
+      "text": "<Route path=\"/BankMovementsPage\" element={<PermissionGate permission={[\"accounting.bank-imports.view\", \"imports.create\"]}><BankImportsManagerPage initialView=\"movements\" /></PermissionGate>} />"
+    },
+    {
+      "name": "imports.create",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 129,
+      "text": "<Route path=\"/BankMovementsPage\" element={<PermissionGate permission={[\"accounting.bank-imports.view\", \"imports.create\"]}><BankImportsManagerPage initialView=\"movements\" /></PermissionGate>} />"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 132,
+      "text": "<Route path=\"/commissions/categories\" element={<PermissionGate permission=\"budget.commissions.manage\"><CategoryCommissionsPage /></PermissionGate>} />"
+    },
+    {
+      "name": "budget.commissions.manage",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 133,
+      "text": "<Route path=\"/commissions/profiles\" element={<PermissionGate permission={[\"budget.commissions.manage\", \"commission_profiles.manage\"]}><CommissionProfilesPage /></PermissionGate>} />"
+    },
+    {
+      "name": "commission_profiles.manage",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 133,
+      "text": "<Route path=\"/commissions/profiles\" element={<PermissionGate permission={[\"budget.commissions.manage\", \"commission_profiles.manage\"]}><CommissionProfilesPage /></PermissionGate>} />"
+    },
+    {
+      "name": "budget.commissions.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 134,
+      "text": "<Route path=\"/commissions/profile-earners\" element={<PermissionGate permission={[\"budget.commissions.view\", \"commission_profiles.view\"]}><CommissionProfileEarnersPage /></PermissionGate>} />"
+    },
+    {
+      "name": "commission_profiles.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 134,
+      "text": "<Route path=\"/commissions/profile-earners\" element={<PermissionGate permission={[\"budget.commissions.view\", \"commission_profiles.view\"]}><CommissionProfileEarnersPage /></PermissionGate>} />"
+    },
+    {
+      "name": "budget.leader.view",
+      "file": "Front-React/src/router/index.tsx",
+      "line": 139,
+      "text": "<PermissionGate permission=\"budget.leader.view\">"
+    },
+    {
+      "name": "inventarios.alertas_cobertura",
+      "file": "Backend/database/migrations/2026_07_27_010000_sync_inventory_permissions.php",
+      "line": 36,
+      "text": "'inventarios.alertas_cobertura',"
+    }
+  ],
+  "excludedNonPermissionCandidates": [
+    "candidatos.create",
+    "candidatos.edit",
+    "candidatos.export",
+    "candidatos.update",
+    "disciplinas.delete",
+    "disciplinas.export",
+    "excel.import",
+    "users.edit",
+    "users.export",
+    "users.update",
+    "usuarios.create",
+    "vacante.create",
+    "vacantes.create",
+    "vacantes.edit",
+    "vacantes.update"
+  ]
+}

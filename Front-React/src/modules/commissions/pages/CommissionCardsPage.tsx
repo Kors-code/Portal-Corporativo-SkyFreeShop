@@ -3,6 +3,7 @@ import * as XLSX from 'xlsx';
 import api from '../../../api/axios';
 import CommissionDetailModal from '../components/CommissionDetailModal';
 import CommissionDateRange, { formatCommissionDate } from '../components/CommissionDateRange';
+import { hasPermission } from '../../../auth/auth';
 
 type TicketMetrics = {
   tickets_count: number;
@@ -51,6 +52,7 @@ function StatBox({ label, value, sub }: { label: string; value: string; sub?: st
 }
 
 export default function CommissionCardsPage() {
+  const canManage = hasPermission('budget.commissions.manage');
   const [budgetProgress, setBudgetProgress] = useState<any>(null);
   const [budgetInfo, setBudgetInfo] = useState<any>(null);
   const [categoriesSummaryGlobal, setCategoriesSummaryGlobal] = useState<CategoryRow[]>([]);
@@ -102,7 +104,7 @@ export default function CommissionCardsPage() {
   // initial budgets load
   useEffect(() => {
     let mounted = true;
-    api.get('/budgets')
+    api.get('/budget/context/targets')
       .then(res => {
         if (!mounted) return;
         const data = res.data || [];
@@ -144,7 +146,7 @@ export default function CommissionCardsPage() {
       }
 
       const q = buildBudgetParams(budgetIds);
-      const url = `/commissions/by-seller?${q}`;
+      const url = `/budget/supervision/advisors?${q}`;
       const res = await api.get(url);
       if (requestVersion !== loadVersion.current) return;
 
@@ -179,6 +181,7 @@ export default function CommissionCardsPage() {
   };
 
   const onGenerate = async () => {
+    if (!canManage) return;
     if (!budgetIds || budgetIds.length === 0) {
       alert('Selecciona al menos un presupuesto antes de generar comisiones.');
       return;
@@ -230,6 +233,7 @@ export default function CommissionCardsPage() {
   };
 
   const onRectifyRoles = async () => {
+    if (!canManage) return;
     if (!budgetIds || budgetIds.length === 0) {
       alert('Selecciona al menos un presupuesto antes de rectificar roles.');
       return;
@@ -384,7 +388,7 @@ export default function CommissionCardsPage() {
       for (const [index, budget] of budgetsToExport.entries()) {
         const id = Number(budget.id);
         const q = buildBudgetParams([id]);
-        const res = await api.get(`/commissions/by-seller?${q}`);
+        const res = await api.get(`/budget/supervision/advisors?${q}`);
         const sellers = Array.isArray(res.data?.sellers) ? res.data.sellers as SellerRow[] : [];
         const sheetRows = sellers.map(exportSellerRow);
         const sheet = XLSX.utils.json_to_sheet(sheetRows);
@@ -466,6 +470,7 @@ export default function CommissionCardsPage() {
               <button onClick={load} className="w-full text-sm px-3 py-2 bg-indigo-600 text-white rounded">Cargar selección</button>
               <button
                 onClick={onRectifyRoles}
+                hidden={!canManage}
                 disabled={rectifyingRoles}
                 className="w-full text-sm px-3 py-2 bg-amber-600 text-white rounded disabled:opacity-60"
               >
@@ -473,6 +478,7 @@ export default function CommissionCardsPage() {
               </button>
               <button
                 onClick={onGenerate}
+                hidden={!canManage}
                 disabled={generatingCommissions}
                 className="w-full text-sm px-3 py-2 bg-green-600 text-white rounded disabled:opacity-60"
               >
@@ -520,6 +526,7 @@ export default function CommissionCardsPage() {
               <button onClick={load} className="flex-1 min-w-[8rem] px-3 py-2 bg-indigo-600 text-white rounded">Cargar</button>
               <button
                 onClick={onRectifyRoles}
+                hidden={!canManage}
                 disabled={rectifyingRoles}
                 className="flex-1 min-w-[8rem] px-3 py-2 bg-amber-600 text-white rounded disabled:opacity-60"
               >
@@ -527,6 +534,7 @@ export default function CommissionCardsPage() {
               </button>
               <button
                 onClick={onGenerate}
+                hidden={!canManage}
                 disabled={generatingCommissions}
                 className="flex-1 min-w-[8rem] px-3 py-2 bg-green-600 text-white rounded disabled:opacity-60"
               >

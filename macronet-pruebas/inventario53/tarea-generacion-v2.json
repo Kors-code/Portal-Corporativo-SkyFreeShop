@@ -1,0 +1,44 @@
+{
+  "id": 1089,
+  "solicitud": {
+    "camposMostrar": [],
+    "camposOrden": [],
+    "camposWhere": [
+      "|com.macnt.inv.domain.InvKardex.fecha|>=",
+      "|com.macnt.inv.domain.InvKardex.fecha|<=",
+      "|com.macnt.inv.domain.InvKardex.genStatus|=",
+      "|com.macnt.inv.domain.InvKardex.invAlmacen.id|IN"
+    ],
+    "valoresWhere": [
+      "2026-10-01T00:00:00",
+      "2026-10-27T23:59:59",
+      "ACTIVO",
+      [
+        3,
+        4
+      ]
+    ],
+    "filtrosCalculados": [],
+    "camposWhereExtras": [],
+    "camposAgrupar": [],
+    "filtros": [],
+    "filtrosVisibles": [],
+    "entidadesDinamicas": [],
+    "camposSubquery": [],
+    "consecutivoAscendente": true,
+    "camposSubwhere": [],
+    "valoresSubwhere": [],
+    "mapFuncionesParametros": {},
+    "usaDistinct": false,
+    "agruparSelect": false,
+    "camposHaving": [],
+    "propiedades": {
+      "filtro-por-codigos": [],
+      "tipoFiltrado": "TODOS",
+      "fechaInicial": "2026-10-01T00:00:00",
+      "fechaFinal": "2026-10-27T23:59:59"
+    },
+    "maxResultados": 0,
+    "filtrosExpresion": []
+  }
+}

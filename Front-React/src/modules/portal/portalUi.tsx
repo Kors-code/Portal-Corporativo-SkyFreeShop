@@ -57,7 +57,7 @@ export function AccountActions() {
 
   return (
     <nav className="flex flex-none items-center gap-1" aria-label="Cuenta">
-      <a href="/perfil" aria-label="Mi perfil" className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-[#840028] transition hover:bg-[#840028]/[0.07]">
+      <a href="/panel/perfil" aria-label="Mi perfil" className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-[#840028] transition hover:bg-[#840028]/[0.07]">
         <UserRound className="h-4 w-4" />
         <span className="hidden md:inline">Mi perfil</span>
       </a>

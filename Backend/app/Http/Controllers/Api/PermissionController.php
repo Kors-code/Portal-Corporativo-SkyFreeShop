@@ -19,11 +19,11 @@ class PermissionController extends Controller
         // Las rutas en web.php ya aplican 'auth' y 'ensure.role:super_admin'
         // Pero lo repetimos para seguridad si alguien monta rutas directas.
         $this->middleware('auth')->only([
-            'permissions','roles','updateRolePermissions','updateUserPermissions','userPermissions'
+            'permissions','profiles','roles','updateRolePermissions','updateUserPermissions','userPermissions'
         ]);
         // restrict to super_admin where corresponda (opcional)
         $this->middleware('ensure.role:super_admin')->only([
-            'permissions','roles','updateRolePermissions','updateUserPermissions'
+            'permissions','profiles','roles','updateRolePermissions','updateUserPermissions'
         ]);
     }
 
@@ -35,6 +35,11 @@ class PermissionController extends Controller
     {
         $perms = Permission::orderBy('name')->get(['id', 'name']);
         return response()->json($perms);
+    }
+
+    public function profiles(\App\Services\RolePermissionPresetService $profiles)
+    {
+        return response()->json($profiles->profiles());
     }
 
     /**
@@ -137,8 +142,8 @@ public function userPermissions($id)
 {
     $user = User::with([
     'permissions:permissions.id,permissions.name',
-    'role.permissions:permissions.id,permissions.name',
-    'role:roles.id,roles.name'
+    'roleModel.permissions:permissions.id,permissions.name',
+    'roleModel:roles.id,roles.name'
 ])->findOrFail($id);
 
     $userPerms = $user->permissions->map(fn($p) => [
@@ -146,24 +151,27 @@ public function userPermissions($id)
         'name' => $p->name
     ]);
 
+    $rolePerms = ($user->role === 'super_admin' ? Permission::query()->get(['id', 'name']) : ($user->roleModel?->permissions ?? collect()))
+        ->map(fn ($p) => ['id' => $p->id, 'name' => $p->name])->values();
+
     return response()->json([
         'user' => [
             'id' => $user->id,
             'name' => $user->name
         ],
-        'role' => null, // ya no usamos roles
-        'role_permissions' => [],
+        'role' => $user->roleModel ? ['id' => $user->roleModel->id, 'name' => $user->roleModel->name] : null,
+        'role_permissions' => $rolePerms,
         'user_permissions' => $userPerms,
-        'effective_permissions' => $userPerms, // 🔥 SOLO permisos directos
+        'effective_permissions' => $rolePerms->merge($userPerms)->unique('id')->values(),
     ]);
 }
 
 public function usersWithPermissions(Request $request)
 {
     $query = User::with([
-        'role:id,name',
+        'roleModel:id,name',
         'permissions:id,name',
-        'role.permissions:id,name'
+        'roleModel.permissions:id,name'
     ]);
 
     // 🔍 búsqueda opcional
@@ -177,7 +185,7 @@ public function usersWithPermissions(Request $request)
 
     $users = $query->get()->map(function ($u) {
 
-        $rolePerms = $u->role?->permissions ?? collect();
+        $rolePerms = $u->roleModel?->permissions ?? collect();
         $userPerms = $u->permissions ?? collect();
 
         // 🔥 permisos efectivos (sin duplicados)
@@ -189,7 +197,7 @@ public function usersWithPermissions(Request $request)
             'id' => $u->id,
             'name' => $u->name,
             'email' => $u->email,
-            'role' => $u->role,
+            'role' => $u->role ?? $u->roleModel?->name,
             'role_id' => $u->role_id,
 
             'permissions' => $userPerms->map(fn($p) => [

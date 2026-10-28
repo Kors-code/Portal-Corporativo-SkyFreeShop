@@ -4,6 +4,7 @@ import MainLayout from "../layout/MainLayout";
 import PortalShellLayout from "../layout/PortalShellLayout";
 import WelcomePage from "../pages/WelcomePage";
 import PortalHomePage from "../modules/portal/pages/PortalHomePage";
+import MyProfilePage from "../modules/portal/pages/MyProfilePage";
 import DavibankConverterPage from "../pages/DavibankConverterPage";
 
 /* TUS MÓDULOS */
@@ -78,7 +79,8 @@ export default function AppRouter() {
           <Route path="/inicio" element={<PortalHomePage />} />
         {/* Módulos con diseño propio: solo la barra del portal */}
         <Route element={<PortalShellLayout />}>
-            <Route path="/davibank-converter" element={<PermissionGate permission={["accounting.bank-imports.create", "imports.create"]}><DavibankConverterPage /></PermissionGate>} />
+            <Route path="/perfil" element={<MyProfilePage />} />
+            <Route path="/davibank-converter" element={<PermissionGate permission={["accounting.bank-imports.create"]}><DavibankConverterPage /></PermissionGate>} />
 
             <Route path="/CommisionsUser"  element={<CommisionsUser />} />
             <Route path="/CashierAwardsUsers" element={<CommisionCashierUsers />} />
@@ -125,8 +127,8 @@ export default function AppRouter() {
           
 
           <Route path="/InventoryImportsManagerPage" element={<InventoryImportsManagerPage />} />
-          <Route path="/BankImportsManagerPage" element={<PermissionGate permission={["accounting.bank-imports.view", "imports.create"]}><BankImportsManagerPage /></PermissionGate>} />
-          <Route path="/BankMovementsPage" element={<PermissionGate permission={["accounting.bank-imports.view", "imports.create"]}><BankImportsManagerPage initialView="movements" /></PermissionGate>} />
+          <Route path="/BankImportsManagerPage" element={<PermissionGate permission={["accounting.bank-imports.view"]}><BankImportsManagerPage /></PermissionGate>} />
+          <Route path="/BankMovementsPage" element={<PermissionGate permission={["accounting.bank-imports.view"]}><BankImportsManagerPage initialView="movements" /></PermissionGate>} />
           <Route path="/CommissionCardsPage" element={<CommissionCardsPage />} />
           <Route path="/CashierAwards" element={<CommisionCashier />} />
           <Route path="/commissions/categories" element={<PermissionGate permission="budget.commissions.manage"><CategoryCommissionsPage /></PermissionGate>} />

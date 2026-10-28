@@ -56,7 +56,7 @@ export default function SpecialistCommissionsPanel({ initialBudgetId }: { initia
     // load budgets list (same as other page)
     (async () => {
       try {
-        const res = await api.get('/budgets');
+        const res = await api.get('/budget/context/budgets');
         const data = res.data || [];
         setBudgets(data);
         if (!budgetId && data.length) setBudgetId(data[0].id);
@@ -102,11 +102,9 @@ export default function SpecialistCommissionsPanel({ initialBudgetId }: { initia
       // 2) si es especialista -> pedir activeSpecialistsSales (prefer server-side business_line)
       const businessLine = specData.business_line ?? specData.specialist_row?.business_line ?? undefined;
       const forcedUserId = specData.specialist_row?.user_id ?? undefined;
-      const activeRes = await api.get('/advisors/active-sales', {
+      const activeRes = await api.get('/budget/me/specialist-sales', {
         params: {
-          budget_id: bId,
-          business_line: businessLine,
-          user_id: forcedUserId
+          budget_id: bId
         }
       });
       const adv = activeRes.data as SpecialistPayload || null;
@@ -117,7 +115,7 @@ export default function SpecialistCommissionsPanel({ initialBudgetId }: { initia
       if (userId) {
         try {
           // usamos budget_id individual porque active-sales usa un solo budget en este flujo
-          const detailRes = await api.get(`/commissions/by-seller/${userId}`, { params: { budget_id: bId } });
+          const detailRes = await api.get('/budget/me/specialist-detail', { params: { budget_id: bId } });
           const detail = detailRes.data || {};
 
           // compute provisional commission per sale (igual que en CommissionDetailModal)

@@ -1,0 +1,3593 @@
+{
+  "accounting.bank-imports.create": [
+    {
+      "method": "POST",
+      "uri": "api/v1/bank-imports/import",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@import",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.create,imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/davibank-converter",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.create,imports.create",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+      ]
+    }
+  ],
+  "accounting.bank-imports.export": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/movements/export",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@exportMovements",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.export,imports.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/{id}/export",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@export",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.export,imports.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/{id}/export-davibank",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@exportDavibank",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.export,imports.manage"
+      ]
+    }
+  ],
+  "accounting.bank-imports.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/bank-imports/bulk-delete",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@bulkDestroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.manage,imports.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/bank-imports/{id}",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.manage,imports.manage"
+      ]
+    }
+  ],
+  "accounting.bank-imports.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/movements",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@movements",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/movements/audit",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@movementsAudit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/{id}",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@show",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/BankImportsManagerPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/BankMovementsPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    }
+  ],
+  "advisor-info.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisor-info",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorInfoController@index",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:advisor-info.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisor-info/files/{itemId}",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorInfoController@file",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:advisor-info.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisor-info/files/{itemId}/content",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorInfoController@content",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:advisor-info.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisor-info/providers/{providerId}",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorInfoController@provider",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:advisor-info.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/info-asesores",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:advisor-info.view"
+      ]
+    }
+  ],
+  "budget.admin.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/budget",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.admin.view"
+      ]
+    }
+  ],
+  "budget.advisors.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/advisors/category-budgets",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@upsertCategoryBudget",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/advisors/category-budgets/bulk",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@bulkUpsert",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/advisors/category-budgets/{id}",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@deleteCategoryBudget",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/advisors/save-split",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@saveAdvisorSplit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.manage"
+      ]
+    }
+  ],
+  "budget.advisors.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisors/budget-sellers",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@budgetSellers",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisors/category-budgets",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@indexCategoryBudgets",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisors/get-split",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@getAdvisorSplit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisors/split-pool",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@splitAdvisorPool",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/roles",
+      "action": "App\\Http\\Controllers\\Api\\RoleController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/advisors",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.advisors.view"
+      ]
+    }
+  ],
+  "budget.cashier.manage": [
+    {
+      "method": "PATCH",
+      "uri": "api/v1/budgets/{id}/cashier-prize",
+      "action": "App\\Http\\Controllers\\Api\\BudgetController@updateCashierPrize",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.manage"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "uri": "api/v1/budgets/{id}/cashier-prizes",
+      "action": "App\\Http\\Controllers\\Api\\BudgetController@updateCashierPrizes",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/cashier-adjustments",
+      "action": "App\\Http\\Controllers\\Api\\ReportController@storeCashierAdjustment",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.manage"
+      ]
+    }
+  ],
+  "budget.cashier.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisors/cashier-awards",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@cashierAwards",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisors/cashier/{userId}/categories",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@cashierCategories",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/reports/cashier-awards",
+      "action": "App\\Http\\Controllers\\Api\\ReportController@cashierAwards",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/reports/cashier-awards/export",
+      "action": "App\\Http\\Controllers\\Api\\ReportController@cashierAwardsExport",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/reports/cashier/{userId}/categories",
+      "action": "App\\Http\\Controllers\\Api\\ReportController@cashierCategories",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/CashierAwards",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/CashierAwardsUsers",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.cashier.view"
+      ]
+    }
+  ],
+  "budget.commissions.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/commission-profiles",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@store",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage,commission_profiles.manage"
+      ]
+    },
+    {
+      "method": "PUT",
+      "uri": "api/v1/commission-profiles/{id}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@update",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage,commission_profiles.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/commission-profiles/{id}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@destroy",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage,commission_profiles.manage"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "uri": "api/v1/commission-profiles/{id}/status",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@setLifecycleStatus",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage,commission_profiles.manage"
+      ]
+    },
+    {
+      "method": "PUT",
+      "uri": "api/v1/commissions/assign-turns/{userId}/{budget_id}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionReportController@assignTurns",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/assign-turns/{userId}/{budget_id}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionReportController@assignTurns",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/categories",
+      "action": "App\\Http\\Controllers\\Api\\CategoryCommissionController@upsert",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/categories/bulk",
+      "action": "App\\Http\\Controllers\\Api\\CategoryCommissionController@bulkUpdate",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/categories/overrides",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@saveCommissionOverrides",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/commissions/categories/{id}",
+      "action": "App\\Http\\Controllers\\Api\\CategoryCommissionController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/category-commissions/overrides",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@saveCommissionOverrides",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/finalize",
+      "action": "App\\Http\\Controllers\\Api\\CommissionController@finalize",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/generate",
+      "action": "App\\Http\\Controllers\\Api\\CommissionController@generate",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/recalc-sale/{id}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionController@recalcSale",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/recalc-user/{userId}/{month}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionController@recalcUserMonth",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/rectify-sales-roles",
+      "action": "App\\Http\\Controllers\\Api\\CommissionController@rectifySalesRoles",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commissions/save-store-split",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@saveStoreSplit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/commissions/DualCommissionAdmin",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/commissions/categories",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage"
+      ]
+    }
+  ],
+  "budget.commissions.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@index",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles/earners",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@earners",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles/earners/export",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@exportEarners",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles/options",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@options",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles/{id}/summary",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@summary",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions",
+      "action": "App\\Http\\Controllers\\Api\\CommissionController@userSummary",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/by-seller",
+      "action": "App\\Http\\Controllers\\Api\\CommissionReportController@bySeller",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/by-seller/{userId}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionReportController@bySellerDetail",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/by-seller/{userId}/export",
+      "action": "App\\Http\\Controllers\\Api\\CommissionReportController@exportSellerDetail",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/categories",
+      "action": "App\\Http\\Controllers\\Api\\CategoryCommissionController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/categories/overrides",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@getCommissionOverrides",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/category-commissions/overrides",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@getCommissionOverrides",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/export",
+      "action": "App\\Http\\Controllers\\Api\\CommissionReportController@exportExcel",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/store-split/{budgetId}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@getStoreSplit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/summary",
+      "action": "App\\Http\\Controllers\\Api\\CommissionController@userSummary",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/CommissionCardsPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view"
+      ]
+    }
+  ],
+  "budget.leader.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/commission-leaders",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@storeLeader",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commission-leaders/calculate",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@calculateCommissions",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commission-leaders/config",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@saveConfig",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commission-leaders/save-store-split",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@saveStoreSplit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.manage"
+      ]
+    },
+    {
+      "method": "PUT",
+      "uri": "api/v1/commission-leaders/{id}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@updateLeader",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/commission-leaders/{id}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@destroyLeader",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/commission-leaders/{id}/absences",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@addAbsence",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/commission-leaders/{id}/absences/{aid}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@deleteAbsence",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.manage"
+      ]
+    }
+  ],
+  "budget.leader.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-leaders",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-leaders/config",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@getConfig",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-leaders/{id}/absences",
+      "action": "App\\Http\\Controllers\\Api\\CommissionLideres@listAbsences",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/commissions/CommissionLeadersPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.leader.view"
+      ]
+    }
+  ],
+  "budget.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/budgets",
+      "action": "App\\Http\\Controllers\\Api\\BudgetController@store",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.manage"
+      ]
+    },
+    {
+      "method": "PUT",
+      "uri": "api/v1/budgets/{id}",
+      "action": "App\\Http\\Controllers\\Api\\BudgetController@update",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/budgets/{id}",
+      "action": "App\\Http\\Controllers\\Api\\BudgetController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/budgets/{id}/close",
+      "action": "App\\Http\\Controllers\\Api\\BudgetController@close",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.manage"
+      ]
+    }
+  ],
+  "budget.specialists.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/advisors/specialists",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@assignSpecialist",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.specialists.manage"
+      ]
+    }
+  ],
+  "budget.specialists.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisors/active-sales",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@activeSpecialistsSales",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.specialists.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisors/specialists",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@getSpecialistsForBudget",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.specialists.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/specialists",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.specialists.view"
+      ]
+    }
+  ],
+  "budget.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/budgets",
+      "action": "App\\Http\\Controllers\\Api\\BudgetController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/budgets/active",
+      "action": "App\\Http\\Controllers\\Api\\BudgetController@active",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:budget.view"
+      ]
+    }
+  ],
+  "candidates.export": [
+    {
+      "method": "GET|HEAD",
+      "uri": "candidatos/{slug}/export",
+      "action": "App\\Http\\Controllers\\CandidatoController@export",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.export"
+      ]
+    }
+  ],
+  "candidates.manage": [
+    {
+      "method": "POST",
+      "uri": "candidatos",
+      "action": "App\\Http\\Controllers\\CandidatoController@store",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "candidatos/create",
+      "action": "App\\Http\\Controllers\\CandidatoController@create",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "candidatos/provenientes-correo/{candidato}/pendiente",
+      "action": "App\\Http\\Controllers\\CandidatoController@marcarCorreoPendiente",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "candidatos/provenientes-correo/{candidato}/reasignar",
+      "action": "App\\Http\\Controllers\\CandidatoController@reasignarVacanteCorreo",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "candidatos/provenientes-correo/{candidato}/visto",
+      "action": "App\\Http\\Controllers\\CandidatoController@marcarCorreoVisto",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "PUT|PATCH",
+      "uri": "candidatos/{candidato}",
+      "action": "App\\Http\\Controllers\\CandidatoController@update",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "candidatos/{candidato}",
+      "action": "App\\Http\\Controllers\\CandidatoController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "candidatos/{candidato}/aprobar",
+      "action": "App\\Http\\Controllers\\CandidatoController@aprobar",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "candidatos/{candidato}/edit",
+      "action": "App\\Http\\Controllers\\CandidatoController@edit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "candidatos/{candidato}/pendiente",
+      "action": "App\\Http\\Controllers\\CandidatoController@marcarCorreoPendiente",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "candidatos/{candidato}/rechazar",
+      "action": "App\\Http\\Controllers\\CandidatoController@rechazar",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "candidatos/{candidato}/visto",
+      "action": "App\\Http\\Controllers\\CandidatoController@marcarCorreoVisto",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "candidatos/{id}/correo",
+      "action": "App\\Http\\Controllers\\CandidatoController@enviarCorreo",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "carga-masiva",
+      "action": "App\\Http\\Controllers\\CandidatoController@subirAllCv",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "masivo/subircv",
+      "action": "App\\Http\\Controllers\\CandidatoController@storeMasivo",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.manage"
+      ]
+    }
+  ],
+  "candidates.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "candidatos",
+      "action": "App\\Http\\Controllers\\CandidatoController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "candidatos/provenientes-correo",
+      "action": "App\\Http\\Controllers\\CandidatoController@provenientesCorreo",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "candidatos/{id}/cv",
+      "action": "App\\Http\\Controllers\\CandidatoController@descargarCV",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "candidatos/{slug}",
+      "action": "App\\Http\\Controllers\\CandidatoController@show",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "candidatos/{slug}/aprobados",
+      "action": "App\\Http\\Controllers\\CandidatoController@showaprobados",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "candidatos/{slug}/rechazados",
+      "action": "App\\Http\\Controllers\\CandidatoController@showrechazados",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/candidatos",
+      "action": "App\\Http\\Controllers\\CandidatoController@mostrarCandidatos",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:candidates.view"
+      ]
+    }
+  ],
+  "commission_profiles.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/commission-profiles",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@store",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage,commission_profiles.manage"
+      ]
+    },
+    {
+      "method": "PUT",
+      "uri": "api/v1/commission-profiles/{id}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@update",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage,commission_profiles.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/commission-profiles/{id}",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@destroy",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage,commission_profiles.manage"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "uri": "api/v1/commission-profiles/{id}/status",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@setLifecycleStatus",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.manage,commission_profiles.manage"
+      ]
+    }
+  ],
+  "commission_profiles.my.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles/my",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@myCommissions",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:commission_profiles.my.view"
+      ]
+    }
+  ],
+  "commission_profiles.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@index",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles/earners",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@earners",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles/earners/export",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@exportEarners",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles/options",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@options",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commission-profiles/{id}/summary",
+      "action": "App\\Http\\Controllers\\Api\\CommissionProfileController@summary",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:budget.commissions.view,commission_profiles.view"
+      ]
+    }
+  ],
+  "commissions.asesorSpecialist.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/advisors/specialistCheck",
+      "action": "App\\Http\\Controllers\\Api\\AdvisorController@specialistCheck",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:commissions.asesorSpecialist.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/commissions/SpecialistCommissionsPanel",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:commissions.asesorSpecialist.view"
+      ]
+    }
+  ],
+  "commissions.user.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/my",
+      "action": "App\\Http\\Controllers\\Api\\CommissionReportController@myCommissions",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:commissions.user.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/commissions/my/export",
+      "action": "App\\Http\\Controllers\\Api\\CommissionReportController@myExport",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:commissions.user.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/CommisionsUser",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:commissions.user.view"
+      ]
+    }
+  ],
+  "disciplines.manage": [
+    {
+      "method": "POST",
+      "uri": "disciplinas/delete",
+      "action": "App\\Http\\Controllers\\PersonalController\\ListController@eliminarDisciplina",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "disciplinas/restore",
+      "action": "App\\Http\\Controllers\\PersonalController\\ListController@restaurarDisciplina",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "form",
+      "action": "App\\Http\\Controllers\\PersonalController\\FormController@handleForm",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.manage"
+      ]
+    }
+  ],
+  "disciplines.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "DisciplinaPositiva",
+      "action": "App\\Http\\Controllers\\PersonalController\\FormController@showForm",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "Disciplinas",
+      "action": "App\\Http\\Controllers\\PersonalController\\ListController@mostrarDisciplinasPositivas",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "DisciplinasUsers",
+      "action": "App\\Http\\Controllers\\PersonalController\\ListController@mostrarDisciplinasPositivasUsers",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "buscar-empleado/{cedula}",
+      "action": "App\\Http\\Controllers\\PersonalController\\EmpleadoController@buscarPorCedula",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "descargar-pdf",
+      "action": "App\\Http\\Controllers\\PersonalController\\FormatoController@descargarPDF",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "disciplinas/eliminadas",
+      "action": "App\\Http\\Controllers\\PersonalController\\ListController@MostrarEliminados",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "disciplinas/export",
+      "action": "App\\Http\\Controllers\\PersonalController\\ListController@exportarDisciplinasExcel",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "empleados",
+      "action": "App\\Http\\Controllers\\PersonalController\\ListController@mostrarEmpleados",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "empleados/export",
+      "action": "App\\Http\\Controllers\\PersonalController\\ListController@exportarEmpleadosExcel",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "generar-pdf",
+      "action": "App\\Http\\Controllers\\PersonalController\\FormatoController@generarPDF",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:disciplines.view"
+      ]
+    }
+  ],
+  "entregas.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/empleados/{id}/firma",
+      "action": "App\\Http\\Controllers\\EntregaController@guardarFirmaEmpleado",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/entregas",
+      "action": "App\\Http\\Controllers\\EntregaController@store",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "PUT",
+      "uri": "api/v1/entregas/{id}",
+      "action": "App\\Http\\Controllers\\EntregaController@update",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/entregas/{id}",
+      "action": "App\\Http\\Controllers\\EntregaController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/entregas/{id}/cerrar",
+      "action": "App\\Http\\Controllers\\EntregaController@cerrarActa",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/entregas/{id}/firmar",
+      "action": "App\\Http\\Controllers\\EntregaController@firmar",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "uri": "api/v1/entregas/{id}/novedades/{novedadId}",
+      "action": "App\\Http\\Controllers\\EntregaController@actualizarNovedad",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/entregas/{id}/novedades/{novedadId}/observacion",
+      "action": "App\\Http\\Controllers\\EntregaController@agregarObservacionNovedad",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "uri": "api/v1/entregas/{id}/novedades/{novedadId}/resuelto",
+      "action": "App\\Http\\Controllers\\EntregaController@actualizarEstadoNovedad",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/entregas/{id}/rechazar",
+      "action": "App\\Http\\Controllers\\EntregaController@rechazar",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/CrearEntregaPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.manage"
+      ]
+    }
+  ],
+  "entregas.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/empleados/{id}/firma",
+      "action": "App\\Http\\Controllers\\EntregaController@obtenerFirmaEmpleado",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas",
+      "action": "App\\Http\\Controllers\\EntregaController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas/categorias",
+      "action": "App\\Http\\Controllers\\EntregaController@categorias",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas/dashboard",
+      "action": "App\\Http\\Controllers\\EntregaController@dashboard",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas/empleados",
+      "action": "App\\Http\\Controllers\\EntregaController@empleados",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas/export/resumen",
+      "action": "App\\Http\\Controllers\\EntregaController@exportarResumen",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas/lideres",
+      "action": "App\\Http\\Controllers\\EntregaController@lideres",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas/me",
+      "action": "App\\Http\\Controllers\\EntregaController@empleadoActual",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas/{id}",
+      "action": "App\\Http\\Controllers\\EntregaController@show",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas/{id}/pdf",
+      "action": "App\\Http\\Controllers\\EntregaController@descargarPdf",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/entregas/{id}/pdf-view",
+      "action": "App\\Http\\Controllers\\EntregaController@verPdf",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/DetalleEntregaPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/EntregasDashboardPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/ListadoEntregasPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/entregas/{any?}",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:entregas.view"
+      ]
+    }
+  ],
+  "imports.create": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/bank-imports/import",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@import",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.create,imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/movements",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@movements",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/movements/audit",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@movementsAudit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/catalog/import",
+      "action": "App\\Http\\Controllers\\ProductCatalogImportController@import",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/catalog/import/chunk",
+      "action": "App\\Http\\Controllers\\ProductCatalogImportController@chunk",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/catalog/import/start",
+      "action": "App\\Http\\Controllers\\ProductCatalogImportController@start",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/import-sales",
+      "action": "App\\Http\\Controllers\\ImportSalesController@import",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/import-sales/chunk",
+      "action": "App\\Http\\Controllers\\ImportSalesController@chunk",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/import-sales/start",
+      "action": "App\\Http\\Controllers\\ImportSalesController@startChunked",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/import-turns",
+      "action": "App\\Http\\Controllers\\Api\\TurnsImportController@import",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/imports",
+      "action": "App\\Http\\Controllers\\Api\\ImportBatchController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/imports/turns",
+      "action": "App\\Http\\Controllers\\Api\\TurnsImportController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "import-excel",
+      "action": "App\\Http\\Controllers\\PersonalController\\ExcelController@showForm",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "llamados/importar",
+      "action": "App\\Http\\Controllers\\PersonalController\\FormatoController@importarExcel",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/BankImportsManagerPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/BankMovementsPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/ImportsManagerPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/davibank-converter",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.create,imports.create",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "upload-excel",
+      "action": "App\\Http\\Controllers\\PersonalController\\EmpleadoController@importExcel",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.create"
+      ]
+    }
+  ],
+  "imports.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/bank-imports/bulk-delete",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@bulkDestroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.manage,imports.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/movements/export",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@exportMovements",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.export,imports.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/{id}",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@show",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.view,imports.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/bank-imports/{id}",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.manage,imports.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/{id}/export",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@export",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.export,imports.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/bank-imports/{id}/export-davibank",
+      "action": "App\\Http\\Controllers\\Api\\BankImportBatchController@exportDavibank",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:accounting.bank-imports.export,imports.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/imports/bulk-delete",
+      "action": "App\\Http\\Controllers\\Api\\ImportBatchController@bulkDestroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/imports/turns",
+      "action": "App\\Http\\Controllers\\Api\\TurnsImportController@bulkDelete",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/imports/turns/{id}",
+      "action": "App\\Http\\Controllers\\Api\\TurnsImportController@show",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/imports/turns/{id}",
+      "action": "App\\Http\\Controllers\\Api\\TurnsImportController@deleteBatch",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/imports/{id}",
+      "action": "App\\Http\\Controllers\\Api\\ImportBatchController@show",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/imports/{id}",
+      "action": "App\\Http\\Controllers\\Api\\ImportBatchController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:imports.manage"
+      ]
+    }
+  ],
+  "inventarios.alertas": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory-alerts",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory-alerts",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@store",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory-alerts/filter-options",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@filterOptions",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory-alerts/history",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@history",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory-alerts/products",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@products",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory-alerts/top",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@top",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory-alerts/{id}",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@show",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "PUT",
+      "uri": "api/v1/inventory-alerts/{id}",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@update",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/inventory-alerts/{id}",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory-alerts/{id}/current-alerts",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@current",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory-alerts/{id}/products",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@addProduct",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/inventory-alerts/{id}/products/{productId}",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@removeProduct",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory-alerts/{id}/send",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@send",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory-alerts/{id}/test",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@test",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory-alerts/{id}/top",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryAlertController@addTop",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/inventarios/alertas",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.alertas"
+      ]
+    }
+  ],
+  "inventarios.cobertura": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.cobertura"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory/export",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryController@export",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.cobertura"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory/latest",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryMetricsController@latestInventory",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.cobertura"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory/metrics",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryMetricsController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.cobertura"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/inventarios/cobertura",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.cobertura"
+      ]
+    }
+  ],
+  "inventarios.importes": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory-imports",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryImportBatchController@index",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory-imports/bulk-delete",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryImportBatchController@bulkDestroy",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory-imports/import",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryImportBatchController@import",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory-imports/{id}",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryImportBatchController@show",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/inventory-imports/{id}",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryImportBatchController@destroy",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/inventory/batches/{batchId}",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryImportController@deleteBatch",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory/import",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryImportController@import",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/inventory/metrics/run",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryMetricsController@run",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/inventory/stores",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryImportController@stores",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/stores",
+      "action": "App\\Http\\Controllers\\ApiInventarios\\InventoryImportController@stores",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:api",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/InventoryImportsManagerPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:inventarios.importes"
+      ]
+    }
+  ],
+  "panel.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/firmas",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:panel.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "dashboard",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:panel.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:panel.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/{any?}",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:panel.view"
+      ]
+    }
+  ],
+  "passenger-intelligence.forecast": [
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/forecasts/generate",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@generateForecast",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage,passenger-intelligence.forecast"
+      ]
+    }
+  ],
+  "passenger-intelligence.import": [
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/import",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@import",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.import"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/migration-microdata/import",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@importMigrationMicrodata",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.import"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/onedrive/import",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@importOneDriveFile",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.import"
+      ]
+    }
+  ],
+  "passenger-intelligence.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/exposure/recalculate",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@recalculateExposure",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/external-signals/sync",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@syncExternalSignals",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage,passenger-intelligence.signals.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/flight-estimates/recalculate",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@recalculateFlightEstimates",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/forecasts/generate",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@generateForecast",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage,passenger-intelligence.forecast"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/onedrive/reload-all",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@reloadOneDrivePax",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/onedrive/sync-files",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@syncOneDriveFiles",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/profiles",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@storeProfile",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/recalculate-all",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@recalculateAll",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/sync-official-sources",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@syncOfficialSources",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage"
+      ]
+    }
+  ],
+  "passenger-intelligence.signals.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/passenger-intelligence/external-signals/sync",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@syncExternalSignals",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.manage,passenger-intelligence.signals.manage"
+      ]
+    }
+  ],
+  "passenger-intelligence.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/batches",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@batches",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/external-signals",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@externalSignals",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/external-signals/impact",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@externalSignalImpact",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/flight-estimates",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@flightEstimates",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/forecasts",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@forecasts",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/migration-microdata/audit",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@migrationMicrodataAudit",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/monthly-estimates",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@monthlyEstimateAnalytics",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/monthly-facts",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@monthlyFacts",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/profiles",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@profiles",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/source-audit",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@sourceAudit",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/source-files",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@sourceFiles",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/passenger-intelligence/summary",
+      "action": "App\\Http\\Controllers\\Api\\PassengerIntelligenceController@summary",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/passenger-intelligence",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:passenger-intelligence.view"
+      ]
+    }
+  ],
+  "permissions.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/roles/{id}/permissions",
+      "action": "App\\Http\\Controllers\\Api\\PermissionController@updateRolePermissions",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:permissions.manage",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/users/{id}/permissions",
+      "action": "App\\Http\\Controllers\\Api\\PermissionController@updateUserPermissions",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:permissions.manage",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    }
+  ],
+  "permissions.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/admin/users-with-permissions",
+      "action": "App\\Http\\Controllers\\Api\\PermissionController@usersWithPermissions",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:permissions.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/permissions",
+      "action": "App\\Http\\Controllers\\Api\\PermissionController@permissions",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:permissions.view",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/permissions/roles",
+      "action": "App\\Http\\Controllers\\Api\\PermissionController@roles",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:permissions.view",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/users/{id}/permissions",
+      "action": "App\\Http\\Controllers\\Api\\PermissionController@userPermissions",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:permissions.view"
+      ]
+    }
+  ],
+  "portal.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "contabilidad",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:portal.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "presupuesto",
+      "action": "App\\Http\\Controllers\\ShowInicioController@showPortal",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:portal.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "welcome",
+      "action": "App\\Http\\Controllers\\ShowInicioController@showWelcome",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:portal.view"
+      ]
+    }
+  ],
+  "reports.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/reports/advisors-split",
+      "action": "App\\Http\\Controllers\\Api\\CommissionReportController@advisorsSplit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:reports.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/sales",
+      "action": "App\\Http\\Controllers\\SalesByUserController@getSalesByUser",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:reports.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/sales/by-user",
+      "action": "App\\Http\\Controllers\\SalesByUserController@getSalesByUser",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:reports.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/sales/users",
+      "action": "App\\Http\\Controllers\\SalesByUserController@getUsersWithSales",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:reports.view"
+      ]
+    }
+  ],
+  "users.manage": [
+    {
+      "method": "POST",
+      "uri": "api/v1/manage/users",
+      "action": "App\\Http\\Controllers\\Api\\UserController@storeManagedUser",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "PUT",
+      "uri": "api/v1/manage/users/{id}",
+      "action": "App\\Http\\Controllers\\Api\\UserController@updateManagedUser",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/manage/users/{id}",
+      "action": "App\\Http\\Controllers\\Api\\UserController@destroyManagedUser",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/users",
+      "action": "App\\Http\\Controllers\\Api\\UserController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/users/{id}/assign-role",
+      "action": "App\\Http\\Controllers\\Api\\UserController@assignRole",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "enviar-email",
+      "action": "App\\Http\\Controllers\\UserController@enviarVerificacion",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "users",
+      "action": "App\\Http\\Controllers\\UserController@store",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "PUT",
+      "uri": "users/{id}",
+      "action": "App\\Http\\Controllers\\UserController@update",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "users/{id}/edit",
+      "action": "App\\Http\\Controllers\\UserController@edit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "users/{user}",
+      "action": "App\\Http\\Controllers\\UserController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "usuarios",
+      "action": "App\\Http\\Controllers\\UserController@store",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "usuarios/crear",
+      "action": "App\\Http\\Controllers\\UserController@create",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "usuarios/{id}/enviar-verificacion",
+      "action": "App\\Http\\Controllers\\UserController@enviarVerificacion",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.manage",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1"
+      ]
+    }
+  ],
+  "users.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/manage/users",
+      "action": "App\\Http\\Controllers\\Api\\UserController@indexForManagedRoles",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/users",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "photo/{id}",
+      "action": "App\\Http\\Controllers\\PhotoController@show",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "users",
+      "action": "App\\Http\\Controllers\\UserController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "users/export",
+      "action": "App\\Http\\Controllers\\UserExportController@export",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "users/{user}/ver_user",
+      "action": "App\\Http\\Controllers\\UserController@verusuario",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "view-users",
+      "action": "App\\Http\\Controllers\\UserController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:users.view"
+      ]
+    }
+  ],
+  "vacancies.manage": [
+    {
+      "method": "GET|HEAD",
+      "uri": "vacante/create",
+      "action": "App\\Http\\Controllers\\VacanteController@create",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:vacancies.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "vacantes",
+      "action": "App\\Http\\Controllers\\VacanteController@store",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:vacancies.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "vacantes/create",
+      "action": "App\\Http\\Controllers\\VacanteController@create",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:vacancies.manage"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "vacantes/{slug}/habilitar",
+      "action": "App\\Http\\Controllers\\VacanteController@habilitar",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:vacancies.manage"
+      ]
+    },
+    {
+      "method": "PUT|PATCH",
+      "uri": "vacantes/{vacante}",
+      "action": "App\\Http\\Controllers\\VacanteController@update",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:vacancies.manage"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "uri": "vacantes/{vacante}",
+      "action": "App\\Http\\Controllers\\VacanteController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:vacancies.manage"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "vacantes/{vacante}/edit",
+      "action": "App\\Http\\Controllers\\VacanteController@edit",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:vacancies.manage"
+      ]
+    }
+  ],
+  "vacancies.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "inicio",
+      "action": "App\\Http\\Controllers\\VacanteController@inicio",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:vacancies.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "vacantes",
+      "action": "App\\Http\\Controllers\\VacanteController@index",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:vacancies.view"
+      ]
+    }
+  ],
+  "visualizations.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/asesores-analytics",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@advisorAnalytics",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/categorias-analytics",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@categoryAnalytics",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/cierre-caja",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@cashRegisterClosure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/daily-whatsapp/preview",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@whatsappDailyReportPreview",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/visualizaciones/daily-whatsapp/queue",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@queueWhatsappDailyReport",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/visualizaciones/daily-whatsapp/send",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@sendWhatsappDailyReport",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/visualizaciones/daily-whatsapp/send-to-recipients",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@sendWhatsappDailyNumberReport",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/inventario",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@inventoryMonitoring",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/inventario/tiendas",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@inventoryMonitoringStores",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/ventas-asesores",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@advisorSalesSummary",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/ventas-asesores/whatsapp/preview",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@advisorSalesWhatsappPreview",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/visualizaciones/ventas-asesores/whatsapp/queue",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@queueAdvisorSalesWhatsappReport",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/visualizaciones/ventas-asesores/whatsapp/send",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@sendAdvisorSalesWhatsappReport",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/ventas-tiendas",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@storeSalesSummary",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/visualizaciones/ventas-tiendas/whatsapp/preview",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@storeSalesWhatsappPreview",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/visualizaciones/ventas-tiendas/whatsapp/queue",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@queueStoreSalesWhatsappReport",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/visualizaciones/ventas-tiendas/whatsapp/send",
+      "action": "App\\Http\\Controllers\\Api\\VisualizationController@sendStoreSalesWhatsappReport",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view",
+        "App\\Http\\Middleware\\EnsureRole:super_admin"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/visualizaciones",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/visualizaciones/asesores-analytics",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/visualizaciones/categorias-analytics",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/visualizaciones/cierre-caja",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/visualizaciones/daily-sales",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/visualizaciones/inventario",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/visualizaciones/ventas-asesores",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/visualizaciones/ventas-tiendas",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:visualizations.view"
+      ]
+    }
+  ],
+  "wishlist.manage": [
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/AdminWishList",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.manage"
+      ]
+    }
+  ],
+  "wishlist.view": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/catalog-products",
+      "action": "App\\Http\\Controllers\\Api\\WishItemController@searchCatalog",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/catalog/categories",
+      "action": "App\\Http\\Controllers\\Api\\WishItemController@categories",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/users/sellers",
+      "action": "App\\Http\\Controllers\\Api\\WishItemController@sellers",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/wish-items",
+      "action": "App\\Http\\Controllers\\Api\\WishItemController@listWishItems",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/wish-items",
+      "action": "App\\Http\\Controllers\\Api\\WishItemController@create",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/wish-items/select",
+      "action": "App\\Http\\Controllers\\Api\\WishItemController@select",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/wish-items/selections",
+      "action": "App\\Http\\Controllers\\Api\\WishItemController@selectionsList",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/wish-items/stats",
+      "action": "App\\Http\\Controllers\\Api\\WishItemController@stats",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "uri": "api/v1/wish-items/{id}",
+      "action": "App\\Http\\Controllers\\Api\\WishItemController@update",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "panel/CatalogMatchPage",
+      "action": "Closure",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate",
+        "App\\Http\\Middleware\\CheckPermission:wishlist.view"
+      ]
+    }
+  ]
+}
