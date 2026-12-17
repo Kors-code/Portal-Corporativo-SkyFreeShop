@@ -1,289 +1,459 @@
-import { useState, type ReactNode } from "react";
-import type { ContestProgress, Metric, RankingRow, TrackProgress } from "../services/contestsService";
-import { fdate, norm } from "../format";
+import { useMemo, useState, type ReactNode } from "react";
+import { AlertTriangle, CalendarDays, CheckCircle2, Coins, Flag, Gift, Info, ListChecks, Medal, Search, Target, TrendingUp, Trophy, X } from "lucide-react";
+import type { ContestProgress, RankingRow, TrackProgress } from "../services/contestsService";
+import { daysLabel, fdate, fmt, initials, norm, num, pct } from "../format";
 
-// Tablero para el piso de ventas: que se gana, cuanto falta y quien va adelante.
+/* ------------------------------------------------------------------ */
+/* Piezas base con el lenguaje del portal (granate #840028, slate)     */
+/* ------------------------------------------------------------------ */
 
-function num(n: number, digits = 0) {
-  return Number(n || 0).toLocaleString("es-CO", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-}
-
-function fmt(metric: Metric, n: number, digits?: number) {
-  if (metric === "units") return `${num(n, digits ?? (Math.abs(n) < 10 && n % 1 !== 0 ? 1 : 0))} bot.`;
-  return `USD ${num(n, digits ?? 0)}`;
-}
-
-function pct(a: number, b: number | null) {
-  return b ? Math.min(100, Math.max(0, (a / b) * 100)) : 0;
-}
-
-/** Soporta **negrita** en las reglas escritas desde el administrador. */
-function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+export function Panel({ title, icon: Icon, action, children, className = "" }: { title?: string; icon?: typeof Trophy; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <>
-      {parts.map((p, i) => (p.startsWith("**") && p.endsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : <span key={i}>{p}</span>))}
-    </>
-  );
-}
-
-function Card({ children }: { children: ReactNode }) {
-  return <div className="mb-3 rounded-2xl border border-[#DDD9CF] bg-white p-4">{children}</div>;
-}
-
-function Group({ children }: { children: ReactNode }) {
-  return <h2 className="mb-2.5 mt-6 font-semibold uppercase tracking-[0.07em] text-[13px] text-[#5C6760]">{children}</h2>;
-}
-
-function Note({ children, warn }: { children: ReactNode; warn?: boolean }) {
-  return (
-    <div className={`mt-2.5 rounded-lg px-2.5 py-2 text-sm ${warn ? "bg-[#FBEFD3] text-[#6B4300]" : "bg-[#E3EFEC] text-[#1B2420]"}`}>{children}</div>
-  );
-}
-
-function Progress({ track }: { track: TrackProgress }) {
-  const m = track.target_metric;
-  const p = pct(track.total, track.target);
-  return (
-    <div className="mt-3">
-      <div className="flex items-baseline justify-between gap-2.5">
-        <b className="text-[22px] font-bold tabular-nums">{fmt(m, track.total)}</b>
-        {track.target !== null && (
-          <span className="text-right text-sm text-[#5C6760]">
-            de {fmt(m, track.target)} · {num(p, 1)} %
-          </span>
-        )}
-      </div>
-      {track.target !== null && (
-        <div
-          className="mt-2 h-3 overflow-hidden rounded-lg bg-[#E7E3D8]"
-          role="progressbar"
-          aria-label={`Avance ${track.name}`}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(p)}
-        >
-          <i className="block h-full rounded-lg bg-[#0F5C57]" style={{ width: `${p}%` }} />
+    <section className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-6 ${className}`}>
+      {(title || action) && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          {title && (
+            <h3 className="flex items-center gap-2.5 text-base font-bold text-slate-900">
+              {Icon && (
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#840028]/[0.07] text-[#840028]">
+                  <Icon className="h-4 w-4" />
+                </span>
+              )}
+              {title}
+            </h3>
+          )}
+          {action}
         </div>
       )}
-      {track.pace &&
-        (track.pace.met ? (
-          <p className="mt-2 text-sm text-[#17794A]">Meta cumplida.</p>
-        ) : (
-          <p className="mt-2 text-sm text-[#5C6760]">
-            Faltan {fmt(m, track.pace.missing)} en {track.pace.days_left} días: hay que vender {fmt(m, track.pace.needed_per_day, m === "units" ? 1 : 0)} por
-            día. Ritmo hasta hoy: {fmt(m, track.pace.current_per_day, m === "units" ? 1 : 0)} por día.
-          </p>
-        ))}
+      {children}
+    </section>
+  );
+}
+
+function Callout({ tone, children }: { tone: "info" | "warn"; children: ReactNode }) {
+  const Icon = tone === "warn" ? AlertTriangle : Info;
+  return (
+    <div className={`flex gap-2.5 rounded-xl px-3.5 py-3 text-sm leading-relaxed ${tone === "warn" ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200/70" : "bg-slate-50 text-slate-600 ring-1 ring-slate-200/70"}`}>
+      <Icon className={`mt-0.5 h-4 w-4 flex-none ${tone === "warn" ? "text-amber-600" : "text-slate-400"}`} />
+      <p>{children}</p>
     </div>
   );
 }
 
-function Ranking({ track, query, excludedLabel }: { track: TrackProgress; query: string; excludedLabel: string }) {
-  const [open, setOpen] = useState(false);
-  const limit = 10;
-  let rows = track.ranking;
-  if (query) rows = rows.filter((r) => norm(r.name).includes(query));
-  if (!rows.length) {
-    return <p className="py-5 text-center text-[15px] text-[#5C6760]">{query ? "Nadie con ese nombre en este ranking." : "Sin ventas todavía."}</p>;
-  }
-  const expanded = open || !!query;
-  const shown = expanded ? rows : rows.slice(0, limit);
-  const top = track.ranking.find((r) => !r.excluded)?.value || 1;
-  const barMax = track.mode === "race" && track.advisor_target ? track.advisor_target : top;
-
-  const sub = (r: RankingRow) => {
-    if (r.excluded) return "Su único indicador es la meta de la tienda";
-    if (track.mode === "race" && r.missing && r.missing > 0) return `Le faltan ${fmt(track.metric, r.missing)}`;
-    if (track.metric === "usd" && track.target_metric === "units") return `${num(r.units)} ${r.units === 1 ? "botella" : "botellas"}`;
-    return "";
-  };
-
+/** Soporta **negrita** en las reglas escritas desde el administrador. */
+function Rich({ text }: { text: string }) {
   return (
     <>
-      <ol className="mt-2.5">
-        {shown.map((r) => {
-          const s = sub(r);
-          return (
-            <li
-              key={r.seller_id}
-              className={`grid grid-cols-[30px_1fr_auto] items-center gap-x-2.5 gap-y-0.5 border-t py-2.5 ${
-                r.in_prize_zone ? "-mx-2 rounded-lg border-transparent bg-[#E4F4EB] px-2" : "border-[#DDD9CF]"
-              } ${r.is_me ? "outline outline-2 outline-[#0F5C57]/40 rounded-lg" : ""}`}
-            >
-              <span className="text-center font-bold tabular-nums text-[#5C6760]">{r.position ?? "–"}</span>
-              <span className={`font-medium leading-tight ${query ? "font-semibold text-[#0F5C57]" : ""}`}>
-                {r.name}
-                {r.is_me && <Tag ok>Tú</Tag>}
-                {r.excluded && <Tag>{excludedLabel}</Tag>}
-                {track.mode === "race" && r.reached_at && !r.excluded && <Tag ok>Llegó {fdate(r.reached_at)}</Tag>}
-                {track.mode === "top" && r.in_prize_zone && <Tag ok>Zona de premio</Tag>}
-              </span>
-              <span className="whitespace-nowrap text-right text-[15px] font-semibold tabular-nums">{fmt(track.metric, r.value)}</span>
-              {s && <span className="col-start-2 col-end-4 text-[13px] text-[#5C6760]">{s}</span>}
-              <span className="col-start-2 col-end-4 h-1.5 overflow-hidden rounded bg-[#E7E3D8]">
-                <i className="block h-full bg-[#0F5C57] opacity-75" style={{ width: `${pct(r.value, barMax)}%` }} />
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-      {!query && rows.length > limit && (
-        <button type="button" className="min-h-[44px] py-2.5 text-[15px] font-semibold text-[#0F5C57]" onClick={() => setOpen(!open)}>
-          {open ? "Ver menos" : `Ver todos (${rows.length})`}
-        </button>
+      {text.split(/(\*\*[^*]+\*\*)/g).map((p, i) =>
+        p.startsWith("**") && p.endsWith("**") ? (
+          <b key={i} className="font-semibold text-slate-900">
+            {p.slice(2, -2)}
+          </b>
+        ) : (
+          <span key={i}>{p}</span>
+        ),
       )}
     </>
   );
 }
 
-function Tag({ children, ok }: { children: ReactNode; ok?: boolean }) {
+function Stat({ label, value, hint, accent }: { label: string; value: string; hint?: string; accent?: boolean }) {
   return (
-    <span
-      className={`ml-1.5 inline-block rounded-md px-1.5 py-0.5 align-[1px] text-xs font-semibold ${
-        ok ? "bg-[#E4F4EB] text-[#17794A]" : "bg-[#FBEFD3] text-[#6B4300]"
-      }`}
-    >
-      {children}
-    </span>
+    <div className="rounded-xl bg-slate-50 px-4 py-3 ring-1 ring-slate-200/60">
+      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{label}</p>
+      <p className={`mt-1 whitespace-nowrap text-lg font-black tabular-nums ${accent ? "text-[#840028]" : "text-slate-950"}`}>{value}</p>
+      {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
+    </div>
   );
 }
 
-function rankingTitle(track: TrackProgress) {
-  if (track.mode === "race") return `Carrera a ${fmt(track.metric, track.advisor_target || 0)}`;
-  return "Ranking de ventas";
-}
-
-function rankingHint(track: TrackProgress) {
-  if (track.mode === "race")
-    return `Barra = avance hacia ${fmt(track.metric, track.advisor_target || 0)} · ganan los primeros ${track.winner_count ?? ""} en llegar`;
-  const n = track.winner_count || 1;
-  return n === 1 ? "Gana quien más venda al cierre del concurso" : `Los ${n} primeros van en zona de premio`;
-}
-
-function TrackCard({ track, query, excludedLabel }: { track: TrackProgress; query: string; excludedLabel: string }) {
-  const title = track.period === "monthly" || track.mode === "target" || track.target === null ? track.name : `${track.name} · meta de la tienda`;
+function Bar({ value, max, tone = "primary", size = "md" }: { value: number; max: number | null; tone?: "primary" | "ok" | "muted"; size?: "md" | "sm" }) {
+  const color = tone === "ok" ? "bg-emerald-500" : tone === "muted" ? "bg-slate-300" : "bg-gradient-to-r from-[#840028] to-[#b0204e]";
   return (
-    <Card>
-      <h3 className="text-[19px] font-semibold leading-tight">{title}</h3>
-      <div className="mt-1 text-sm text-[#5C6760]">
-        {track.period === "monthly" && track.period_label ? `${track.period_label} · ` : ""}
-        {track.as_of ? `Del ${fdate(track.from)} al ${fdate(track.as_of)}` : "Todavía no hay ventas en este periodo"}
-      </div>
-      {track.as_of && <Progress track={track} />}
+    <div className={`overflow-hidden rounded-full bg-slate-100 ${size === "sm" ? "h-1.5" : "h-2.5"}`}>
+      <div className={`h-full rounded-full transition-[width] duration-500 ${color}`} style={{ width: `${pct(value, max)}%` }} />
+    </div>
+  );
+}
 
-      {track.breakdown.length > 0 && (
-        <div className="mt-2">
-          {track.breakdown.map((b) => (
-            <div key={b.label} className="flex justify-between gap-3 border-t border-[#DDD9CF] py-2 text-[15px]">
-              <span>{b.label}</span>
-              <span className="text-right font-semibold tabular-nums">
-                {num(b.value)}
-                {b.target !== null ? ` de ${num(b.target)}` : ""}
+/* ------------------------------------------------------------------ */
+/* Encabezado del concurso                                             */
+/* ------------------------------------------------------------------ */
+
+type MyStanding = { track: TrackProgress; row: RankingRow } | null;
+
+function findMe(contest: ContestProgress): MyStanding {
+  for (const track of contest.tracks) {
+    const row = track.ranking.find((r) => r.is_me);
+    if (row) return { track, row };
+  }
+  return null;
+}
+
+function Hero({ contest, me }: { contest: ContestProgress; me: MyStanding }) {
+  return (
+    <section className="relative isolate overflow-hidden rounded-[28px] bg-[#650023] text-white shadow-[0_16px_45px_-24px_rgba(101,0,35,0.6)]">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#50001c] via-[#840028] to-[#a53254]" />
+      <div aria-hidden="true" className="absolute -right-16 -top-36 -z-10 h-96 w-96 rounded-full border-[45px] border-white/[0.04] sm:right-10" />
+      <div aria-hidden="true" className="absolute -bottom-44 right-44 -z-10 h-80 w-80 rounded-full border border-white/10" />
+
+      <div className="flex flex-col gap-6 p-6 sm:p-9 lg:flex-row lg:items-center">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-medium tracking-wide text-white/65">
+            {contest.section_title || "Concurso"}
+            {contest.sponsor ? ` · ${contest.sponsor}` : ""}
+          </p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{contest.headline || contest.name}</h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium">
+              <CalendarDays className="h-4 w-4" /> {fdate(contest.starts_on)} – {fdate(contest.ends_on)}
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#840028]">
+              <Flag className="h-4 w-4" /> {daysLabel(contest.status, contest.days_left, contest.days_to_start)}
+            </span>
+            {contest.tagline && <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold">{contest.tagline}</span>}
+          </div>
+          {contest.prize && (
+            <p className="mt-5 flex max-w-2xl items-start gap-2.5 text-sm text-white/85">
+              <Gift className="mt-0.5 h-4 w-4 flex-none text-white/70" />
+              <span>
+                <b className="font-semibold text-white">Premio:</b> {contest.prize}
               </span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {track.mode === "target" && track.target !== null && track.as_of && (
-        <p className="mt-2 text-sm text-[#5C6760]">
-          {track.target_met ? "La meta ya se cumplió: se paga la tarifa “cumple”." : "Mientras no se cumpla, se paga la tarifa “no cumple”."}
-        </p>
-      )}
-
-      {track.mode !== "target" && track.as_of && (
-        <>
-          <h3 className="mt-4 text-[17px] font-semibold">{rankingTitle(track)}</h3>
-          <div className="mt-1 text-sm text-[#5C6760]">{rankingHint(track)}</div>
-          <Ranking track={track} query={query} excludedLabel={excludedLabel} />
-          {track.target !== null && !track.target_met && track.ranking.some((r) => r.in_prize_zone) && (
-            <Note warn>La zona de premio solo se confirma si el equipo llega a la meta.</Note>
+            </p>
           )}
-        </>
-      )}
-    </Card>
-  );
-}
-
-export default function ContestView({ contest, query }: { contest: ContestProgress; query: string }) {
-  return (
-    <div>
-      <Group>{contest.section_title || "Concurso"}</Group>
-      <Card>
-        <h3 className="text-[19px] font-semibold leading-tight">{contest.headline || contest.name}</h3>
-        <div className="mt-1 text-sm text-[#5C6760]">
-          {fdate(contest.starts_on)} – {fdate(contest.ends_on)}
-          {contest.sponsor ? ` · ${contest.sponsor}` : ""}
-          {contest.status === "upcoming" && " · aún no empieza"}
-          {contest.status === "finished" && " · terminado, en validación"}
         </div>
-        {contest.tagline && (
-          <div className="mt-2.5 inline-block rounded-lg bg-[#FBEFD3] px-3 py-1.5 text-base font-semibold text-[#6B4300]">{contest.tagline}</div>
-        )}
-        {contest.rules.length > 0 && (
-          <ul className="mt-2.5">
-            {contest.rules.map((r, i) => (
-              <li key={i} className="border-t border-[#DDD9CF] py-2 text-[15px]">
-                <Rich text={r} />
-              </li>
-            ))}
-          </ul>
-        )}
-        {contest.prize && (
-          <div className="mt-2.5 text-[15px]">
-            <b>Premio:</b> {contest.prize}
+
+        {me && (
+          <div className="border-t border-white/15 pt-5 lg:w-72 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <p className="text-xs text-white/60">Tu avance{contest.tracks.length > 1 ? ` · ${me.track.name}` : ""}</p>
+            <div className="mt-2 flex items-baseline gap-3">
+              <span className="text-4xl font-black tabular-nums">{me.row.position ? `#${me.row.position}` : "—"}</span>
+              <span className="text-lg font-semibold tabular-nums">{fmt(me.track.metric, me.row.value)}</span>
+            </div>
+            <p className="mt-2 text-sm text-white/80">
+              {me.row.in_prize_zone
+                ? "Vas en zona de premio. ¡Sostenlo!"
+                : me.row.missing
+                  ? `Te faltan ${fmt(me.track.metric, me.row.missing)} para la meta individual.`
+                  : "Sigue sumando para subir en el ranking."}
+            </p>
           </div>
         )}
-        {contest.notes && <Note>{contest.notes}</Note>}
-        {contest.warning && <Note warn>{contest.warning}</Note>}
-      </Card>
+      </div>
+    </section>
+  );
+}
 
-      {contest.tracks.length > 0 && (
-        <>
-          <Group>{contest.tracks.some((t) => t.period === "monthly") ? "Cómo va el mes" : "Cómo va el concurso"}</Group>
-          {!contest.has_filters ? (
-            <Card>
-              <p className="py-5 text-center text-[15px] text-[#5C6760]">Este concurso todavía no tiene productos configurados.</p>
-            </Card>
-          ) : (
-            contest.tracks.map((t) => <TrackCard key={t.id} track={t} query={query} excludedLabel={contest.excluded_label} />)
-          )}
-          {contest.tracks
-            .filter((t) => t.previous)
-            .map((t) => (
-              <Card key={`prev-${t.id}`}>
-                <h3 className="text-[19px] font-semibold">{t.previous!.label} cerrado</h3>
-                <div className="mt-1 text-sm text-[#5C6760]">
-                  {t.previous!.target !== null ? `Meta ${fmt(t.target_metric, t.previous!.target)} · ` : ""}
-                  vendidas {fmt(t.target_metric, t.previous!.total)}
-                </div>
-                {t.previous!.target !== null && (
-                  <Note>{t.previous!.target_met ? "Se cumplió la meta: se pagó la tarifa “cumple”." : "No se cumplió la meta: se pagó la tarifa “no cumple”."}</Note>
-                )}
-              </Card>
-            ))}
-        </>
+/* ------------------------------------------------------------------ */
+/* Avance de una medicion (Departures, Arrivals, mes...)               */
+/* ------------------------------------------------------------------ */
+
+function TrackProgressBlock({ track }: { track: TrackProgress }) {
+  const m = track.target_metric;
+  const met = track.target_met;
+  const pace = track.pace;
+  const digits = m === "units" ? 1 : 0;
+
+  if (!track.as_of) {
+    return <p className="rounded-xl bg-slate-50 py-10 text-center text-sm text-slate-500">Todavía no hay ventas cargadas en este periodo.</p>;
+  }
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            {track.mode === "target" ? "Meta del equipo" : "Meta de la tienda"}
+            {track.period_label ? ` · ${track.period_label}` : ""}
+          </p>
+          <p className="mt-1 text-3xl font-black tabular-nums text-slate-950">
+            {fmt(m, track.total)}
+            {track.target !== null && <span className="ml-2 text-base font-semibold text-slate-400">de {fmt(m, track.target)}</span>}
+          </p>
+        </div>
+        {track.target !== null && (
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold ${met ? "bg-emerald-50 text-emerald-700" : "bg-[#840028]/[0.07] text-[#840028]"}`}>
+            {met && <CheckCircle2 className="h-4 w-4" />} {num(pct(track.total, track.target), 1)} %
+          </span>
+        )}
+      </div>
+      {track.target !== null && (
+        <div className="mt-3">
+          <Bar value={track.total} max={track.target} tone={met ? "ok" : "primary"} />
+        </div>
+      )}
+      <p className="mt-2 text-xs text-slate-500">
+        Ventas del {fdate(track.from)} al {fdate(track.as_of)}
+      </p>
+
+      {pace && (
+        <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <Stat label="Faltan" value={pace.met ? "¡Cumplida!" : fmt(m, pace.missing)} accent={!pace.met} />
+          <Stat label="Días restantes" value={num(pace.days_left)} />
+          <Stat label="Necesario por día" value={pace.met || !pace.days_left ? "—" : fmt(m, pace.needed_per_day, digits)} />
+          <Stat label="Ritmo actual" value={fmt(m, pace.current_per_day, digits)} hint={!pace.met && pace.current_per_day >= pace.needed_per_day ? "Vamos al ritmo" : undefined} />
+        </div>
       )}
 
-      {contest.push && (
-        <>
-          <Group>Push money{contest.sponsor ? ` · ${contest.sponsor}` : ""}</Group>
-          <Card>
-            <h3 className="text-[19px] font-semibold">{contest.push.title || "Pago por venta"}</h3>
-            {contest.push.subtitle && <div className="mt-1 text-sm text-[#5C6760]">{contest.push.subtitle}</div>}
-            <div className="mt-2">
-              {contest.push.rates.map((r, i) => (
-                <div key={i} className="flex justify-between gap-3 border-t border-[#DDD9CF] py-2 text-[15px]">
-                  <span>{r.label}</span>
-                  <span className="text-right font-semibold tabular-nums">{r.value}</span>
-                </div>
-              ))}
+      {track.breakdown.length > 0 && (
+        <div className="mt-5 space-y-3">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Por producto</p>
+          {track.breakdown.map((b) => (
+            <div key={b.label}>
+              <div className="flex justify-between gap-3 text-sm">
+                <span className="font-medium text-slate-700">{b.label}</span>
+                <span className="font-semibold tabular-nums text-slate-900">
+                  {num(b.value)}
+                  {b.target !== null && <span className="font-normal text-slate-400"> / {num(b.target)}</span>}
+                </span>
+              </div>
+              <div className="mt-1.5">
+                <Bar value={b.value} max={b.target ?? Math.max(...track.breakdown.map((x) => x.value), 1)} size="sm" tone="muted" />
+              </div>
             </div>
-            {contest.push.notes && <Note>{contest.push.notes}</Note>}
-          </Card>
-        </>
+          ))}
+          <p className="text-xs text-slate-500">La meta se mide con el total, no por producto.</p>
+        </div>
       )}
+
+      {track.mode === "target" && track.target !== null && (
+        <div className="mt-4">
+          <Callout tone="info">{met ? "La meta del mes ya se cumplió: se paga la tarifa alta." : "Mientras no se cumpla la meta del mes, se paga la tarifa baja."}</Callout>
+        </div>
+      )}
+
+      {track.previous && (
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-dashed border-slate-200 px-4 py-3 text-sm">
+          <span className="text-slate-600">
+            <b className="font-semibold text-slate-900">{track.previous.label}</b> cerrado · {fmt(m, track.previous.total)}
+            {track.previous.target !== null ? ` de ${fmt(m, track.previous.target)}` : ""}
+          </span>
+          {track.previous.target !== null && (
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${track.previous.target_met ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+              {track.previous.target_met ? "Cumplió" : "No cumplió"}
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Ranking de asesores                                                 */
+/* ------------------------------------------------------------------ */
+
+const MEDAL = ["bg-amber-400 text-white", "bg-slate-400 text-white", "bg-orange-400 text-white"];
+
+function RankingList({ track, excludedLabel }: { track: TrackProgress; excludedLabel: string }) {
+  const [search, setSearch] = useState("");
+  const [open, setOpen] = useState(false);
+  const q = norm(search.trim());
+  const limit = 10;
+
+  const rows = useMemo(() => (q ? track.ranking.filter((r) => norm(r.name).includes(q)) : track.ranking), [track.ranking, q]);
+  const shown = open || q ? rows : rows.slice(0, limit);
+  const top = track.ranking.find((r) => !r.excluded)?.value || 1;
+  const barMax = track.mode === "race" && track.advisor_target ? track.advisor_target : top;
+  const winners = track.winner_count || 1;
+
+  const hint =
+    track.mode === "race"
+      ? `Ganan los primeros ${winners} en llegar a ${fmt(track.metric, track.advisor_target || 0)}. La barra muestra el avance hacia esa meta.`
+      : winners === 1
+        ? "Gana quien más venda al cierre del concurso."
+        : `Los ${winners} primeros al cierre ganan.`;
+
+  return (
+    <Panel
+      title={track.mode === "race" ? `Carrera a ${fmt(track.metric, track.advisor_target || 0)}` : "Ranking de asesores"}
+      icon={Medal}
+      action={
+        <label className="flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 sm:w-64">
+          <Search className="h-4 w-4 flex-none text-slate-400" />
+          <span className="sr-only">Buscar asesor</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar mi nombre"
+            className="min-w-0 flex-1 bg-transparent py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          />
+          {search && (
+            <button type="button" onClick={() => setSearch("")} className="rounded-full p-0.5 text-slate-400 hover:bg-slate-200" aria-label="Limpiar búsqueda">
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </label>
+      }
+    >
+      <p className="-mt-1 mb-3 text-sm text-slate-500">{hint}</p>
+
+      {!rows.length ? (
+        <p className="py-10 text-center text-sm text-slate-500">{q ? "Nadie con ese nombre en este ranking." : "Sin ventas todavía."}</p>
+      ) : (
+        <ol className="divide-y divide-slate-100">
+          {shown.map((r) => {
+            const pos = r.position;
+            return (
+              <li
+                key={r.seller_id}
+                className={`relative flex items-center gap-3 py-3 ${r.in_prize_zone ? "-mx-3 rounded-xl bg-[#840028]/[0.04] px-3" : ""} ${r.is_me ? "-mx-3 rounded-xl px-3 ring-2 ring-inset ring-[#840028]/30" : ""}`}
+              >
+                <span
+                  className={`grid h-8 w-8 flex-none place-items-center rounded-full text-sm font-bold tabular-nums ${
+                    pos && pos <= 3 && !r.excluded ? MEDAL[pos - 1] : "bg-slate-100 text-slate-500"
+                  }`}
+                >
+                  {pos ?? "–"}
+                </span>
+                <span className="hidden h-9 w-9 flex-none place-items-center rounded-xl bg-[#840028]/[0.07] text-xs font-bold text-[#840028] sm:grid">{initials(r.name)}</span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="truncate font-semibold text-slate-900">{r.name}</span>
+                    {r.is_me && <span className="rounded-full bg-[#840028] px-2 py-0.5 text-[11px] font-bold text-white">Tú</span>}
+                    {r.excluded && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">{excludedLabel}</span>}
+                    {r.in_prize_zone && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+                        <Trophy className="h-3 w-3" />
+                        {track.mode === "race" && r.reached_at ? `Llegó ${fdate(r.reached_at)}` : "Zona de premio"}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-3">
+                    <div className="flex-1">
+                      <Bar value={r.value} max={barMax} size="sm" tone={r.excluded ? "muted" : r.in_prize_zone ? "ok" : "primary"} />
+                    </div>
+                    <span className="hidden whitespace-nowrap text-xs text-slate-500 sm:inline">
+                      {r.excluded
+                        ? "Solo suma a la meta de la tienda"
+                        : track.mode === "race" && r.missing
+                          ? `Faltan ${fmt(track.metric, r.missing)}`
+                          : track.metric === "usd" && track.target_metric === "units"
+                            ? `${num(r.units)} bot.`
+                            : ""}
+                    </span>
+                  </div>
+                </div>
+                <span className="whitespace-nowrap text-right text-sm font-bold tabular-nums text-slate-900">{fmt(track.metric, r.value)}</span>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+
+      {!q && rows.length > limit && (
+        <button type="button" onClick={() => setOpen(!open)} className="mt-3 w-full rounded-xl border border-slate-200 py-2.5 text-sm font-semibold text-[#840028] transition hover:border-[#840028]/40 hover:bg-[#840028]/[0.03]">
+          {open ? "Ver menos" : `Ver los ${rows.length} asesores`}
+        </button>
+      )}
+
+      {track.target !== null && !track.target_met && track.ranking.some((r) => r.in_prize_zone) && (
+        <div className="mt-4">
+          <Callout tone="warn">La zona de premio se confirma solo si la tienda llega a su meta.</Callout>
+        </div>
+      )}
+    </Panel>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Vista completa                                                      */
+/* ------------------------------------------------------------------ */
+
+export default function ContestView({ contest }: { contest: ContestProgress }) {
+  const [trackIdx, setTrackIdx] = useState(0);
+  const track = contest.tracks[Math.min(trackIdx, contest.tracks.length - 1)];
+  const me = findMe(contest);
+
+  return (
+    <div className="space-y-5">
+      <Hero contest={contest} me={me} />
+
+      <div className="grid gap-5 lg:grid-cols-3">
+        <div className="min-w-0 space-y-5 lg:col-span-2">
+          {track && (
+            <Panel
+              title="Cómo va"
+              icon={TrendingUp}
+              action={
+                contest.tracks.length > 1 && (
+                  <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1" role="tablist">
+                    {contest.tracks.map((t, i) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={i === trackIdx}
+                        onClick={() => setTrackIdx(i)}
+                        className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition ${i === trackIdx ? "bg-[#840028] text-white shadow-sm" : "text-slate-600 hover:text-[#840028]"}`}
+                      >
+                        {t.name}
+                      </button>
+                    ))}
+                  </div>
+                )
+              }
+            >
+              {!contest.has_filters ? (
+                <p className="rounded-xl bg-slate-50 py-10 text-center text-sm text-slate-500">Este concurso todavía no tiene productos configurados.</p>
+              ) : (
+                <TrackProgressBlock track={track} />
+              )}
+            </Panel>
+          )}
+
+          {track && track.mode !== "target" && track.as_of && contest.has_filters && <RankingList key={track.id} track={track} excludedLabel={contest.excluded_label} />}
+        </div>
+
+        <div className="min-w-0 space-y-5">
+          {contest.rules.length > 0 && (
+            <Panel title="Reglas" icon={ListChecks}>
+              <ol className="space-y-3">
+                {contest.rules.map((r, i) => (
+                  <li key={i} className="flex gap-3 text-sm leading-relaxed text-slate-600">
+                    <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-[#840028]/[0.07] text-xs font-bold text-[#840028]">{i + 1}</span>
+                    <span>
+                      <Rich text={r} />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {(contest.notes || contest.warning) && (
+                <div className="mt-4 space-y-2.5">
+                  {contest.notes && <Callout tone="info">{contest.notes}</Callout>}
+                  {contest.warning && <Callout tone="warn">{contest.warning}</Callout>}
+                </div>
+              )}
+            </Panel>
+          )}
+
+          {contest.push && (
+            <Panel title={contest.push.title || "Push money"} icon={Coins}>
+              {contest.push.subtitle && <p className="-mt-2 mb-3 text-sm text-slate-500">{contest.push.subtitle}</p>}
+              <ul className="divide-y divide-slate-100">
+                {contest.push.rates.map((r, i) => (
+                  <li key={i} className="flex items-start justify-between gap-3 py-2.5 text-sm">
+                    <span className="text-slate-600">{r.label}</span>
+                    <span className="whitespace-nowrap rounded-lg bg-[#840028]/[0.06] px-2 py-0.5 font-bold tabular-nums text-[#840028]">{r.value}</span>
+                  </li>
+                ))}
+              </ul>
+              {contest.push.notes && (
+                <div className="mt-3">
+                  <Callout tone="info">{contest.push.notes}</Callout>
+                </div>
+              )}
+            </Panel>
+          )}
+
+          {!contest.rules.length && !contest.push && (
+            <Panel title="Meta" icon={Target}>
+              <p className="text-sm text-slate-500">Sin reglas adicionales.</p>
+            </Panel>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

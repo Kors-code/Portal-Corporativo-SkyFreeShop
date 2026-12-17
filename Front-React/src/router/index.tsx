@@ -82,6 +82,8 @@ export default function AppRouter() {
         {/* Módulos con diseño propio: solo la barra del portal */}
         <Route element={<PortalShellLayout />}>
             <Route path="/perfil" element={<MyProfilePage />} />
+            <Route path="/concursos" element={<PermissionGate permission={["contests.view", "contests.manage"]}><ContestsPage /></PermissionGate>} />
+            <Route path="/concursos/admin" element={<PermissionGate permission="contests.manage"><ContestsAdminPage /></PermissionGate>} />
             <Route path="/davibank-converter" element={<PermissionGate permission={["accounting.bank-imports.create"]}><DavibankConverterPage /></PermissionGate>} />
 
             <Route path="/CommisionsUser"  element={<CommisionsUser />} />
@@ -111,8 +113,6 @@ export default function AppRouter() {
           <Route path="/visualizaciones/categorias-analytics" element={<VisualizacionesGuard><CategoryAnalyticsDashboard /></VisualizacionesGuard>} />
           <Route path="/visualizaciones/inventario" element={<VisualizacionesGuard><InventoryMonitoringDashboard /></VisualizacionesGuard>} />
           <Route path="/info-asesores" element={<PermissionGate permission="advisor-info.view"><AdvisorInfoPage /></PermissionGate>} />
-          <Route path="/concursos" element={<PermissionGate permission={["contests.view", "contests.manage"]}><ContestsPage /></PermissionGate>} />
-          <Route path="/concursos/admin" element={<PermissionGate permission="contests.manage"><ContestsAdminPage /></PermissionGate>} />
           <Route path="/passenger-intelligence" element={<PermissionGate permission="passenger-intelligence.view"><PassengerIntelligencePage /></PermissionGate>} />
           <Route path="/CatalogImportCard" element={<CatalogImportCard />} />
 

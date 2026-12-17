@@ -64,6 +64,8 @@ export type ContestProgress = {
   starts_on: string;
   ends_on: string;
   status: "upcoming" | "active" | "finished";
+  days_left: number;
+  days_to_start: number;
   cutoff: string | null;
   excluded_label: string;
   has_filters: boolean;

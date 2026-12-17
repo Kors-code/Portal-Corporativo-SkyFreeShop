@@ -111,6 +111,8 @@ class ContestProgressService
             'starts_on' => $start,
             'ends_on' => $end,
             'status' => $status,
+            'days_left' => $status === 'finished' ? 0 : max(0, $this->days(max($today, $start), $end) + 1),
+            'days_to_start' => $status === 'upcoming' ? $this->days($today, $start) : 0,
             'cutoff' => $cutoff,
             'excluded_label' => $contest->excluded_label ?: 'Aparte',
             'has_filters' => $contest->filters->isNotEmpty(),
