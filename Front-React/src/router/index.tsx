@@ -45,6 +45,8 @@ import AdvisorAnalyticsDashboard from "../modules/visualizaciones/pages/AdvisorA
 import CategoryAnalyticsDashboard from "../modules/visualizaciones/pages/CategoryAnalyticsDashboard";
 import InventoryMonitoringDashboard from "../modules/visualizaciones/pages/InventoryMonitoringDashboard";
 import AdvisorInfoPage from "../modules/advisorInfo/pages/AdvisorInfoPage";
+import ContestsPage from "../modules/contests/pages/ContestsPage";
+import ContestsAdminPage from "../modules/contests/pages/ContestsAdminPage";
 import PassengerIntelligencePage from "../modules/passengerIntelligence/pages/PassengerIntelligencePage";
 import { hasAnyPermission } from "../auth/auth";
 
@@ -109,6 +111,8 @@ export default function AppRouter() {
           <Route path="/visualizaciones/categorias-analytics" element={<VisualizacionesGuard><CategoryAnalyticsDashboard /></VisualizacionesGuard>} />
           <Route path="/visualizaciones/inventario" element={<VisualizacionesGuard><InventoryMonitoringDashboard /></VisualizacionesGuard>} />
           <Route path="/info-asesores" element={<PermissionGate permission="advisor-info.view"><AdvisorInfoPage /></PermissionGate>} />
+          <Route path="/concursos" element={<PermissionGate permission={["contests.view", "contests.manage"]}><ContestsPage /></PermissionGate>} />
+          <Route path="/concursos/admin" element={<PermissionGate permission="contests.manage"><ContestsAdminPage /></PermissionGate>} />
           <Route path="/passenger-intelligence" element={<PermissionGate permission="passenger-intelligence.view"><PassengerIntelligencePage /></PermissionGate>} />
           <Route path="/CatalogImportCard" element={<CatalogImportCard />} />
 

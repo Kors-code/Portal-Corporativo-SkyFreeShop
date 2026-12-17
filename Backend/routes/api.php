@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ImportSalesController;
+use App\Http\Controllers\Api\ContestController;
 use App\Http\Controllers\Api\CommissionController;
 use App\Http\Controllers\Api\CommissionProfileController;
 use App\Http\Controllers\Api\ReportController;
@@ -86,6 +87,22 @@ Route::get('/v1/ping', function () {
         Route::get('advisor-info/providers/{providerId}', [AdvisorInfoController::class, 'provider']);
         Route::get('advisor-info/files/{itemId}', [AdvisorInfoController::class, 'file']);
         Route::get('advisor-info/files/{itemId}/content', [AdvisorInfoController::class, 'content']);
+    });
+
+    Route::middleware('permission:contests.view,contests.manage')->group(function () {
+        Route::get('contests', [ContestController::class, 'index']);
+        Route::get('contests/{id}', [ContestController::class, 'show'])->whereNumber('id');
+    });
+
+    Route::middleware('permission:contests.manage')->prefix('contests/admin')->group(function () {
+        Route::get('/', [ContestController::class, 'adminIndex']);
+        Route::get('options', [ContestController::class, 'options']);
+        Route::post('products-preview', [ContestController::class, 'previewProducts']);
+        Route::get('{id}/preview', [ContestController::class, 'preview'])->whereNumber('id');
+        Route::post('/', [ContestController::class, 'store']);
+        Route::put('{id}', [ContestController::class, 'update'])->whereNumber('id');
+        Route::patch('{id}/status', [ContestController::class, 'setStatus'])->whereNumber('id');
+        Route::delete('{id}', [ContestController::class, 'destroy'])->whereNumber('id');
     });
 
     Route::middleware('permission:passenger-intelligence.view')->group(function () {

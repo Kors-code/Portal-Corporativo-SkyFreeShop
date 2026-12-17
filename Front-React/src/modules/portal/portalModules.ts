@@ -26,6 +26,7 @@ import {
   Star,
   Store,
   Target,
+  Trophy,
   TrendingUp,
   UserRound,
   Users,
@@ -67,6 +68,7 @@ const AREAS: PortalArea[] = [
     modules: [
       { id: "mis-comisiones", title: "Mis comisiones", description: "Cumplimiento, ventas y comisiones del mes.", href: "/panel/CommisionsUser", icon: TrendingUp, permissions: ["commissions.user.view"], keywords: "asesores ventas" },
       { id: "mis-comisiones-especialista", title: "Mis comisiones de especialista", description: "Vista personal para asesores especializados.", href: "/panel/commissions/SpecialistCommissionsPanel", icon: BadgePercent, permissions: ["commissions.asesorSpecialist.view"], keywords: "especializado" },
+      { id: "concursos", title: "Concursos y push money", description: "Premios de proveedores, avance del equipo y rankings.", href: "/panel/concursos", icon: Trophy, permissions: ["contests.view", "contests.manage"], keywords: "concurso premio push money ranking proveedor" },
       { id: "mis-metas", title: "Mis metas", description: "Perfiles asignados, metas y comisiones por presupuesto.", href: "/panel/commissions/my-profiles", icon: Target, permissions: ["commission_profiles.my.view"], keywords: "perfiles" },
     ],
   },
@@ -81,6 +83,7 @@ const AREAS: PortalArea[] = [
       { id: "desempeno-asesores", title: "Desempeño de asesores", description: "Ventas, KPI y comisiones por asesor.", href: "/panel/CommissionCardsPage", icon: Gauge, permissions: ["budget.commissions.view"], keywords: "kpi asesores" },
       { id: "carga-ventas", title: "Carga de ventas", description: "Importa ventas, consulta lotes y procesos cargados.", href: "/panel/ImportsManagerPage", icon: FileUp, permissions: ["imports.create"], keywords: "importes importar" },
       { id: "info-asesores", title: "Info asesores", description: "Material informativo por proveedor.", href: "/panel/info-asesores", icon: BookOpen, permissions: ["advisor-info.view"], keywords: "documentos proveedores" },
+      { id: "concursos-admin", title: "Administrar concursos", description: "Crea concursos de proveedores, metas y push money.", href: "/panel/concursos/admin", icon: Trophy, permissions: ["contests.manage"], keywords: "concursos premios push money" },
       { id: "lideres", title: "Comisiones de líderes", description: "Seguimiento de ventas y comisiones de líderes.", href: "/panel/commissions/CommissionLeadersPage", icon: Users, permissions: ["budget.leader.view"], navOnly: true },
       { id: "wish-list", title: "Wish List", description: "Solicitudes de clientes, catálogo y coincidencias.", href: "/panel/CatalogMatchPage", icon: Star, permissions: ["wishlist.view"], keywords: "deseos catalogo" },
       { id: "categorias-comision", title: "Categorías", description: "Comisiones por categoría.", href: "/panel/commissions/categories", icon: Scale, permissions: ["budget.commissions.manage"], navOnly: true },

@@ -22,6 +22,7 @@ const LEVELS: Record<string, AccessLevel[]> = {
   'desempeno-asesores': [view(['budget.commissions.view'], 'Puede consultar ventas, cumplimiento y comisiones de asesores.')],
   'carga-ventas': [edit(['imports.create'], 'Puede consultar lotes y cargar turnos y ventas.'), full(['imports.create', 'imports.manage'], 'Puede cargar información y administrar los lotes, incluidas sus eliminaciones.')],
   'info-asesores': [view(['advisor-info.view'])],
+  'concursos-admin': [full(['contests.view', 'contests.manage'], 'Puede crear, editar, ocultar y eliminar concursos y push money.')],
   lideres: [view(['budget.leader.view']), full(['budget.leader.view', 'budget.leader.manage'], 'Puede consultar y administrar líderes, asignaciones y configuración de comisiones.')],
   'wish-list': [view(['wishlist.view']), edit(['wishlist.view', 'wishlist.create'], 'Puede consultar y registrar solicitudes o selecciones. La gestión de solicitudes existentes se configura en Admin Wish List.')],
   'categorias-comision': [full(['budget.commissions.manage', 'budget.advisors.manage'], 'Puede administrar categorías, reparto y metas de asesores. Estos permisos también habilitan otras vistas de configuración de comisiones.')],
@@ -55,6 +56,7 @@ const LEVELS: Record<string, AccessLevel[]> = {
   'roles-permisos': [full(['permissions.view', 'permissions.manage'], 'Puede consultar y administrar accesos. La administración también exige el rol Super Admin.')],
   'mis-comisiones': [view(['commissions.user.view'], 'Puede consultar sus propias ventas y comisiones.')],
   'mis-comisiones-especialista': [view(['commissions.asesorSpecialist.view'], 'Puede consultar sus comisiones de especialista. Se incluye la consulta de presupuestos y especialistas necesaria para cargar la vista.')],
+  concursos: [view(['contests.view'], 'Puede ver los concursos activos, el avance del equipo y los rankings de asesores.')],
   'mis-metas': [view(['commission_profiles.my.view'], 'Puede consultar sus perfiles, metas y comisiones asignados.')],
 };
 
