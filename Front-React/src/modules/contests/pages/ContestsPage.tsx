@@ -150,7 +150,7 @@ export default function ContestsPage() {
             {current && <ContestView key={current.id} contest={current} />}
 
             <p className="mt-8 text-center text-xs text-slate-400">
-              Avances calculados con las ventas cargadas en el portal. Las reglas son las informadas por cada proveedor y el resultado final lo valida el proveedor al cierre.
+              Avances calculados con las ventas activas cargadas en el portal (sin zona franca). Degustadores y ventas mostrador no entran a los rankings, pero sí suman a la meta de la tienda. Las reglas son las informadas por cada proveedor y el resultado final lo valida el proveedor al cierre.
             </p>
           </>
         )}

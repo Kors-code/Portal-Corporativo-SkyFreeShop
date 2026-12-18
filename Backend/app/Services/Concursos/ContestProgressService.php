@@ -22,6 +22,9 @@ use Illuminate\Support\Facades\DB;
  */
 class ContestProgressService
 {
+    /** Tiendas que nunca cuentan en los concursos (zona franca). */
+    private const EXCLUDED_PDVS = ['COLZ1'];
+
     private const CACHE_SECONDS = 300;
 
     public function cutoffDate(): ?string
@@ -269,6 +272,7 @@ class ContestProgressService
             return [
                 'seller_id' => $id,
                 'name' => $this->displayName($r->seller_name, $id),
+                'raw_name' => (string) $r->seller_name,
                 'usd' => $usd,
                 'units' => $units,
                 'value' => $metric === 'units' ? $units : $usd,
@@ -277,6 +281,9 @@ class ContestProgressService
             ];
         })
             ->filter(fn ($r) => abs($r['value']) > 0.0001)
+            // Degustadores, B.A. y ventas mostrador quedan fuera del ranking (si suman a la meta de la tienda).
+            ->reject(fn ($r) => $r['excluded'] || $this->isCounterSeller($r['raw_name']))
+            ->map(function ($r) { unset($r['raw_name']); return $r; })
             ->sortByDesc('value')->values();
 
         // Ganadores de la carrera: orden de llegada a la meta individual.
@@ -353,6 +360,9 @@ class ContestProgressService
             ->join('products as p', 'p.id', '=', 's.product_id')
             ->where('s.sale_date', '>=', $from)
             ->where('s.sale_date', '<=', $to.' 23:59:59')
+            // Solo ventas activas y nunca zona franca (COLZ1).
+            ->whereRaw("UPPER(TRIM(COALESCE(s.status, ''))) = 'ACTIVO'")
+            ->where(fn (Builder $w) => $w->whereNull('s.pdv')->orWhereNotIn('s.pdv', self::EXCLUDED_PDVS))
             ->where(fn (Builder $w) => $this->applyFilters($w, $filters));
 
         $pdvs = array_values(array_filter(array_map('trim', $track->pdvs ?? [])));
@@ -399,14 +409,28 @@ class ContestProgressService
         return $names[$date->month - 1].' '.$date->year;
     }
 
+    private function isCounterSeller(string $name): bool
+    {
+        return str_contains(mb_strtoupper($name), 'MOSTRADOR');
+    }
+
+    /**
+     * Primer nombre y primer apellido: "JOSE ALEJANDRO RIVILLAS GOMEZ" -> "Jose Rivillas".
+     */
     private function displayName(?string $name, int $id): string
     {
-        $name = trim((string) $name);
-        if ($name === '') {
+        $parts = preg_split('/\s+/u', trim((string) $name), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        if (! $parts) {
             return 'Asesor #'.$id;
         }
 
-        return mb_convert_case(mb_strtolower($name), MB_CASE_TITLE, 'UTF-8');
+        $short = match (true) {
+            count($parts) >= 4 => [$parts[0], $parts[count($parts) - 2]],
+            count($parts) >= 2 => [$parts[0], $parts[1]],
+            default => [$parts[0]],
+        };
+
+        return mb_convert_case(mb_strtolower(implode(' ', $short)), MB_CASE_TITLE, 'UTF-8');
     }
 
     /**
